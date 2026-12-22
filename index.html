@@ -25,6 +25,7 @@
     color: var(--text);
     min-height: 100vh;
     padding: 6px;
+    overflow-y: auto;
   }
   .container { max-width: 1400px; margin: 0 auto; }
   h1 {
@@ -43,51 +44,31 @@
     box-shadow: 0 4px 20px rgba(0,0,0,.3);
     border: 1px solid rgba(124,92,255,.15);
   }
-  label { display: block; font-size: .7rem; color: #fff; margin-bottom: 2px; font-weight: 600; }
+  .card.dates-card { padding: 4px; margin-bottom: 4px; }
+  .row { display: flex; gap: 4px; flex-wrap: nowrap; }
+  .row > div { flex: 1; min-width: 0; }
+  .row.dates-row { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; }
+  .row.dates-row > div { flex: 0 0 auto; }
+  label { display: block; font-size: .6rem; color: #fff; margin-bottom: 1px; font-weight: 600; }
   input[type="date"] {
-    width: 100%;
-    padding: 6px;
-    border-radius: 7px;
+    width: 112px;
+    padding: 2px 4px;
+    border-radius: 5px;
     border: 1px solid rgba(124,92,255,.3);
     background: #12162e;
     color: #fff;
-    font-size: .85rem;
+    font-size: .72rem;
     font-weight: 600;
-    margin-bottom: 2px;
+    margin-bottom: 0;
   }
   input[type="date"]:focus { outline: none; border-color: var(--accent); }
-  .row { display: flex; gap: 4px; flex-wrap: nowrap; }
-  .row > div { flex: 1; min-width: 0; }
   .result { display: none; }
   .result.show { display: block; }
-
-  .top-line {
-    display: flex; gap: 10px; align-items: center; justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-  .work-numbers {
-    font-size: 1.1rem; font-weight: 700; color: var(--accent2);
-    letter-spacing: 1px; text-align: left;
-  }
-
-  .karma-wrap { position: relative; }
-  .karma-table { border-collapse: collapse; margin: 0; }
-  .karma-table td {
-    width: 38px; height: 38px; border: 1px solid rgba(124,92,255,.35);
-    text-align: center; vertical-align: middle; font-weight: 700; font-size: .9rem;
-    background: #12162e;
-  }
-  .karma-table tr.top-row td { color: var(--accent2); }
-  .karma-table tr.bot-row td { color: var(--pifagor); }
-  .karma-ages {
-    display: flex; justify-content: flex-start; gap: 6px; margin-top: 3px;
-    font-size: .65rem; color: var(--muted);
-  }
-  .karma-ages span { background: #12162e; padding: 1px 5px; border-radius: 6px; border: 1px solid rgba(124,92,255,.15); }
-
+  .top-line { display: flex; gap: 10px; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
+  .work-numbers { font-size: 1.1rem; font-weight: 700; color: var(--accent2); letter-spacing: 1px; text-align: left; }
   .layout { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
   .left-col { flex: 0 0 210px; max-width: 210px; }
-  .mid-col { flex: 0 0 215px; max-width: 215px; }
+  .mid-col { flex: 0 0 230px; max-width: 230px; }
   .right-col { flex: 1 1 760px; min-width: 320px; }
   h2 { font-size: .85rem; margin: 0 0 4px; text-align: center; }
   .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
@@ -100,61 +81,53 @@
   .cell.empty .digits { color: #3a3f60; }
   .matrix.pifagor .cell .digits { color: var(--pifagor); }
   .matrix.loshu .cell .digits { color: var(--loshu); }
-
   .years-box { display: flex; gap: 4px; }
   .years-list {
     display: flex; flex-direction: column; gap: 2px;
-    max-height: 280px; overflow-y: auto; padding-right: 3px;
-    flex: 0 0 85px; min-width: 0;
+    max-height: 300px; overflow-y: auto; padding-right: 3px;
+    flex: 0 0 95px; min-width: 0;
   }
   .year-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 2px 4px; border-radius: 5px; background: #12162e;
-    border: 1px solid rgba(124,92,255,.12); font-size: .68rem; color: var(--muted);
+    padding: 3px 5px; border-radius: 5px; background: #12162e;
+    border: 1px solid rgba(124,92,255,.12);
+    font-size: .9rem; color: #ffffff; font-weight: 700;
   }
-  .year-row.current {
-    border-color: var(--current); background: rgba(255,183,77,.12);
-    color: var(--text); font-weight: 700;
-  }
-  .year-row .yr { font-weight: 600; }
-  .year-row .num { font-weight: 700; color: var(--accent2); }
+  .year-row.current { border-color: var(--current); background: rgba(255,183,77,.12); color: #ffffff; }
+  .year-row .yr { font-weight: 700; color: #fff; }
+  .year-row .num { font-weight: 700; color: #fff; }
   .year-row.current .num { color: var(--current); }
-
   .arcan-col {
     display: flex; flex-direction: column; gap: 2px;
-    max-height: 280px; overflow-y: auto;
-    flex: 1 1 auto; font-size: .62rem; white-space: nowrap;
+    max-height: 300px; overflow-y: auto;
+    flex: 1 1 auto; font-size: .74rem; white-space: nowrap;
   }
   .arcan-cell {
-    padding: 2px 2px; border-radius: 5px; background: #12162e;
+    padding: 3px 3px; border-radius: 5px; background: #12162e;
     border: 1px solid rgba(124,92,255,.12); color: var(--accent2);
     text-align: center; font-weight: 700;
   }
   .arcan-cell.current { border-color: var(--current); color: var(--current); background: rgba(255,183,77,.12); }
-  .years-head { display: flex; gap: 4px; margin-bottom: 3px; font-size: .65rem; color: var(--muted); text-align: center; }
-  .years-head .h1 { flex: 0 0 85px; }
+  .years-head { display: flex; gap: 4px; margin-bottom: 3px; font-size: .7rem; color: var(--muted); text-align: center; }
+  .years-head .h1 { flex: 0 0 95px; }
   .years-head .h2c { flex: 1 1 auto; }
-
-  .personal-now { margin-top: 4px; font-size: .75rem; line-height: 1.4; text-align: center; }
+  .personal-now { margin-top: 4px; font-size: .78rem; line-height: 1.4; text-align: center; }
   .personal-now span { color: var(--accent2); font-weight: 700; }
-
   .matrices-row { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: center; overflow-x: auto; }
   .matrix-card { flex: 0 0 49%; max-width: 49%; min-width: 260px; }
   .matrix-card h3 { text-align: center; font-size: .78rem; margin: 0 0 3px; color: var(--accent2); }
   .matrix-svg { width: 100%; height: auto; display: block; }
-
-  .chakra-table { width: 100%; border-collapse: collapse; font-size: .72rem; margin-bottom: 6px; }
-  .chakra-table th, .chakra-table td { padding: 3px 4px; text-align: left; border: 1px solid rgba(255,255,255,.08); }
-  .chakra-table th { color: var(--muted); font-weight: 600; text-align: center; }
+  .chakra-table { width: auto; border-collapse: collapse; font-size: .62rem; margin-bottom: 4px; display: inline-table; }
+  .chakra-table th, .chakra-table td { padding: 1px 5px; text-align: left; border: 1px solid rgba(255,255,255,.08); line-height: 1.15; white-space: nowrap; }
+  .chakra-table th { color: var(--muted); font-weight: 600; text-align: left; }
   .chakra-table td { color: #fff; font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>Комплексный анализ и прогностика</h1>
-
-  <div class="card">
-    <div class="row">
+  <div class="card dates-card">
+    <div class="row dates-row">
       <div>
         <label>Дата рождения</label>
         <input type="date" id="birthDate">
@@ -165,18 +138,13 @@
       </div>
     </div>
   </div>
-
   <div id="result" class="result">
     <div class="card">
       <div class="top-line">
         <div class="work-numbers" id="workNumbers"></div>
-        <div class="karma-wrap">
-          <table class="karma-table" id="karmaTable"></table>
-          <div class="karma-ages" id="karmaAges"></div>
-        </div>
+        <div id="karmaSvg"></div>
       </div>
     </div>
-
     <div class="layout">
       <div class="left-col">
         <div class="card">
@@ -188,7 +156,6 @@
           <div class="matrix loshu" id="loShuMatrix"></div>
         </div>
       </div>
-
       <div class="mid-col">
         <div class="card">
           <h2 style="color: var(--current)">Личный год</h2>
@@ -203,11 +170,11 @@
           <div class="personal-now" id="personalNow"></div>
         </div>
       </div>
-
       <div class="right-col">
         <div class="card">
-          <table class="chakra-table" id="chakraTable"></table>
-
+          <div style="display:inline-block;">
+            <table class="chakra-table" id="chakraTable"></table>
+          </div>
           <h2 style="color: var(--accent2)">Матрица Судьбы</h2>
           <div class="matrices-row">
             <div class="matrix-card">
@@ -224,7 +191,6 @@
     </div>
   </div>
 </div>
-
 <script>
 function sumDigits(n) { return String(n).split('').reduce((a, b) => a + parseInt(b, 10), 0); }
 function reduce22(n) { n = Math.abs(n); while (n > 22) n = sumDigits(n); return n; }
@@ -287,14 +253,34 @@ function calcKarma(birthStr, secondWork) {
   bot.push(reduceArc(Math.abs(M - G)));
   bot.push(reduceArc(bot[0] + bot[1] + bot[2] + bot[3]));
   const start = 36 - secondWork;
-  const ages = [
-    `до ${start}`,
-    `${start}–${start + 8}`,
-    `${start + 9}–${start + 17}`,
-    `${start + 18}+`,
-    `∞`
-  ];
+  const ages = [`до ${start}`, `${start}–${start + 8}`, `${start + 9}–${start + 17}`, `${start + 18}+`, `∞`];
   return { top, bot, ages };
+}
+
+function renderKarmaSVG(karma) {
+  const W = 340, H = 190;
+  const cw = 48, ch = 48;
+  const x0 = 62, y0 = 12;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:340px;height:auto;display:block;">`;
+  for (let i = 0; i < 5; i++) {
+    const x = x0 + i * cw;
+    svg += `<rect x="${x}" y="${y0}" width="${cw}" height="${ch}" fill="#12162e" stroke="rgba(124,92,255,.4)" stroke-width="1"/>`;
+    svg += `<text x="${x + cw/2}" y="${y0 + ch/2 + 6}" text-anchor="middle" fill="#4dd0e1" font-size="17" font-weight="700">${karma.top[i]}</text>`;
+    svg += `<rect x="${x}" y="${y0 + ch}" width="${cw}" height="${ch}" fill="#12162e" stroke="rgba(124,92,255,.4)" stroke-width="1"/>`;
+    svg += `<text x="${x + cw/2}" y="${y0 + ch + ch/2 + 6}" text-anchor="middle" fill="#ff9800" font-size="17" font-weight="700">${karma.bot[i]}</text>`;
+  }
+  for (let i = 0; i < 5; i++) {
+    const bx = x0 + i * cw + cw;
+    const by = y0 + ch * 2;
+    const ex = bx - 42;
+    const ey = by + 42;
+    svg += `<line x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`;
+    const tx = bx - 26;
+    const ty = by + 34;
+    svg += `<text x="${tx}" y="${ty}" text-anchor="middle" fill="#e8e9f3" font-size="11" font-weight="600" transform="rotate(-45 ${tx} ${ty})">${karma.ages[i]}</text>`;
+  }
+  svg += `</svg>`;
+  return svg;
 }
 
 function calcSolarCycle(birthStr, todayStr) {
@@ -310,12 +296,7 @@ function calcSolarCycle(birthStr, todayStr) {
   const list = [];
   for (let k = -8; k <= 8; k++) {
     const yr = startYear + k;
-    list.push({
-      year: yr,
-      num: personalYear(yr),
-      current: k === 0,
-      arcan: calcArcansOfYear(bd, bm, yr)
-    });
+    list.push({ year: yr, num: personalYear(yr), current: k === 0, arcan: calcArcansOfYear(bd, bm, yr) });
   }
   return { startYear, personalMonth, personalDay, list };
 }
@@ -349,44 +330,142 @@ function calcDestiny(birthStr) {
   const M = reduce22(K + L);
   const N = reduce22(K + M);
   const O = reduce22(L + M);
-  return { A,B,C,G,D,E,J,I,Z,K,L,M,N,O };
+  const sky = reduce22(B + G);
+  const earth = reduce22(A + C);
+  const personal = reduce22(sky + earth);
+  const manTask = reduce22(E + I);
+  const womanTask = reduce22(J + Z);
+  const social = reduce22(manTask + womanTask);
+  const spirit = reduce22(personal + social);
+  return { A,B,C,G,D,E,J,I,Z,K,L,M,N,O, sky,earth,personal,manTask,womanTask,social,spirit };
 }
 
-function renderDestinySVG(p) {
-  const W = 400, H = 400;
-  const cx = W / 2, cy = H / 2;
-  const R = 155, r2 = 105;
+function arcSum(a, b) {
+  let s = a + b;
+  while (s > 22) s = sumDigits(s);
+  return s;
+}
+
+function calcPrognosis(birthStr) {
+  const [y, m, d] = birthStr.split('-').map(Number);
+  const A = reduce22(d);
+  const B = reduce22(m);
+  const C = reduce22(sumDigits(y));
+  const G = reduce22(A + B + C);
+  const E = reduce22(A + B);
+  const J = reduce22(B + C);
+  const I = reduce22(C + G);
+  const Z = reduce22(A + G);
+  const corners = [A, E, B, J, C, I, G, Z];
+  const segments = [];
+  for (let i = 0; i < 8; i++) {
+    const startAge = i * 10;
+    const endAge = (i + 1) * 10;
+    const startVal = corners[i];
+    const endVal = corners[(i + 1) % 8];
+    const midVal = arcSum(startVal, endVal);
+    const arr = [];
+    arr.push({ age: startAge, val: startVal, major: startAge % 5 === 0 });
+    for (let a = startAge + 1; a < endAge; a++) {
+      let v;
+      const prev = arr[arr.length - 1].val;
+      if (a === startAge + 5) v = midVal;
+      else if (a < startAge + 5) v = arcSum(prev, midVal);
+      else v = arcSum(prev, endVal);
+      arr.push({ age: a, val: v, major: a % 5 === 0 });
+    }
+    arr.push({ age: endAge, val: endVal, major: true });
+    segments.push(arr);
+  }
+  return segments;
+}
+
+function renderDestinySVG(p, showPrognosis, prognosis) {
+  const W = 520, H = 560;
+  const cx = W / 2, cy = H / 2 + 10;
+  const R = 190, r2 = 130;
+
   const pts = {
     A: [cx - R, cy], B: [cx, cy - R], C: [cx + R, cy], G: [cx, cy + R],
     E: [cx - r2, cy - r2], J: [cx + r2, cy - r2], I: [cx + r2, cy + r2], Z: [cx - r2, cy + r2],
-    D: [cx, cy], K: [cx, cy + 55], L: [cx + 55, cy + 30], M: [cx + 30, cy + 85],
-    N: [cx + 8, cy + 115], O: [cx + 75, cy + 75]
+    D: [cx, cy]
   };
-  function circle(x, y, val, color, r = 16, bold = false) {
-    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#12162e" stroke="${color}" stroke-width="${bold ? 2.3 : 1.2}"/>` +
-           `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${color}" font-size="${bold ? 12 : 9}" font-weight="700">${val}</text>`;
+
+  function circle(x, y, val, color, r = 17, bold = false) {
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#12162e" stroke="${color}" stroke-width="${bold ? 2.4 : 1.3}"/>` +
+           `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${color}" font-size="${bold ? 13 : 10}" font-weight="700">${val}</text>`;
   }
+
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="matrix-svg">`;
   svg += `<polygon points="${pts.A.join(',')} ${pts.B.join(',')} ${pts.C.join(',')} ${pts.G.join(',')}" fill="none" stroke="#7c5cff" stroke-width="1.6"/>`;
   svg += `<polygon points="${pts.E.join(',')} ${pts.J.join(',')} ${pts.I.join(',')} ${pts.Z.join(',')}" fill="none" stroke="#4dd0e1" stroke-width="1.6"/>`;
-  svg += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
-  svg += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
-  svg += `<line x1="${cx - r2}" y1="${cy - r2}" x2="${cx + r2}" y2="${cy + r2}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
-  svg += `<line x1="${cx + r2}" y1="${cy - r2}" x2="${cx - r2}" y2="${cy + r2}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
-  svg += circle(pts.A[0], pts.A[1], p.A, '#9c6bff', 17, true);
-  svg += circle(pts.B[0], pts.B[1], p.B, '#9c6bff', 17, true);
-  svg += circle(pts.C[0], pts.C[1], p.C, '#ff5c5c', 17, true);
-  svg += circle(pts.G[0], pts.G[1], p.G, '#ff5c5c', 17, true);
-  svg += circle(pts.E[0], pts.E[1], p.E, '#9c6bff', 15, true);
-  svg += circle(pts.J[0], pts.J[1], p.J, '#9c6bff', 15, true);
-  svg += circle(pts.I[0], pts.I[1], p.I, '#9c6bff', 15, true);
-  svg += circle(pts.Z[0], pts.Z[1], p.Z, '#9c6bff', 15, true);
-  svg += circle(pts.D[0], pts.D[1], p.D, '#ffb74d', 19, true);
-  svg += circle(pts.K[0], pts.K[1], p.K, '#4dd0e1', 13);
-  svg += circle(pts.L[0], pts.L[1], p.L, '#4dd0e1', 13);
-  svg += circle(pts.M[0], pts.M[1], p.M, '#4dd0e1', 13);
-  svg += circle(pts.N[0], pts.N[1], p.N, '#4dd0e1', 11);
-  svg += circle(pts.O[0], pts.O[1], p.O, '#4dd0e1', 11);
+  svg += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(255,255,255,.25)" stroke-width="1"/>`;
+  svg += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(255,255,255,.25)" stroke-width="1"/>`;
+  svg += `<line x1="${cx}" y1="${cy}" x2="${pts.E[0]}" y2="${pts.E[1]}" stroke="#4da3ff" stroke-width="1.5" marker-end="url(#arrowBlue)"/>`;
+  svg += `<line x1="${cx}" y1="${cy}" x2="${pts.J[0]}" y2="${pts.J[1]}" stroke="#ff5c7a" stroke-width="1.5" marker-end="url(#arrowRed)"/>`;
+  svg += `<defs>
+    <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#4da3ff"/></marker>
+    <marker id="arrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ff5c7a"/></marker>
+  </defs>`;
+  svg += `<text x="${cx - 95}" y="${cy - 80}" text-anchor="middle" fill="#4da3ff" font-size="9" transform="rotate(-45 ${cx - 95} ${cy - 80})">линия мужского рода</text>`;
+  svg += `<text x="${cx + 95}" y="${cy - 80}" text-anchor="middle" fill="#ff5c7a" font-size="9" transform="rotate(45 ${cx + 95} ${cy - 80})">линия женского рода</text>`;
+
+  svg += circle(pts.A[0], pts.A[1], p.A, '#9c6bff', 20, true);
+  svg += circle(pts.B[0], pts.B[1], p.B, '#9c6bff', 20, true);
+  svg += circle(pts.C[0], pts.C[1], p.C, '#ff5c5c', 20, true);
+  svg += circle(pts.G[0], pts.G[1], p.G, '#ff5c5c', 20, true);
+  svg += circle(pts.E[0], pts.E[1], p.E, '#9c6bff', 18, true);
+  svg += circle(pts.J[0], pts.J[1], p.J, '#9c6bff', 18, true);
+  svg += circle(pts.I[0], pts.I[1], p.I, '#9c6bff', 18, true);
+  svg += circle(pts.Z[0], pts.Z[1], p.Z, '#9c6bff', 18, true);
+  svg += circle(pts.D[0], pts.D[1], p.D, '#ffb74d', 22, true);
+
+  const p19 = [cx, cy - R + 35];
+  const p13 = [cx, cy - R + 70];
+  const p20 = [cx, cy - 95];
+  const p6v = [cx, cy + 55];
+  const p7v = [cx, cy + 105];
+  const p5v = [cx, cy + 145];
+
+  svg += circle(p19[0], p19[1], reduce22(p.B + p.G), '#4da3ff', 16);
+  svg += circle(p13[0], p13[1], reduce22(p.D + p.G), '#4dd0e1', 16);
+  svg += circle(p20[0], p20[1], reduce22(p.D + p.E), '#4caf50', 15);
+  svg += circle(p6v[0], p6v[1], reduce22(p.D + p.G), '#ffb74d', 15);
+  svg += circle(p7v[0], p7v[1], reduce22(p.K + p.M), '#ffb74d', 15);
+  svg += circle(p5v[0], p5v[1], reduce22(p.G + p.D), '#ffb74d', 15);
+
+  svg += circle(cx - r2 + 40, cy, p.K, '#4dd0e1', 16);
+  svg += circle(cx - r2 + 75, cy, p.L, '#4dd0e1', 16);
+  svg += circle(cx - 55, cy, p.N, '#4caf50', 15);
+  svg += circle(cx + 55, cy, p.O, '#ff9800', 16);
+  svg += circle(cx + 90, cy, p.M, '#ffb74d', 16);
+  svg += circle(cx + r2 - 35, cy, p.I, '#ffb74d', 16);
+  svg += circle(cx + 55, cy + 75, p.L, '#4dd0e1', 15);
+  svg += circle(cx + 90, cy + 100, p.M, '#4dd0e1', 15);
+
+  svg += `<text x="${cx + 50}" y="${cy + 30}" text-anchor="middle" fill="#8bc34a" font-size="22" font-weight="700">$</text>`;
+  svg += `<text x="${cx - 10}" y="${cy + 115}" text-anchor="middle" fill="#ff5c5c" font-size="22">❤</text>`;
+  svg += `<text x="${cx - 70}" y="${cy + 105}" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="8">зона комфорта</text>`;
+
+  if (showPrognosis && prognosis) {
+    const cornerCoords = [pts.A, pts.E, pts.B, pts.J, pts.C, pts.I, pts.G, pts.Z];
+    for (let i = 0; i < 8; i++) {
+      const seg = prognosis[i];
+      const c1 = cornerCoords[i];
+      const c2 = cornerCoords[(i + 1) % 8];
+      for (let j = 0; j < seg.length; j++) {
+        const t = seg[j].age / 10;
+        const x = c1[0] + (c2[0] - c1[0]) * t;
+        const y = c1[1] + (c2[1] - c1[1]) * t;
+        const major = seg[j].major;
+        const r = major ? 3.5 : 2;
+        svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${major ? '#4dd0e1' : 'rgba(255,255,255,.55)'}"/>`;
+        if (major) {
+          svg += `<text x="${x}" y="${y - 8}" text-anchor="middle" fill="#4dd0e1" font-size="8" font-weight="700">${seg[j].age}</text>`;
+        }
+      }
+    }
+  }
   svg += `</svg>`;
   return svg;
 }
@@ -396,7 +475,6 @@ function calcChakras(birthStr) {
   const D = reduceArc(d);
   const M = reduceArc(m);
   const G = reduceArc(sumDigits(y));
-
   const sah = [D, M, reduceArc(D + M)];
   const ajna = [reduceArc(G + D), reduceArc(G + M), reduceArc(G + D + G + M)];
   const vish = [reduceArc(ajna[0] + D), reduceArc(ajna[1] + M), reduceArc(ajna[0] + D + ajna[1] + M)];
@@ -404,7 +482,6 @@ function calcChakras(birthStr) {
   const manip = [reduceArc(anah[0] + D), reduceArc(anah[1] + G), reduceArc(anah[0] + D + anah[1] + G)];
   const svad = [reduceArc(manip[0] + D), reduceArc(manip[1] + M), reduceArc(manip[0] + D + manip[1] + M)];
   const mul = [G, reduceArc(D + M + G), reduceArc(G + D + M + G)];
-
   return [
     ['7. Сахасрара', '#2b0b4f', sah],
     ['6. Аджна', '#1e3c72', ajna],
@@ -420,10 +497,7 @@ function renderChakraTable(birthStr) {
   const ch = calcChakras(birthStr);
   let html = '<thead><tr><th>Чакра</th><th>Программа</th></tr></thead><tbody>';
   ch.forEach(row => {
-    html += `<tr style="background:${row[1]}">` +
-      `<td>${row[0]}</td>` +
-      `<td>${row[2].join(', ')}</td>` +
-    `</tr>`;
+    html += `<tr style="background:${row[1]}"><td>${row[0]}</td><td>${row[2].join(', ')}</td></tr>`;
   });
   html += '</tbody>';
   return html;
@@ -440,7 +514,7 @@ function calculate() {
   const p = calcPythagoras(birth);
   const solar = calcSolarCycle(birth, today);
   const dst = calcDestiny(birth);
-
+  const prognosis = calcPrognosis(birth);
   const [by, bm, bd] = birth.split('-');
   const solarBirth = `${solar.startYear}-${bm}-${bd}`;
   const dstSolar = calcDestiny(solarBirth);
@@ -449,20 +523,13 @@ function calculate() {
     `${p.first} · ${p.second} · ${p.third} · ${p.fourth}`;
 
   const karma = calcKarma(birth, p.second);
-  document.getElementById('karmaTable').innerHTML =
-    `<tr class="top-row">` + karma.top.map(v => `<td>${v}</td>`).join('') + `</tr>` +
-    `<tr class="bot-row">` + karma.bot.map(v => `<td>${v}</td>`).join('') + `</tr>`;
-  document.getElementById('karmaAges').innerHTML =
-    karma.ages.map(a => `<span>${a}</span>`).join('');
+  document.getElementById('karmaSvg').innerHTML = renderKarmaSVG(karma);
 
   document.getElementById('matrix').innerHTML = renderMatrix(p.counts, null);
   document.getElementById('loShuMatrix').innerHTML = renderMatrix(calcLoShu(p.dateDigits), LOSHU_LAYOUT);
 
   document.getElementById('yearsList').innerHTML = solar.list.map(item =>
-    `<div class="year-row ${item.current ? 'current' : ''}">` +
-      `<span class="yr">${item.year}</span>` +
-      `<span class="num">${item.num}</span>` +
-    `</div>`
+    `<div class="year-row ${item.current ? 'current' : ''}"><span class="yr">${item.year}</span><span class="num">${item.num}</span></div>`
   ).join('');
 
   document.getElementById('arcanList').innerHTML = solar.list.map(item =>
@@ -474,9 +541,9 @@ function calculate() {
 
   document.getElementById('chakraTable').innerHTML = renderChakraTable(birth);
 
-  document.getElementById('destinyMatrix').innerHTML = renderDestinySVG(dst);
+  document.getElementById('destinyMatrix').innerHTML = renderDestinySVG(dst, true, prognosis);
   document.getElementById('solarTitle').textContent = `Солярная (${solar.startYear})`;
-  document.getElementById('solarMatrix').innerHTML = renderDestinySVG(dstSolar);
+  document.getElementById('solarMatrix').innerHTML = renderDestinySVG(dstSolar, false, null);
 }
 
 document.getElementById('birthDate').addEventListener('change', calculate);
