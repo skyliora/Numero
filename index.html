@@ -47,25 +47,25 @@
   .card.dates-card { padding: 4px; margin-bottom: 4px; }
   .row { display: flex; gap: 4px; flex-wrap: nowrap; }
   .row > div { flex: 1; min-width: 0; }
-  .row.dates-row { display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap; }
+  .row.dates-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
   .row.dates-row > div { flex: 0 0 auto; }
-  label { display: block; font-size: .6rem; color: #fff; margin-bottom: 1px; font-weight: 600; }
+  label { display: block; font-size: .9rem; color: #fff; margin-bottom: 2px; font-weight: 700; }
   input[type="date"] {
-    width: 112px;
-    padding: 2px 4px;
-    border-radius: 5px;
+    width: 150px;
+    padding: 4px 6px;
+    border-radius: 6px;
     border: 1px solid rgba(124,92,255,.3);
     background: #12162e;
     color: #fff;
-    font-size: .72rem;
-    font-weight: 600;
+    font-size: .9rem;
+    font-weight: 700;
     margin-bottom: 0;
   }
   input[type="date"]:focus { outline: none; border-color: var(--accent); }
   .result { display: none; }
   .result.show { display: block; }
-  .top-line { display: flex; gap: 10px; align-items: center; justify-content: flex-start; flex-wrap: wrap; }
-  .work-numbers { font-size: 1.1rem; font-weight: 700; color: var(--accent2); letter-spacing: 1px; text-align: left; }
+  .top-line { display: flex; gap: 14px; align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; }
+  .work-numbers { font-size: .95rem; font-weight: 700; color: var(--accent2); letter-spacing: 1px; text-align: left; align-self: center; margin-left: 10px; }
   .layout { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
   .left-col { flex: 0 0 210px; max-width: 210px; }
   .mid-col { flex: 0 0 230px; max-width: 230px; }
@@ -117,15 +117,16 @@
   .matrix-card { flex: 0 0 49%; max-width: 49%; min-width: 260px; }
   .matrix-card h3 { text-align: center; font-size: .78rem; margin: 0 0 3px; color: var(--accent2); }
   .matrix-svg { width: 100%; height: auto; display: block; }
-  .chakra-table { width: auto; border-collapse: collapse; font-size: .62rem; margin-bottom: 4px; display: inline-table; }
-  .chakra-table th, .chakra-table td { padding: 1px 5px; text-align: left; border: 1px solid rgba(255,255,255,.08); line-height: 1.15; white-space: nowrap; }
-  .chakra-table th { color: var(--muted); font-weight: 600; text-align: left; }
-  .chakra-table td { color: #fff; font-weight: 700; }
+  .chakra-table { width: auto; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 6px; display: inline-table; }
+  .chakra-table th, .chakra-table td { padding: 3px 8px; text-align: left; border: 1px solid rgba(255,255,255,.08); line-height: 1.2; white-space: nowrap; }
+  .chakra-table th { color: var(--muted); font-weight: 700; text-align: left; font-size: 0.95rem; }
+  .chakra-table td { color: #fff; font-weight: 700; font-size: 0.95rem; }
 </style>
 </head>
 <body>
 <div class="container">
   <h1>Комплексный анализ и прогностика</h1>
+
   <div class="card dates-card">
     <div class="row dates-row">
       <div>
@@ -136,15 +137,20 @@
         <label>Сегодня</label>
         <input type="date" id="todayDate">
       </div>
+      <div class="work-numbers" id="workNumbers"></div>
     </div>
   </div>
+
   <div id="result" class="result">
     <div class="card">
       <div class="top-line">
-        <div class="work-numbers" id="workNumbers"></div>
         <div id="karmaSvg"></div>
+        <div style="display:inline-block;">
+          <table class="chakra-table" id="chakraTable"></table>
+        </div>
       </div>
     </div>
+
     <div class="layout">
       <div class="left-col">
         <div class="card">
@@ -156,6 +162,7 @@
           <div class="matrix loshu" id="loShuMatrix"></div>
         </div>
       </div>
+
       <div class="mid-col">
         <div class="card">
           <h2 style="color: var(--current)">Личный год</h2>
@@ -170,11 +177,9 @@
           <div class="personal-now" id="personalNow"></div>
         </div>
       </div>
+
       <div class="right-col">
         <div class="card">
-          <div style="display:inline-block;">
-            <table class="chakra-table" id="chakraTable"></table>
-          </div>
           <h2 style="color: var(--accent2)">Матрица Судьбы</h2>
           <div class="matrices-row">
             <div class="matrix-card">
@@ -191,6 +196,7 @@
     </div>
   </div>
 </div>
+
 <script>
 function sumDigits(n) { return String(n).split('').reduce((a, b) => a + parseInt(b, 10), 0); }
 function reduce22(n) { n = Math.abs(n); while (n > 22) n = sumDigits(n); return n; }
@@ -275,9 +281,9 @@ function renderKarmaSVG(karma) {
     const ex = bx - 42;
     const ey = by + 42;
     svg += `<line x1="${bx}" y1="${by}" x2="${ex}" y2="${ey}" stroke="rgba(255,255,255,.35)" stroke-width="1"/>`;
-    const tx = bx - 26;
-    const ty = by + 34;
-    svg += `<text x="${tx}" y="${ty}" text-anchor="middle" fill="#e8e9f3" font-size="11" font-weight="600" transform="rotate(-45 ${tx} ${ty})">${karma.ages[i]}</text>`;
+    const tx = bx - 36;
+    const ty = by + 30;
+    svg += `<text x="${tx}" y="${ty}" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700" transform="rotate(-45 ${tx} ${ty})">${karma.ages[i]}</text>`;
   }
   svg += `</svg>`;
   return svg;
