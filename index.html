@@ -5,304 +5,390 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Комплексный анализ и прогностика</title>
 <style>
-  :root {
-    --bg: #0f1226;
-    --card: #1a1f3c;
-    --accent: #7c5cff;
-    --accent2: #4dd0e1;
-    --text: #e8e9f3;
-    --muted: #9aa0c3;
-    --pifagor: #ff9800;
-    --loshu: #ffb74d;
-    --current: #ffb74d;
-    --title: #ff5252;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #0f1226, #1a1f3c);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 12px;
-  }
-  .container { max-width: 950px; margin: 0 auto; }
-  h1 {
-    font-size: 1.5rem;
-    text-align: center;
-    margin: 4px 0 12px;
-    color: var(--title);
-    font-weight: 800;
-  }
-  .card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.3);
-    border: 1px solid rgba(124,92,255,.15);
-  }
-  label {
-    display: block;
-    font-size: .85rem;
-    color: #ffffff;
-    margin-bottom: 4px;
-    font-weight: 600;
-  }
-  input[type="date"] {
-    width: 100%;
-    padding: 12px;
-    border-radius: 9px;
-    border: 1px solid rgba(124,92,255,.3);
-    background: #12162e;
-    color: #ffffff;
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin-bottom: 6px;
-  }
-  input[type="date"]:focus { outline: none; border-color: var(--accent); }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  .row > div { flex: 1; min-width: 135px; }
-  .result { display: none; }
-  .result.show { display: block; }
-  .work-numbers {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--accent2);
-    letter-spacing: 1px;
-    text-align: center;
-  }
-  .squares-row {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-  .square-col {
-    flex: 0 0 300px;
-    max-width: 300px;
-    min-width: 260px;
-  }
-  h2 {
-    font-size: .95rem;
-    margin: 0 0 8px;
-    text-align: center;
-  }
-  .matrix {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-  }
-  .cell {
-    background: #12162e;
-    border-radius: 7px;
-    padding: 9px 3px;
-    text-align: center;
-    border: 1px solid rgba(124,92,255,.2);
-    min-height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .cell .digits {
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    word-break: break-all;
-  }
-  .cell.empty .digits { color: #3a3f60; }
-  .matrix.pifagor .cell .digits { color: var(--pifagor); }
-  .matrix.loshu .cell .digits { color: var(--loshu); }
-  .years-list {
-    display: flex;
-    flex-direction: row;
-    gap: 6px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .year-row {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 5px 9px;
-    border-radius: 6px;
-    background: #12162e;
-    border: 1px solid rgba(124,92,255,.12);
-    font-size: .85rem;
-    color: var(--muted);
-    flex: 0 0 auto;
-  }
-  .year-row.current {
-    border-color: var(--current);
-    background: rgba(255,183,77,.12);
-    color: var(--text);
-    font-weight: 700;
-  }
-  .year-row .yr { font-weight: 600; }
-  .year-row .num { font-weight: 700; color: var(--accent2); }
-  .year-row.current .num { color: var(--current); }
-  .personal-now {
-    margin-top: 8px;
-    font-size: .9rem;
-    line-height: 1.6;
-    color: var(--text);
-    text-align: center;
-  }
-  .personal-now span { color: var(--accent2); font-weight: 700; }
+  :root {
+    --bg: #0f1226;
+    --card: #1a1f3c;
+    --accent: #7c5cff;
+    --accent2: #4dd0e1;
+    --text: #e8e9f3;
+    --muted: #9aa0c3;
+    --pifagor: #ff9800;
+    --loshu: #ffb74d;
+    --current: #ffb74d;
+    --title: #ff2a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f1226, #1a1f3c);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 12px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 4px 0 12px;
+    color: var(--title);
+    font-weight: 900;
+    text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 6px #fff;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    border: 1px solid rgba(124,92,255,.15);
+  }
+  label { display: block; font-size: .85rem; color: #fff; margin-bottom: 4px; font-weight: 600; }
+  input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(124,92,255,.3);
+    background: #12162e;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  input[type="date"]:focus { outline: none; border-color: var(--accent); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 135px; }
+  .result { display: none; }
+  .result.show { display: block; }
+  .work-numbers {
+    font-size: 1.25rem; font-weight: 700; color: var(--accent2);
+    letter-spacing: 1px; text-align: center;
+  }
+  .layout { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+  .left-col { flex: 0 0 260px; max-width: 260px; }
+  .mid-col { flex: 0 0 200px; max-width: 200px; }
+  .right-col { flex: 1 1 520px; min-width: 320px; }
+  h2 { font-size: .9rem; margin: 0 0 8px; text-align: center; }
+  .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .cell {
+    background: #12162e; border-radius: 6px; padding: 7px 2px;
+    text-align: center; border: 1px solid rgba(124,92,255,.2);
+    min-height: 46px; display: flex; align-items: center; justify-content: center;
+  }
+  .cell .digits { font-size: 1rem; font-weight: 700; letter-spacing: 1px; word-break: break-all; }
+  .cell.empty .digits { color: #3a3f60; }
+  .matrix.pifagor .cell .digits { color: var(--pifagor); }
+  .matrix.loshu .cell .digits { color: var(--loshu); }
+  .years-list {
+    display: flex; flex-direction: column; gap: 3px;
+    max-height: 300px; overflow-y: auto; padding-right: 2px;
+  }
+  .year-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 3px 7px; border-radius: 6px; background: #12162e;
+    border: 1px solid rgba(124,92,255,.12); font-size: .82rem; color: var(--muted);
+  }
+  .year-row.current {
+    border-color: var(--current); background: rgba(255,183,77,.12);
+    color: var(--text); font-weight: 700;
+  }
+  .year-row .yr { font-weight: 600; }
+  .year-row .num { font-weight: 700; color: var(--accent2); }
+  .year-row.current .num { color: var(--current); }
+  .personal-now { margin-top: 8px; font-size: .85rem; line-height: 1.6; text-align: center; }
+  .personal-now span { color: var(--accent2); font-weight: 700; }
+  .pred {
+    margin-top: 10px; font-size: .85rem; line-height: 1.7;
+    background: #12162e; border-radius: 10px; padding: 10px;
+    border: 1px solid rgba(124,92,255,.15);
+  }
+  .pred-title { font-weight: 700; color: var(--accent2); margin-bottom: 4px; }
+  .pred-row { display: flex; justify-content: space-between; gap: 8px; }
+  .pred-row .lbl { color: var(--muted); }
+  .pred-row .val { color: var(--text); font-weight: 700; }
+  .chakra-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .8rem; }
+  .chakra-table th, .chakra-table td { padding: 5px 6px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
+  .chakra-table th { color: var(--muted); font-weight: 600; }
+  .chakra-table td { color: #fff; font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>Комплексный анализ и прогностика</h1>
+  <h1>Комплексный анализ и прогностика</h1>
 
-  <div class="card">
-    <div class="row">
-      <div>
-        <label>Дата рождения</label>
-        <input type="date" id="birthDate">
-      </div>
-      <div>
-        <label>Сегодня</label>
-        <input type="date" id="todayDate">
-      </div>
-    </div>
-  </div>
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Дата рождения</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div>
+        <label>Сегодня</label>
+        <input type="date" id="todayDate">
+      </div>
+    </div>
+  </div>
 
-  <div id="result" class="result">
-    <div class="card">
-      <div class="work-numbers" id="workNumbers"></div>
-    </div>
+  <div id="result" class="result">
+    <div class="card">
+      <div class="work-numbers" id="workNumbers"></div>
+    </div>
 
-    <div class="squares-row">
-      <div class="square-col card">
-        <h2 style="color: var(--pifagor)">Квадрат Пифагора</h2>
-        <div class="matrix pifagor" id="matrix"></div>
-      </div>
-      <div class="square-col card">
-        <h2 style="color: var(--loshu)">Квадрат Ло Шу</h2>
-        <div class="matrix loshu" id="loShuMatrix"></div>
-      </div>
-    </div>
+    <div class="layout">
+      <div class="left-col">
+        <div class="card">
+          <h2 style="color: var(--pifagor)">Квадрат Пифагора</h2>
+          <div class="matrix pifagor" id="matrix"></div>
+        </div>
+        <div class="card">
+          <h2 style="color: var(--loshu)">Квадрат Ло Шу</h2>
+          <div class="matrix loshu" id="loShuMatrix"></div>
+        </div>
+      </div>
 
-    <div class="card">
-      <div class="years-list" id="yearsList"></div>
-      <div class="personal-now" id="personalNow"></div>
-    </div>
-  </div>
+      <div class="mid-col">
+        <div class="card">
+          <h2 style="color: var(--current)">Личный год</h2>
+          <div class="years-list" id="yearsList"></div>
+          <div class="personal-now" id="personalNow"></div>
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="card">
+          <h2 style="color: var(--accent2)">Матрица Судьбы</h2>
+          <div id="destinyMatrix"></div>
+          <div class="pred" id="predBlock"></div>
+          <table class="chakra-table" id="chakraTable"></table>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
 function sumDigits(n) { return String(n).split('').reduce((a, b) => a + parseInt(b, 10), 0); }
-function reduceFull(n) { n = Math.abs(n); while (n > 9) n = sumDigits(n); return n; }
+function reduce22(n) { n = Math.abs(n); while (n > 22) n = sumDigits(n); return n; }
 function pad(n) { return String(n).padStart(2, '0'); }
 
+// Пифагор
 function calcPythagoras(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const dateDigits = `${pad(d)}${pad(m)}${y}`.split('').map(Number);
-  const first = dateDigits.reduce((a, b) => a + b, 0);
-  const second = sumDigits(first);
-  const firstNonZero = dateDigits.find(x => x !== 0) || 0;
-  const third = first - 2 * firstNonZero;
-  const fourth = sumDigits(third);
-
-  const allDigits = [
-    ...dateDigits,
-    ...String(first).split('').map(Number),
-    ...String(second).split('').map(Number),
-    ...String(third).split('').map(Number),
-    ...String(fourth).split('').map(Number)
-  ];
-  const counts = {};
-  for (let i = 1; i <= 9; i++) counts[i] = 0;
-  allDigits.forEach(dig => { if (dig >= 1 && dig <= 9) counts[dig]++; });
-
-  return { dateDigits, first, second, third, fourth, counts };
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dateDigits = `${pad(d)}${pad(m)}${y}`.split('').map(Number);
+  const first = dateDigits.reduce((a, b) => a + b, 0);
+  const second = sumDigits(first);
+  const firstNonZero = dateDigits.find(x => x !== 0) || 0;
+  const third = first - 2 * firstNonZero;
+  const fourth = sumDigits(third);
+  const allDigits = [
+    ...dateDigits,
+    ...String(first).split('').map(Number),
+    ...String(second).split('').map(Number),
+    ...String(third).split('').map(Number),
+    ...String(fourth).split('').map(Number)
+  ];
+  const counts = {};
+  for (let i = 1; i <= 9; i++) counts[i] = 0;
+  allDigits.forEach(dig => { if (dig >= 1 && dig <= 9) counts[dig]++; });
+  return { dateDigits, first, second, third, fourth, counts };
 }
 
-const LOSHU_LAYOUT = [
-  [4, 9, 2],
-  [3, 5, 7],
-  [8, 1, 6]
+const LOSHU_LAYOUT = [[4,9,2],[3,5,7],[8,1,6]];
+function calcLoShu(digits) {
+  const counts = {};
+  for (let i = 1; i <= 9; i++) counts[i] = 0;
+  digits.forEach(d => { if (d >= 1 && d <= 9) counts[d]++; });
+  return counts;
+}
+function renderMatrix(counts, layout) {
+  let html = '';
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      const num = layout ? layout[r][c] : (r * 3 + c + 1);
+      const cnt = counts[num] || 0;
+      const digits = cnt > 0 ? String(num).repeat(cnt) : '';
+      html += `<div class="cell ${cnt === 0 ? 'empty' : ''}"><div class="digits">${digits || '—'}</div></div>`;
+    }
+  }
+  return html;
+}
+
+// Годы
+function calcSolarCycle(birthStr, todayStr) {
+  const [by, bm, bd] = birthStr.split('-').map(Number);
+  const [ty, tm, td] = todayStr.split('-').map(Number);
+  const birthdayThisYear = new Date(ty, bm - 1, bd);
+  const today = new Date(ty, tm - 1, td);
+  const startYear = today >= birthdayThisYear ? ty : ty - 1;
+  const personalYear = y => reduce22(sumDigits(bd) + sumDigits(bm) + sumDigits(y));
+  const currentYearNum = personalYear(startYear);
+  const personalMonth = reduce22(currentYearNum + tm);
+  const personalDay = reduce22(personalMonth + td);
+  const list = [];
+  for (let k = -8; k <= 8; k++) {
+    const yr = startYear + k;
+    list.push({ year: yr, num: personalYear(yr), current: k === 0 });
+  }
+  return { personalMonth, personalDay, list };
+}
+
+// Матрица Судьбы (по 22 арканам)
+function calcDestiny(birthStr) {
+  const [y, m, d] = birthStr.split('-').map(Number);
+  const A = reduce22(d);
+  const B = reduce22(m);
+  const C = reduce22(sumDigits(y));
+  const G = reduce22(A + B + C);
+  const D = reduce22(A + B + C + G);
+  const E = reduce22(A + B);
+  const J = reduce22(B + C);
+  const I = reduce22(C + G);
+  const Z = reduce22(A + G);
+  const K = reduce22(D + G);
+  const L = reduce22(D + C);
+  const M = reduce22(K + L);
+  const N = reduce22(K + M);
+  const O = reduce22(L + M);
+
+  // Предназначение
+  const sky = reduce22(B + G);
+  const earth = reduce22(A + C);
+  const personal = reduce22(sky + earth);
+  const manTask = reduce22(E + I);
+  const womanTask = reduce22(J + Z);
+  const social = reduce22(manTask + womanTask);
+  const spirit = reduce22(personal + social);
+
+  return { A,B,C,G,D,E,J,I,Z,K,L,M,N,O, sky,earth,personal,manTask,womanTask,social,spirit };
+}
+
+function renderDestinySVG(p) {
+  const W = 520, H = 520;
+  const cx = W / 2, cy = H / 2;
+  const R = 200; // радиус ромба
+  const r2 = 135; // квадрат
+
+  // вершины ромба (A слева, B сверху, C справа, G снизу)
+  const pts = {
+    A: [cx - R, cy],
+    B: [cx, cy - R],
+    C: [cx + R, cy],
+    G: [cx, cy + R],
+    // углы квадрата
+    E: [cx - r2, cy - r2],
+    J: [cx + r2, cy - r2],
+    I: [cx + r2, cy + r2],
+    Z: [cx - r2, cy + r2],
+    D: [cx, cy],
+    // внутренние
+    K: [cx, cy + 70],
+    L: [cx + 70, cy + 40],
+    M: [cx + 40, cy + 110],
+    N: [cx + 10, cy + 145],
+    O: [cx + 95, cy + 95]
+  };
+
+  function circle(x, y, val, color, r = 20, bold = false) {
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#12162e" stroke="${color}" stroke-width="${bold ? 3 : 1.5}"/>` +
+           `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="${color}" font-size="${bold ? 16 : 13}" font-weight="700">${val}</text>`;
+  }
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">`;
+  // ромб
+  svg += `<polygon points="${pts.A.join(',')} ${pts.B.join(',')} ${pts.C.join(',')} ${pts.G.join(',')}" fill="none" stroke="#7c5cff" stroke-width="2"/>`;
+  // квадрат
+  svg += `<polygon points="${pts.E.join(',')} ${pts.J.join(',')} ${pts.I.join(',')} ${pts.Z.join(',')}" fill="none" stroke="#4dd0e1" stroke-width="2"/>`;
+  // оси
+  svg += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
+  svg += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="rgba(255,255,255,.2)" stroke-width="1"/>`;
+  // диагонали
+  svg += `<line x1="${cx - r2}" y1="${cy - r2}" x2="${cx + r2}" y2="${cy + r2}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
+  svg += `<line x1="${cx + r2}" y1="${cy - r2}" x2="${cx - r2}" y2="${cy + r2}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
+
+  // кружки вершин и углов
+  svg += circle(pts.A[0], pts.A[1], p.A, '#9c6bff', 22, true);
+  svg += circle(pts.B[0], pts.B[1], p.B, '#9c6bff', 22, true);
+  svg += circle(pts.C[0], pts.C[1], p.C, '#ff5c5c', 22, true);
+  svg += circle(pts.G[0], pts.G[1], p.G, '#ff5c5c', 22, true);
+  svg += circle(pts.E[0], pts.E[1], p.E, '#9c6bff', 20, true);
+  svg += circle(pts.J[0], pts.J[1], p.J, '#9c6bff', 20, true);
+  svg += circle(pts.I[0], pts.I[1], p.I, '#9c6bff', 20, true);
+  svg += circle(pts.Z[0], pts.Z[1], p.Z, '#9c6bff', 20, true);
+  svg += circle(pts.D[0], pts.D[1], p.D, '#ffb74d', 24, true);
+
+  // внутренние
+  svg += circle(pts.K[0], pts.K[1], p.K, '#4dd0e1', 17);
+  svg += circle(pts.L[0], pts.L[1], p.L, '#4dd0e1', 17);
+  svg += circle(pts.M[0], pts.M[1], p.M, '#4dd0e1', 17);
+  svg += circle(pts.N[0], pts.N[1], p.N, '#4dd0e1', 15);
+  svg += circle(pts.O[0], pts.O[1], p.O, '#4dd0e1', 15);
+
+  svg += `</svg>`;
+  return svg;
+}
+
+const CHAKRAS = [
+  ['7. Сахасрара', '#2b0b4f'],
+  ['6. Аджна', '#1e3c72'],
+  ['5. Вишудха', '#1e88e5'],
+  ['4. Анахата', '#2e7d32'],
+  ['3. Манипура', '#f9a825'],
+  ['2. Свадхистана', '#e65100'],
+  ['1. Муладхара', '#8e1b1b']
 ];
 
-function calcLoShu(digits) {
-  const counts = {};
-  for (let i = 1; i <= 9; i++) counts[i] = 0;
-  digits.forEach(d => { if (d >= 1 && d <= 9) counts[d]++; });
-  return counts;
-}
-
-function renderMatrix(counts, layout) {
-  let html = '';
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      const num = layout ? layout[r][c] : (r * 3 + c + 1);
-      const cnt = counts[num] || 0;
-      const digits = cnt > 0 ? String(num).repeat(cnt) : '';
-      html += `<div class="cell ${cnt === 0 ? 'empty' : ''}"><div class="digits">${digits || '—'}</div></div>`;
-    }
-  }
-  return html;
-}
-
-function calcSolarCycle(birthStr, todayStr) {
-  const [by, bm, bd] = birthStr.split('-').map(Number);
-  const [ty, tm, td] = todayStr.split('-').map(Number);
-  const birthdayThisYear = new Date(ty, bm - 1, bd);
-  const today = new Date(ty, tm - 1, td);
-
-  const startYear = today >= birthdayThisYear ? ty : ty - 1;
-
-  const personalYear = y => reduceFull(sumDigits(bd) + sumDigits(bm) + sumDigits(y));
-  const currentYearNum = personalYear(startYear);
-  const personalMonth = reduceFull(currentYearNum + tm);
-  const personalDay = reduceFull(personalMonth + td);
-
-  const list = [];
-  for (let k = -4; k <= 8; k++) {
-    const yr = startYear + k;
-    const pn = personalYear(yr);
-    list.push({ year: yr, num: pn, current: k === 0 });
-  }
-  return { startYear, currentYearNum, personalMonth, personalDay, list };
+function renderChakraTable() {
+  let html = '<thead><tr><th>Чакра</th><th>Физика</th><th>Энергия</th><th>Эмоции</th></tr></thead><tbody>';
+  CHAKRAS.forEach(row => {
+    html += `<tr style="background:${row[1]}"><td>${row[0]}</td><td>—</td><td>—</td><td>—</td></tr>`;
+  });
+  html += '</tbody>';
+  return html;
 }
 
 function calculate() {
-  const birth = document.getElementById('birthDate').value;
-  const today = document.getElementById('todayDate').value || new Date().toISOString().slice(0, 10);
-  if (!birth) {
-    document.getElementById('result').classList.remove('show');
-    return;
-  }
+  const birth = document.getElementById('birthDate').value;
+  const today = document.getElementById('todayDate').value || new Date().toISOString().slice(0, 10);
+  if (!birth) {
+    document.getElementById('result').classList.remove('show');
+    return;
+  }
 
-  document.getElementById('result').classList.add('show');
-  const p = calcPythagoras(birth);
-  const solar = calcSolarCycle(birth, today);
+  document.getElementById('result').classList.add('show');
+  const p = calcPythagoras(birth);
+  const solar = calcSolarCycle(birth, today);
+  const dst = calcDestiny(birth);
 
-  document.getElementById('workNumbers').textContent =
-    `${p.first} · ${p.second} · ${p.third} · ${p.fourth}`;
+  document.getElementById('workNumbers').textContent =
+    `${p.first} · ${p.second} · ${p.third} · ${p.fourth}`;
 
-  document.getElementById('matrix').innerHTML = renderMatrix(p.counts, null);
+  document.getElementById('matrix').innerHTML = renderMatrix(p.counts, null);
+  const loShuCounts = calcLoShu(p.dateDigits);
+  document.getElementById('loShuMatrix').innerHTML = renderMatrix(loShuCounts, LOSHU_LAYOUT);
 
-  const loShuCounts = calcLoShu(p.dateDigits);
-  document.getElementById('loShuMatrix').innerHTML = renderMatrix(loShuCounts, LOSHU_LAYOUT);
+  document.getElementById('yearsList').innerHTML = solar.list.map(item =>
+    `<div class="year-row ${item.current ? 'current' : ''}">` +
+      `<span class="yr">${item.year}</span>` +
+      `<span class="num">${item.num}</span>` +
+    `</div>`
+  ).join('');
 
-  const listHtml = solar.list.map(item =>
-    `<div class="year-row ${item.current ? 'current' : ''}">` +
-      `<span class="yr">${item.year}</span>` +
-      `<span class="num">${item.num}</span>` +
-    `</div>`
-  ).join('');
-  document.getElementById('yearsList').innerHTML = listHtml;
+  document.getElementById('personalNow').innerHTML =
+    `Личный месяц <span>${solar.personalMonth}</span> · Личный день <span>${solar.personalDay}</span>`;
 
-  document.getElementById('personalNow').innerHTML =
-    `Личный месяц <span>${solar.personalMonth}</span> · ` +
-    `Личный день <span>${solar.personalDay}</span>`;
+  document.getElementById('destinyMatrix').innerHTML = renderDestinySVG(dst);
+
+  document.getElementById('predBlock').innerHTML =
+    `<div class="pred-title">Предназначение</div>` +
+    `<div class="pred-row"><span class="lbl">Личное</span><span class="val">${dst.sky} + ${dst.earth} = ${dst.personal}</span></div>` +
+    `<div class="pred-row"><span class="lbl">Социальное</span><span class="val">${dst.manTask} + ${dst.womanTask} = ${dst.social}</span></div>` +
+    `<div class="pred-row"><span class="lbl">Духовное</span><span class="val">${dst.personal} + ${dst.social} = ${dst.spirit}</span></div>`;
+
+  document.getElementById('chakraTable').innerHTML = renderChakraTable();
 }
 
 document.getElementById('birthDate').addEventListener('change', calculate);
 document.getElementById('todayDate').addEventListener('change', calculate);
-
 document.getElementById('todayDate').value = new Date().toISOString().slice(0, 10);
 </script>
 </body>
