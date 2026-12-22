@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Нумерология</title>
+<title>Комплексный анализ и прогностика</title>
 <style>
   :root {
     --bg: #0f1226;
@@ -12,9 +12,10 @@
     --accent2: #4dd0e1;
     --text: #e8e9f3;
     --muted: #9aa0c3;
-    --pifagor: #ffd54f;
-    --loshu: #4dd0e1;
+    --pifagor: #ff9800;
+    --loshu: #ffb74d;
     --current: #ffb74d;
+    --title: #ff5252;
   }
   * { box-sizing: border-box; }
   body {
@@ -27,12 +28,11 @@
   }
   .container { max-width: 950px; margin: 0 auto; }
   h1 {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
     text-align: center;
     margin: 4px 0 12px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--title);
+    font-weight: 800;
   }
   .card {
     background: var(--card);
@@ -42,15 +42,22 @@
     box-shadow: 0 4px 20px rgba(0,0,0,.3);
     border: 1px solid rgba(124,92,255,.15);
   }
-  label { display: block; font-size: .7rem; color: var(--muted); margin-bottom: 4px; }
+  label {
+    display: block;
+    font-size: .85rem;
+    color: #ffffff;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
   input[type="date"] {
     width: 100%;
-    padding: 9px;
+    padding: 12px;
     border-radius: 9px;
     border: 1px solid rgba(124,92,255,.3);
     background: #12162e;
-    color: var(--text);
-    font-size: .9rem;
+    color: #ffffff;
+    font-size: 1.05rem;
+    font-weight: 600;
     margin-bottom: 6px;
   }
   input[type="date"]:focus { outline: none; border-color: var(--accent); }
@@ -65,16 +72,27 @@
     letter-spacing: 1px;
     text-align: center;
   }
-  .layout {
+  .squares-row {
     display: flex;
     gap: 10px;
-    align-items: flex-start;
     flex-wrap: wrap;
+    justify-content: center;
   }
-  .left-col { flex: 1 1 280px; min-width: 260px; }
-  .right-col { flex: 0 0 210px; min-width: 190px; }
-  h2 { font-size: .85rem; margin: 0 0 8px; }
-  .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .square-col {
+    flex: 0 0 300px;
+    max-width: 300px;
+    min-width: 260px;
+  }
+  h2 {
+    font-size: .95rem;
+    margin: 0 0 8px;
+    text-align: center;
+  }
+  .matrix {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
   .cell {
     background: #12162e;
     border-radius: 7px;
@@ -86,28 +104,33 @@
     align-items: center;
     justify-content: center;
   }
-  .cell .digits { font-size: 1.1rem; font-weight: 700; letter-spacing: 1.5px; word-break: break-all; }
+  .cell .digits {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    word-break: break-all;
+  }
   .cell.empty .digits { color: #3a3f60; }
   .matrix.pifagor .cell .digits { color: var(--pifagor); }
   .matrix.loshu .cell .digits { color: var(--loshu); }
   .years-list {
     display: flex;
-    flex-direction: column;
-    gap: 3px;
-    max-height: 320px;
-    overflow-y: auto;
-    padding-right: 2px;
+    flex-direction: row;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
   .year-row {
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    padding: 4px 8px;
+    padding: 5px 9px;
     border-radius: 6px;
     background: #12162e;
     border: 1px solid rgba(124,92,255,.12);
     font-size: .85rem;
     color: var(--muted);
+    flex: 0 0 auto;
   }
   .year-row.current {
     border-color: var(--current);
@@ -119,17 +142,18 @@
   .year-row .num { font-weight: 700; color: var(--accent2); }
   .year-row.current .num { color: var(--current); }
   .personal-now {
-    margin-top: 10px;
-    font-size: .85rem;
-    line-height: 1.7;
+    margin-top: 8px;
+    font-size: .9rem;
+    line-height: 1.6;
     color: var(--text);
+    text-align: center;
   }
   .personal-now span { color: var(--accent2); font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>✦ Нумерология</h1>
+  <h1>Комплексный анализ и прогностика</h1>
 
   <div class="card">
     <div class="row">
@@ -149,25 +173,20 @@
       <div class="work-numbers" id="workNumbers"></div>
     </div>
 
-    <div class="layout">
-      <div class="left-col">
-        <div class="card">
-          <h2 style="color: var(--pifagor)">Квадрат Пифагора</h2>
-          <div class="matrix pifagor" id="matrix"></div>
-        </div>
-        <div class="card">
-          <h2 style="color: var(--loshu)">Квадрат Ло Шу</h2>
-          <div class="matrix loshu" id="loShuMatrix"></div>
-        </div>
+    <div class="squares-row">
+      <div class="square-col card">
+        <h2 style="color: var(--pifagor)">Квадрат Пифагора</h2>
+        <div class="matrix pifagor" id="matrix"></div>
       </div>
+      <div class="square-col card">
+        <h2 style="color: var(--loshu)">Квадрат Ло Шу</h2>
+        <div class="matrix loshu" id="loShuMatrix"></div>
+      </div>
+    </div>
 
-      <div class="right-col">
-        <div class="card">
-          <h2 style="color: var(--current)">Личный год</h2>
-          <div class="years-list" id="yearsList"></div>
-          <div class="personal-now" id="personalNow"></div>
-        </div>
-      </div>
+    <div class="card">
+      <div class="years-list" id="yearsList"></div>
+      <div class="personal-now" id="personalNow"></div>
     </div>
   </div>
 </div>
@@ -240,7 +259,7 @@ function calcSolarCycle(birthStr, todayStr) {
   const personalDay = reduceFull(personalMonth + td);
 
   const list = [];
-  for (let k = -8; k <= 8; k++) {
+  for (let k = -4; k <= 8; k++) {
     const yr = startYear + k;
     const pn = personalYear(yr);
     list.push({ year: yr, num: pn, current: k === 0 });
@@ -277,7 +296,7 @@ function calculate() {
   document.getElementById('yearsList').innerHTML = listHtml;
 
   document.getElementById('personalNow').innerHTML =
-    `Личный месяц <span>${solar.personalMonth}</span><br>` +
+    `Личный месяц <span>${solar.personalMonth}</span> · ` +
     `Личный день <span>${solar.personalDay}</span>`;
 }
 
