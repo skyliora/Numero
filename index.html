@@ -3,318 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Нумерология — Пифагор + Ло Шу</title>
+<title>Нумерология</title>
 <style>
-  :root {
-    --bg: #0f1226;
-    --card: #1a1f3c;
-    --accent: #7c5cff;
-    --accent2: #4dd0e1;
-    --text: #e8e9f3;
-    --muted: #9aa0c3;
-    --warn: #ffb74d;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #0f1226, #1a1f3c);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 16px;
-  }
-  .container { max-width: 950px; margin: 0 auto; }
-  h1 {
-    font-size: 1.6rem;
-    text-align: center;
-    margin: 8px 0 4px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .subtitle { text-align: center; color: var(--muted); font-size: .85rem; margin-bottom: 20px; }
-  .card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.3);
-    border: 1px solid rgba(124,92,255,.15);
-  }
-  label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
-  input[type="date"] {
-    width: 100%;
-    padding: 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(124,92,255,.3);
-    background: #12162e;
-    color: var(--text);
-    font-size: 1rem;
-    margin-bottom: 12px;
-  }
-  input:focus { outline: none; border-color: var(--accent); }
-  .row { display: flex; gap: 12px; flex-wrap: wrap; }
-  .row > div { flex: 1; min-width: 150px; }
-  button {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    color: #fff;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity .2s;
-  }
-  button:hover { opacity: .9; }
-  .result { display: none; }
-  .result.show { display: block; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-  .num-box {
-    background: #12162e;
-    border-radius: 12px;
-    padding: 14px;
-    text-align: center;
-    border: 1px solid rgba(124,92,255,.2);
-  }
-  .num-box .val { font-size: 1.7rem; font-weight: 700; color: var(--accent2); }
-  .num-box .lbl { font-size: .75rem; color: var(--muted); margin-top: 4px; line-height: 1.3; }
-  .num-box.highlight { border-color: var(--accent); background: rgba(124,92,255,.12); }
-  h2 { font-size: 1.05rem; margin: 0 0 12px; color: var(--accent2); }
-  .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
-  .cell {
-    background: #12162e;
-    border-radius: 10px;
-    padding: 10px 6px;
-    text-align: center;
-    border: 1px solid rgba(124,92,255,.2);
-    min-height: 70px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .cell .digits { font-size: 1.3rem; font-weight: 700; color: var(--accent2); letter-spacing: 2px; word-break: break-all; }
-  .cell .pos { font-size: .65rem; color: var(--muted); margin-top: 2px; }
-  .cell.empty .digits { color: #3a3f60; }
-  .desc { font-size: .8rem; color: var(--muted); margin-top: 12px; line-height: 1.5; }
-  .pill { display: inline-block; background: rgba(124,92,255,.15); padding: 4px 10px; border-radius: 20px; font-size: .78rem; margin: 3px; }
-  .date-string { font-size: .95rem; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
-  .date-string b { color: var(--warn); }
+  :root {
+    --bg: #0f1226;
+    --card: #1a1f3c;
+    --accent: #7c5cff;
+    --accent2: #4dd0e1;
+    --text: #e8e9f3;
+    --muted: #9aa0c3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f1226, #1a1f3c);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 14px;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin: 6px 0 14px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.3);
+    border: 1px solid rgba(124,92,255,.15);
+  }
+  label { display: block; font-size: .75rem; color: var(--muted); margin-bottom: 4px; }
+  input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(124,92,255,.3);
+    background: #12162e;
+    color: var(--text);
+    font-size: .95rem;
+    margin-bottom: 8px;
+  }
+  input[type="date"]:focus { outline: none; border-color: var(--accent); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 140px; }
+  .result { display: none; }
+  .result.show { display: block; }
+  h2 { font-size: .95rem; margin: 0 0 10px; color: var(--accent2); }
+  .date-digits {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--accent2);
+    margin-bottom: 6px;
+  }
+  .work-numbers {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+  .work-numbers span { color: var(--accent2); }
+  .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 280px; margin: 0 auto; }
+  .cell {
+    background: #12162e;
+    border-radius: 8px;
+    padding: 12px 4px;
+    text-align: center;
+    border: 1px solid rgba(124,92,255,.2);
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cell .digits { font-size: 1.3rem; font-weight: 700; color: var(--accent2); letter-spacing: 2px; word-break: break-all; }
+  .cell.empty .digits { color: #3a3f60; }
+  .solar-line {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow-x: auto;
+    padding: 4px 0;
+  }
+  .solar-line span { color: var(--accent2); font-size: 1.15rem; }
+  .solar-line .sep { color: var(--muted); margin: 0 6px; font-weight: 400; }
 </style>
 </head>
 <body>
 <div class="container">
-  <h1>✦ Нумерология</h1>
-  <div class="subtitle">Пифагор · рабочие числа · Ло Шу · солярный год</div>
+  <h1>✦ Нумерология</h1>
 
-  <div class="card">
-    <div class="row">
-      <div>
-        <label>Дата рождения человека</label>
-        <input type="date" id="birthDate">
-      </div>
-      <div>
-        <label>Сегодняшняя дата</label>
-        <input type="date" id="todayDate">
-      </div>
-    </div>
-    <button onclick="calculate()">Рассчитать</button>
-  </div>
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Дата рождения</label>
+        <input type="date" id="birthDate">
+      </div>
+      <div>
+        <label>Сегодня</label>
+        <input type="date" id="todayDate">
+      </div>
+    </div>
+  </div>
 
-  <div id="result" class="result">
-    <div class="card">
-      <h2>Дата рождения и рабочие числа (Пифагор)</h2>
-      <div class="date-string" id="dateString"></div>
-      <div class="grid" id="workNumbers"></div>
-      <div class="desc" id="workDesc"></div>
-    </div>
+  <div id="result" class="result">
+    <div class="card">
+      <div class="date-digits" id="dateDigits"></div>
+      <div class="work-numbers" id="workNumbers"></div>
+    </div>
 
-    <div class="card">
-      <h2>Квадрат Пифагора (психоматрица)</h2>
-      <div class="matrix" id="matrix"></div>
-      <div class="desc" id="matrixDesc"></div>
-    </div>
+    <div class="card">
+      <h2>Квадрат Пифагора</h2>
+      <div class="matrix" id="matrix"></div>
+    </div>
 
-    <div class="card">
-      <h2>Квадрат Ло Шу</h2>
-      <div class="matrix" id="loShuMatrix"></div>
-      <div class="desc" id="loShuDesc"></div>
-    </div>
+    <div class="card">
+      <h2>Квадрат Ло Шу</h2>
+      <div class="matrix" id="loShuMatrix"></div>
+    </div>
 
-    <div class="card">
-      <h2>Солярный (индивидуальный) год</h2>
-      <div class="grid" id="solarGrid"></div>
-      <div class="desc" id="solarDesc"></div>
-    </div>
-
-    <div class="card">
-      <h2>Число судьбы</h2>
-      <div class="grid" id="fateGrid"></div>
-      <div class="desc">Число судьбы — это второе рабочее число Пифагора (сумма цифр первого рабочего числа).</div>
-    </div>
-  </div>
+    <div class="card">
+      <div class="solar-line" id="solarLine"></div>
+    </div>
+  </div>
 </div>
 
 <script>
-// ---------- Утилиты ----------
 function sumDigits(n) { return String(n).split('').reduce((a, b) => a + parseInt(b, 10), 0); }
 function reduceFull(n) { n = Math.abs(n); while (n > 9) n = sumDigits(n); return n; }
 function pad(n) { return String(n).padStart(2, '0'); }
 
-// ---------- Пифагор + рабочие числа ----------
 function calcPythagoras(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const dateDigits = `${pad(d)}${pad(m)}${y}`.split('').map(Number);
-  const first = dateDigits.reduce((a, b) => a + b, 0);
-  const second = sumDigits(first);
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const dateDigits = `${pad(d)}${pad(m)}${y}`.split('').map(Number);
+  const first = dateDigits.reduce((a, b) => a + b, 0);
+  const second = sumDigits(first);
+  const firstNonZero = dateDigits.find(x => x !== 0) || 0;
+  const third = first - 2 * firstNonZero;
+  const fourth = sumDigits(third);
 
-  // первая ненулевая цифра даты
-  const firstNonZero = dateDigits.find(x => x !== 0) || 0;
-  const third = first - 2 * firstNonZero;
-  const fourth = sumDigits(third);
+  const allDigits = [
+    ...dateDigits,
+    ...String(first).split('').map(Number),
+    ...String(second).split('').map(Number),
+    ...String(third).split('').map(Number),
+    ...String(fourth).split('').map(Number)
+  ];
+  const counts = {};
+  for (let i = 1; i <= 9; i++) counts[i] = 0;
+  allDigits.forEach(dig => { if (dig >= 1 && dig <= 9) counts[dig]++; });
 
-  const allDigits = [
-    ...dateDigits,
-    ...String(first).split('').map(Number),
-    ...String(second).split('').map(Number),
-    ...String(third).split('').map(Number),
-    ...String(fourth).split('').map(Number)
-  ];
-  const counts = {};
-  for (let i = 1; i <= 9; i++) counts[i] = 0;
-  allDigits.forEach(dig => { if (dig >= 1 && dig <= 9) counts[dig]++; });
-
-  return { dateDigits, first, second, third, fourth, firstNonZero, counts };
+  return { dateDigits, first, second, third, fourth, counts };
 }
 
-// ---------- Ло Шу ----------
 const LOSHU_LAYOUT = [
-  [4, 9, 2],
-  [3, 5, 7],
-  [8, 1, 6]
+  [4, 9, 2],
+  [3, 5, 7],
+  [8, 1, 6]
 ];
+
 function calcLoShu(digits) {
-  const counts = {};
-  for (let i = 1; i <= 9; i++) counts[i] = 0;
-  digits.forEach(d => { if (d >= 1 && d <= 9) counts[d]++; });
-  return counts;
-}
-function renderLoShu(counts) {
-  let html = '';
-  for (let r = 0; r < 3; r++) {
-    for (let c = 0; c < 3; c++) {
-      const num = LOSHU_LAYOUT[r][c];
-      const cnt = counts[num] || 0;
-      const digits = cnt > 0 ? String(num).repeat(cnt) : '';
-      html += `
-        <div class="cell ${cnt === 0 ? 'empty' : ''}">
-          <div class="digits">${digits || '—'}</div>
-          <div class="pos">${num}</div>
-        </div>`;
-    }
-  }
-  return html;
+  const counts = {};
+  for (let i = 1; i <= 9; i++) counts[i] = 0;
+  digits.forEach(d => { if (d >= 1 && d <= 9) counts[d]++; });
+  return counts;
 }
 
-// ---------- Солярный (индивидуальный) год ----------
+function renderMatrix(counts, layout) {
+  let html = '';
+  for (let r = 0; r < 3; r++) {
+    for (let c = 0; c < 3; c++) {
+      let num;
+      if (layout) {
+        num = layout[r][c];
+      } else {
+        num = r * 3 + c + 1;
+      }
+      const cnt = counts[num] || 0;
+      const digits = cnt > 0 ? String(num).repeat(cnt) : '';
+      html += `<div class="cell ${cnt === 0 ? 'empty' : ''}"><div class="digits">${digits || '—'}</div></div>`;
+    }
+  }
+  return html;
+}
+
 function calcSolarYear(birthStr, todayStr) {
-  const [by, bm, bd] = birthStr.split('-').map(Number);
-  const [ty, tm, td] = todayStr.split('-').map(Number);
-
-  const birthdayThisYear = new Date(ty, bm - 1, bd);
-  const today = new Date(ty, tm - 1, td);
-  const solarYearNumber = today >= birthdayThisYear ? ty : ty - 1;
-  const cycleYear = solarYearNumber;
-
-  const personalYear = reduceFull(sumDigits(bd) + sumDigits(bm) + sumDigits(cycleYear));
-  const personalMonth = reduceFull(personalYear + tm);
-  const personalDay = reduceFull(personalMonth + td);
-
-  return {
-    cycleYear,
-    personalYear,
-    personalMonth,
-    personalDay,
-    birthdayPassed: today >= birthdayThisYear
-  };
+  const [by, bm, bd] = birthStr.split('-').map(Number);
+  const [ty, tm, td] = todayStr.split('-').map(Number);
+  const birthdayThisYear = new Date(ty, bm - 1, bd);
+  const today = new Date(ty, tm - 1, td);
+  const cycleYear = today >= birthdayThisYear ? ty : ty - 1;
+  const personalYear = reduceFull(sumDigits(bd) + sumDigits(bm) + sumDigits(cycleYear));
+  const personalMonth = reduceFull(personalYear + tm);
+  const personalDay = reduceFull(personalMonth + td);
+  return { personalYear, personalMonth, personalDay };
 }
-
-// ---------- Основной расчёт ----------
-const POSITIONS = {
-  1: 'Характер', 2: 'Энергия', 3: 'Интерес',
-  4: 'Здоровье', 5: 'Логика', 6: 'Труд',
-  7: 'Удача', 8: 'Долг', 9: 'Память'
-};
 
 function calculate() {
-  const birth = document.getElementById('birthDate').value;
-  const today = document.getElementById('todayDate').value || new Date().toISOString().slice(0, 10);
-  if (!birth) { alert('Введи дату рождения'); return; }
+  const birth = document.getElementById('birthDate').value;
+  const today = document.getElementById('todayDate').value || new Date().toISOString().slice(0, 10);
+  if (!birth) {
+    document.getElementById('result').classList.remove('show');
+    return;
+  }
 
-  document.getElementById('result').classList.add('show');
+  document.getElementById('result').classList.add('show');
+  const p = calcPythagoras(birth);
+  const solar = calcSolarYear(birth, today);
 
-  const p = calcPythagoras(birth);
-  const solar = calcSolarYear(birth, today);
+  document.getElementById('dateDigits').textContent = p.dateDigits.join(' ');
+  document.getElementById('workNumbers').innerHTML =
+    `${p.first} · ${p.second} · <span>${p.third}</span> · <span>${p.fourth}</span>`;
 
-  const [by, bm, bd] = birth.split('-');
+  document.getElementById('matrix').innerHTML = renderMatrix(p.counts, null);
 
-  document.getElementById('dateString').innerHTML =
-    `Дата рождения: <b>${pad(+bd)}.${pad(+bm)}.${by}</b><br>` +
-    `Цифры даты: <b>${p.dateDigits.join(' ')}</b><br>` +
-    `Первая ненулевая цифра (для 3-го числа): <b>${p.firstNonZero}</b>`;
+  const loShuCounts = calcLoShu(p.dateDigits);
+  document.getElementById('loShuMatrix').innerHTML = renderMatrix(loShuCounts, LOSHU_LAYOUT);
 
-  document.getElementById('workNumbers').innerHTML = `
-    <div class="num-box"><div class="val">${p.first}</div><div class="lbl">1-е рабочее число<br>(сумма всех цифр даты)</div></div>
-    <div class="num-box highlight"><div class="val">${p.second}</div><div class="lbl">2-е рабочее число<br>(сумма цифр 1-го = число судьбы)</div></div>
-    <div class="num-box"><div class="val">${p.third}</div><div class="lbl">3-е рабочее число<br>(1-е − 2 × первая ненулевая цифра)</div></div>
-    <div class="num-box"><div class="val">${p.fourth}</div><div class="lbl">4-е рабочее число<br>(сумма цифр 3-го)</div></div>
-  `;
-  document.getElementById('workDesc').innerHTML =
-    `Расчёт: 1-е = ${p.dateDigits.join('+')} = ${p.first}; ` +
-    `2-е = сумма цифр ${p.first} = ${p.second}; ` +
-    `3-е = ${p.first} − 2×${p.firstNonZero} = ${p.third}; ` +
-    `4-е = сумма цифр ${p.third} = ${p.fourth}.`;
-
-  let matrixHtml = '';
-  for (let i = 1; i <= 9; i++) {
-    const c = p.counts[i];
-    const digits = c > 0 ? String(i).repeat(c) : '';
-    matrixHtml += `
-      <div class="cell ${c === 0 ? 'empty' : ''}">
-        <div class="digits">${digits || '—'}</div>
-        <div class="pos">${POSITIONS[i]} (${i})</div>
-      </div>`;
-  }
-  document.getElementById('matrix').innerHTML = matrixHtml;
-  document.getElementById('matrixDesc').innerHTML =
-    `В матрицу идут все цифры даты + рабочие числа: ${p.dateDigits.join('')} | ${p.first} | ${p.second} | ${p.third} | ${p.fourth}.`;
-
-  const loShuCounts = calcLoShu(p.dateDigits);
-  document.getElementById('loShuMatrix').innerHTML = renderLoShu(loShuCounts);
-  document.getElementById('loShuDesc').innerHTML =
-    `Сетка Ло Шу: <b>4 9 2 / 3 5 7 / 8 1 6</b>. ` +
-    `Цифры даты рождения: ${p.dateDigits.join(' ')}. ` +
-    `Повторы: ` + [1,2,3,4,5,6,7,8,9].map(n => `${n}→${loShuCounts[n]}`).join(', ') + `.`;
-
-  document.getElementById('solarGrid').innerHTML = `
-    <div class="num-box highlight"><div class="val">${solar.personalYear}</div><div class="lbl">Личный (солярный) год<br>цикл ${solar.cycleYear}</div></div>
-    <div class="num-box"><div class="val">${solar.personalMonth}</div><div class="lbl">Личный месяц</div></div>
-    <div class="num-box"><div class="val">${solar.personalDay}</div><div class="lbl">Личный день</div></div>
-  `;
-  document.getElementById('solarDesc').innerHTML =
-    `Солярный год считается не с 1 января, а от даты рождения. ` +
-    `День рождения в этом году ${solar.birthdayPassed ? 'уже прошёл' : 'ещё не наступил'}, ` +
-    `поэтому цикл начат в <b>${solar.cycleYear}</b> году. ` +
-    `Личный год = (день + месяц рождения + ${solar.cycleYear}) → <b>${solar.personalYear}</b>. ` +
-    `Личный месяц = личный год + текущий месяц → ${solar.personalMonth}. ` +
-    `Личный день = личный месяц + текущий день → ${solar.personalDay}.`;
-
-  document.getElementById('fateGrid').innerHTML = `
-    <div class="num-box highlight"><div class="val">${p.second}</div><div class="lbl">Число судьбы (2-е рабочее)</div></div>
-    <div class="num-box"><div class="val">${reduceFull(p.first)}</div><div class="lbl">Сведённое 1-е рабочее</div></div>
-  `;
+  document.getElementById('solarLine').innerHTML =
+    `Личный год <span>${solar.personalYear}</span><span class="sep">|</span>` +
+    `Личный месяц <span>${solar.personalMonth}</span><span class="sep">|</span>` +
+    `Личный день <span>${solar.personalDay}</span>`;
 }
+
+document.getElementById('birthDate').addEventListener('change', calculate);
+document.getElementById('todayDate').addEventListener('change', calculate);
 
 document.getElementById('todayDate').value = new Date().toISOString().slice(0, 10);
 </script>
