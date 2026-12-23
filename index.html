@@ -7,36 +7,45 @@
 <style>
 html,body{margin:0;padding:0;min-height:100%;color:#eaf2ff;font-family:'Segoe UI',Tahoma,sans-serif;background-color:#020612;background-image:radial-gradient(ellipse at 20% 15%,rgba(24,72,148,.35) 0,transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(15,52,115,.45) 0,transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(10,30,70,.55) 0,transparent 70%),radial-gradient(1px 1px at 15px 20px,rgba(255,255,255,.85) 99%,transparent 100%),radial-gradient(1px 1px at 55px 70px,rgba(220,240,255,.75) 99%,transparent 100%),radial-gradient(1px 1px at 95px 25px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1px 1px at 35px 105px,rgba(200,230,255,.7) 99%,transparent 100%),radial-gradient(1px 1px at 125px 85px,rgba(255,255,255,.8) 99%,transparent 100%),radial-gradient(1px 1px at 75px 135px,rgba(210,235,255,.75) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 40px 50px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 110px 110px,#e2f3ff 99%,transparent 100%),radial-gradient(1.5px 1.5px at 160px 40px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 80px 160px,rgba(190,225,255,.95) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 140px 175px,#fff 99%,transparent 100%),radial-gradient(1.2px 1.2px at 190px 120px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1.8px 1.8px at 70px 90px,#fff 99%,transparent 100%),radial-gradient(2px 2px at 180px 60px,rgba(210,235,255,.95) 99%,transparent 100%),radial-gradient(1.7px 1.7px at 120px 200px,#fff 99%,transparent 100%),radial-gradient(2.1px 2.1px at 210px 170px,rgba(255,255,255,.95) 99%,transparent 100%),radial-gradient(1px 1px at 20px 180px,rgba(255,255,255,.65) 99%,transparent 100%),radial-gradient(1px 1px at 150px 15px,rgba(200,230,255,.6) 99%,transparent 100%),radial-gradient(1px 1px at 200px 95px,rgba(255,255,255,.7) 99%,transparent 100%);background-size:100% 100%,100% 100%,100% 100%,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,220px 220px,220px 220px,220px 220px,220px 220px,180px 180px,180px 180px,180px 180px;background-attachment:fixed;background-repeat:repeat}
 .container{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
-.page-title{text-align:center;font-size:1.5rem;letter-spacing:1.2px;font-weight:800;color:#ff1a1a;-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 2px 10px rgba(0,0,0,.8);margin:6px 0 18px}
+.page-title{text-align:center;font-size:1.85rem;line-height:1.35;letter-spacing:1.6px;font-weight:800;color:#ff1a1a;-webkit-text-stroke:3.5px #ffffff;paint-order:stroke fill;text-shadow:0 0 3px #ffffff,0 2px 10px rgba(0,0,0,.85);margin:8px 0 20px}
 .card{background:linear-gradient(180deg,rgba(27,70,132,.78) 0,rgba(15,45,92,.86) 100%);border:1px solid rgba(105,175,255,.38);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.5),inset 0 0 18px rgba(80,150,255,.12);backdrop-filter:blur(4px);color:#eaf2ff;padding:14px 16px;margin-bottom:16px}
 .numerology-top{background:linear-gradient(180deg,rgba(29,74,140,.84) 0,rgba(16,48,98,.9) 100%);border:1px solid rgba(120,190,255,.45)}
 .num-inputs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:12px}
 .num-field{display:flex;flex-direction:column;gap:4px}
-.num-field label{font-size:.95rem;color:#ffffff;font-weight:600}
+.num-field label{font-size:1.05rem;color:#ffffff;font-weight:600}
 input[type=text],input[type=date],input[type=number],select{background:rgba(11,32,68,.88);color:#f0f6ff;border:1px solid rgba(110,180,255,.5);border-radius:8px;padding:7px 10px;font-size:.95rem;min-width:165px;box-sizing:border-box}
 input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rgba(79,195,247,.45)}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:12px;font-size:1rem;line-height:1.8}
 .num-lines{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .num-line{font-size:1.12rem;font-weight:700;letter-spacing:.4px;color:#ffd166}
 .pyth-line{font-size:1.12rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
-.solar-wrap{overflow-x:auto;max-width:100%;margin-top:8px}
-.solar-strip{display:inline-table;border-collapse:collapse;table-layout:fixed}
-.solar-strip td{border:1px solid rgba(125,185,255,.42);background:rgba(24,64,124,.62);text-align:center;padding:6px 8px;min-width:82px;white-space:nowrap;vertical-align:middle}
-.solar-strip tr:first-child td{font-size:1.42rem;font-weight:700;color:#6ce3ff;line-height:1.3;border-bottom:1px solid rgba(125,185,255,.28);text-shadow:0 0 8px rgba(108,227,255,.45)}
-.solar-strip tr:last-child td{font-size:.78rem;color:#cfe2ff;line-height:1.2}
-.solar-strip td.active{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
+.solar-vertical{display:flex;flex-direction:column;gap:5px;margin-top:10px;max-width:230px}
+.solar-v-row{display:flex;align-items:center;gap:6px}
+.solar-planet-box{width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.42);background:rgba(24,64,124,.62);border-radius:6px;font-size:1.35rem;font-weight:700;color:#6ce3ff;text-shadow:0 0 8px rgba(108,227,255,.45)}
+.solar-date-box{flex:1;height:38px;display:flex;align-items:center;justify-content:center;padding:0 8px;border:1px solid rgba(125,185,255,.42);background:rgba(24,64,124,.62);border-radius:6px;font-size:.96rem;color:#cfe2ff;white-space:nowrap}
+.solar-v-row.active .solar-planet-box,.solar-v-row.active .solar-date-box{box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr 1.05fr;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 .age-card{padding:14px 16px;overflow-x:auto}
 .age-layout{display:flex;justify-content:center}
 .age-grid{display:inline-grid;grid-template-columns:repeat(5,88px);margin:0 auto}
-.age-top-cell,.age-bot-cell{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);font-weight:700;font-size:1.08rem;background:rgba(22,64,128,.55)}
+.age-top-cell,.age-bot-cell{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);font-weight:700;font-size:1.08rem;background:rgba(22,64,128,.55);box-sizing:border-box}
 .age-top-cell{color:#4fc3f7;border-bottom:1px solid rgba(145,200,255,.35)}
 .age-bot-cell{color:#ff6b6b;border-top:none}
 .age-top-cell:not(:first-child),.age-bot-cell:not(:first-child){border-left:none}
-.age-label-cell{height:78px;position:relative;overflow:visible}
-.age-diag-svg{display:block;width:88px;height:78px;overflow:visible}
+.age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0;margin-top:-1px}
+.age-diag-svg{display:block;width:440px;height:82px;overflow:visible;margin-top:0}
+/* КС и ГЭ */
+.ksge-card{padding:14px 16px;overflow-x:auto}
+.ksge-grid{display:inline-grid;grid-template-columns:34px repeat(7,34px);gap:4px;align-items:center;margin:0 auto}
+.ksge-label{color:#7fd3ff;font-weight:700;font-size:1rem;text-align:right;padding-right:4px}
+.ksge-cell{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);background:rgba(22,64,128,.55);color:#ffd166;font-weight:700;font-size:.95rem;border-radius:4px;box-sizing:border-box;position:relative}
+.ksge-split{position:relative;overflow:hidden;padding:0}
+.ksge-split::after{content:'';position:absolute;inset:0;background:linear-gradient(to top right,transparent 48%,rgba(145,200,255,.85) 48%,rgba(145,200,255,.85) 52%,transparent 52%);pointer-events:none}
+.ksge-split .top-num{position:absolute;top:1px;right:3px;font-size:.78rem;color:#ffd166;line-height:1}
+.ksge-split .bot-num{position:absolute;bottom:1px;left:3px;font-size:.78rem;color:#cfe2ff;line-height:1}
+.ksge-age{width:34px;height:28px;display:flex;align-items:center;justify-content:center;color:#dbeafe;font-size:.8rem;font-weight:600;border-bottom:1px solid rgba(145,200,255,.15)}
 .chakra-table{width:100%;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
@@ -88,6 +97,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="dashboard-grid">
 <div>
 <div class="card age-card"><div class="age-layout" id="ageLayout"></div></div>
+<div class="card ksge-card"><div class="ksge-grid" id="ksGeGrid"></div></div>
 <div class="card"><div class="card-title">Матрица Судьбы</div><div class="matrix-box" id="matrixSvgBox"></div></div>
 </div>
 <div>
@@ -167,16 +177,19 @@ function buildSolarPeriods(day,month,cycleStartYear){
   return periods;
 }
 
-function renderSolarStrip(day,month,targetDate){
+function renderSolarVertical(day,month,targetDate){
   const now=targetDate||new Date();
   const bdayThisYear=new Date(now.getFullYear(),month-1,day);
   const cycleStartYear=now>=bdayThisYear?now.getFullYear():now.getFullYear()-1;
   const periods=buildSolarPeriods(day,month,cycleStartYear);
   let activeIdx=-1;
   if(targetDate)activeIdx=periods.findIndex(p=>now>=p.start&&now<=p.end);
-  const planetsRow=periods.map((p,idx)=>`<td class="${idx===activeIdx?'active':''}">${p.symbol}</td>`).join('');
-  const datesRow=periods.map((p,idx)=>`<td class="${idx===activeIdx?'active':''}">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>`).join('');
-  return`<div class="solar-wrap"><table class="solar-strip"><tr>${planetsRow}</tr><tr>${datesRow}</tr></table></div>`;
+  return '<div class="solar-vertical">'+periods.map((p,idx)=>`
+    <div class="solar-v-row ${idx===activeIdx?'active':''}">
+      <div class="solar-planet-box">${p.symbol}</div>
+      <div class="solar-date-box">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</div>
+    </div>
+  `).join('')+'</div>';
 }
 
 function updateNumerology(){
@@ -207,7 +220,7 @@ function updateNumerology(){
       const[cy,cm,cd]=calcEl.value.split('-').map(Number);
       target=new Date(cy,cm-1,cd);
     }
-    html+=renderSolarStrip(d,m,target);
+    html+=renderSolarVertical(d,m,target);
   }
   info.innerHTML=html;
 }
@@ -216,19 +229,67 @@ function renderAgeLayout(){
   const el=document.getElementById('ageLayout');
   if(!el)return;
   const top=[11,7,18,8,22],bot=[1,3,2,4,10],labels=['до 28','28–36','37–45','46+'];
+  let svgLines='';
+  labels.forEach((l,i)=>{
+    const x=(i+1)*88;
+    svgLines+=`<line x1="${x}" y1="0" x2="${x-54}" y2="54" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
+    svgLines+=`<text x="${x-36}" y="16" fill="#eaf2ff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-36} 16)">${l}</text>`;
+  });
+  svgLines+=`<text x="396" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
   let html='<div class="age-grid">';
   top.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
   bot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
-  labels.forEach(l=>{
-    html+=`<div class="age-label-cell">
-      <svg class="age-diag-svg" viewBox="0 0 88 78" xmlns="http://www.w3.org/2000/svg">
-        <line x1="88" y1="0" x2="38" y2="50" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>
-        <text x="56" y="18" fill="#eaf2ff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-45 56 18)">${l}</text>
-      </svg>
-    </div>`;
-  });
-  html+=`<div class="age-label-cell" style="display:flex;align-items:center;justify-content:center;"><span style="font-size:1.9rem;font-weight:700;color:#eaf2ff;">∞</span></div>`;
+  html+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 440 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
   html+='</div>';
+  el.innerHTML=html;
+}
+
+function renderKsGe(){
+  const el=document.getElementById('ksGeGrid');
+  const birthEl=document.getElementById('birthDate');
+  const calcEl=document.getElementById('calcDate');
+  if(!el||!birthEl||!birthEl.value)return;
+  const b=birthEl.value.split('-').map(Number);
+  const [by,bm,bd]=b;
+  const dd=String(bd).padStart(2,'0'), mm=String(bm).padStart(2,'0');
+
+  // КС: (день+месяц слитно с нулями) * год
+  const ksNum = Number(dd+mm) * by;
+  let ksDigits = String(ksNum).split('').slice(0,7);
+  while(ksDigits.length<7) ksDigits.push('0');
+
+  // ГЭ: день * месяц * год
+  const geNum = bd * bm * by;
+  const geDigits = String(geNum).split('');
+
+  // Текущий возраст
+  const c=calcEl&&calcEl.value?calcEl.value.split('-').map(Number):[2026,12,23];
+  let age = c[0] - by;
+  if(c[1]<bm || (c[1]===bm && c[2]<bd)) age--;
+
+  // 7 клеток ГЭ с диагональным делением для недостающих
+  let geCells='';
+  for(let i=0;i<7;i++){
+    if(i<geDigits.length){
+      geCells+=`<div class="ksge-cell">${geDigits[i]}</div>`;
+    }else{
+      const topDigit=geDigits[(i-geDigits.length)%geDigits.length]||'0';
+      geCells+=`<div class="ksge-cell ksge-split"><span class="top-num">${topDigit}</span><span class="bot-num">0</span></div>`;
+    }
+  }
+
+  const midBase = age - (age % 7);
+  const rowsAge = [midBase-7, midBase, midBase+7];
+
+  let html='';
+  html+=`<div class="ksge-label">КС</div>`+ksDigits.map(d=>`<div class="ksge-cell">${d}</div>`).join('');
+  html+=`<div class="ksge-label">ГЭ</div>`+geCells;
+  rowsAge.forEach(base=>{
+    html+=`<div class="ksge-label"></div>`;
+    for(let i=0;i<7;i++){
+      html+=`<div class="ksge-age">${base+i}</div>`;
+    }
+  });
   el.innerHTML=html;
 }
 
@@ -316,6 +377,7 @@ function updateLowerBlocks(){
   const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
   const birth=bEl?bEl.value:'1986-06-05',calc=cEl?cEl.value:'2026-12-23';
   renderAgeLayout();
+  renderKsGe();
   renderChakraTable(birth);
   renderSquares();
   renderYearsTable(calc);
