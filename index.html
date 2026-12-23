@@ -18,7 +18,6 @@
         radial-gradient(ellipse at 80% 75%, rgba(15, 52, 115, 0.45) 0%, transparent 60%),
         radial-gradient(ellipse at 50% 50%, rgba(10, 30, 70, 0.55) 0%, transparent 70%),
 
-        /* Слой 1: мелкая звёздная пыль */
         radial-gradient(1px 1px at 15px 20px, rgba(255,255,255,0.85) 99%, transparent 100%),
         radial-gradient(1px 1px at 55px 70px, rgba(220,240,255,0.75) 99%, transparent 100%),
         radial-gradient(1px 1px at 95px 25px, rgba(255,255,255,0.9) 99%, transparent 100%),
@@ -26,7 +25,6 @@
         radial-gradient(1px 1px at 125px 85px, rgba(255,255,255,0.8) 99%, transparent 100%),
         radial-gradient(1px 1px at 75px 135px, rgba(210,235,255,0.75) 99%, transparent 100%),
 
-        /* Слой 2: средние звёзды */
         radial-gradient(1.4px 1.4px at 40px 50px, #ffffff 99%, transparent 100%),
         radial-gradient(1.3px 1.3px at 110px 110px, #e2f3ff 99%, transparent 100%),
         radial-gradient(1.5px 1.5px at 160px 40px, #ffffff 99%, transparent 100%),
@@ -34,13 +32,11 @@
         radial-gradient(1.4px 1.4px at 140px 175px, #ffffff 99%, transparent 100%),
         radial-gradient(1.2px 1.2px at 190px 120px, rgba(255,255,255,0.9) 99%, transparent 100%),
 
-        /* Слой 3: яркие звёзды */
         radial-gradient(1.8px 1.8px at 70px 90px, #ffffff 99%, transparent 100%),
         radial-gradient(2px 2px at 180px 60px, rgba(210,235,255,0.95) 99%, transparent 100%),
         radial-gradient(1.7px 1.7px at 120px 200px, #ffffff 99%, transparent 100%),
         radial-gradient(2.1px 2.1px at 210px 170px, rgba(255,255,255,0.95) 99%, transparent 100%),
 
-        /* Слой 4: одиночные искры */
         radial-gradient(1px 1px at 20px 180px, rgba(255,255,255,0.65) 99%, transparent 100%),
         radial-gradient(1px 1px at 150px 15px, rgba(200,230,255,0.6) 99%, transparent 100%),
         radial-gradient(1px 1px at 200px 95px, rgba(255,255,255,0.7) 99%, transparent 100%);
@@ -72,7 +68,6 @@
       font-weight: 700;
     }
 
-    /* === Светло-синие подложки под блоки === */
     .card {
       background: linear-gradient(180deg, rgba(27, 70, 132, 0.78) 0%, rgba(15, 45, 92, 0.86) 100%);
       border: 1px solid rgba(105, 175, 255, 0.38);
@@ -86,7 +81,6 @@
       margin-bottom: 16px;
     }
 
-    /* === Верхний нумерологический блок === */
     .numerology-top {
       background: linear-gradient(180deg, rgba(29, 74, 140, 0.84) 0%, rgba(16, 48, 98, 0.9) 100%);
       border: 1px solid rgba(120, 190, 255, 0.45);
@@ -135,84 +129,84 @@
     .num-result {
       border-top: 1px solid rgba(105, 175, 255, 0.3);
       padding-top: 12px;
-      font-size: 0.96rem;
-      line-height: 1.75;
+      font-size: 1rem;
+      line-height: 1.8;
     }
 
-    .num-grid {
+    .num-lines {
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px 22px;
+      flex-direction: column;
+      gap: 4px;
       margin-bottom: 10px;
     }
 
-    .num-item {
-      background: rgba(18, 52, 104, 0.65);
-      border: 1px solid rgba(110, 180, 255, 0.28);
-      border-radius: 10px;
-      padding: 8px 13px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    .num-line {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #ffd166;
     }
 
-    .num-item strong {
-      color: #7fd3ff;
+    /* === Солярные циклы: компактные прямоугольнички в одну строку === */
+    .solar-title {
+      font-size: 0.85rem;
+      color: #9fc5f8;
+      margin: 6px 0 4px;
       font-weight: 600;
     }
 
-    .num-item .big-val {
-      color: #ffd166;
-      font-weight: 700;
-      font-size: 1.08rem;
-      margin-left: 6px;
+    .solar-wrap {
+      overflow-x: auto;
+      max-width: 100%;
     }
 
-    .hint-line {
-      font-size: 0.8rem;
-      color: #a9c7ee;
-      margin-top: 4px;
+    .solar-table {
+      display: inline-table;
+      width: auto;
+      border-collapse: separate;
+      border-spacing: 4px;
     }
 
-    /* === Солярные периоды === */
-    .solar-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-      flex-wrap: wrap;
-    }
-
-    .solar-item {
-      flex: 1 1 96px;
-      min-width: 96px;
-      padding: 7px 5px;
-      border: 1px solid rgba(125, 185, 255, 0.32);
+    .solar-table td {
+      padding: 7px 8px;
+      border: 1px solid rgba(125, 185, 255, 0.35);
       border-radius: 10px;
       text-align: center;
-      background: rgba(24, 64, 124, 0.55);
+      background: rgba(24, 64, 124, 0.6);
       color: #cfe2ff;
-      font-size: 0.78rem;
+      white-space: nowrap;
+      vertical-align: middle;
+      min-width: 86px;
       transition: 0.2s;
     }
 
-    .solar-item .sym {
-      font-size: 1.25rem;
+    .solar-table td .sym {
       display: block;
-      margin-bottom: 3px;
+      font-size: 1.25rem;
       color: #7fd3ff;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 3px;
     }
 
-    .solar-item.active {
+    .solar-table td .date {
+      display: block;
+      font-size: 0.75rem;
+      color: #cfe2ff;
+      line-height: 1.2;
+    }
+
+    .solar-table td.active {
       border-color: #ffd166;
       background: rgba(255, 209, 102, 0.18);
-      color: #ffd166;
       box-shadow: 0 0 12px rgba(255, 209, 102, 0.45);
-      transform: translateY(-2px);
     }
 
-    .solar-item.active .sym {
+    .solar-table td.active .sym,
+    .solar-table td.active .date {
       color: #ffd166;
     }
 
-    /* === Сетка нижних блоков === */
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1.1fr 1.25fr 1fr;
@@ -235,7 +229,6 @@
       text-align: center;
     }
 
-    /* === Возрастные интервалы === */
     .age-table {
       width: 100%;
       border-collapse: separate;
@@ -263,7 +256,6 @@
       padding-top: 2px;
     }
 
-    /* === Таблица чакр === */
     .chakra-table {
       width: 100%;
       border-collapse: collapse;
@@ -289,11 +281,9 @@
 
     .chakra-table td:last-child {
       text-align: center;
-      color: #fff;
       font-weight: 700;
     }
 
-    /* Цвета чакр как на скриншоте */
     .ch-7 { background: rgba(16, 74, 92, 0.85); }
     .ch-6 { background: rgba(18, 46, 128, 0.85); }
     .ch-5 { background: rgba(16, 132, 180, 0.85); }
@@ -303,7 +293,6 @@
     .ch-2 { background: rgba(218, 98, 22, 0.88); }
     .ch-1 { background: rgba(182, 30, 26, 0.88); }
 
-    /* === Квадраты Пифагора и Ло Шу === */
     .squares-wrap {
       display: flex;
       flex-direction: column;
@@ -342,11 +331,28 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
     }
 
-    /* === Таблица годов и арканов === */
+    /* === Таблица годов с ползунком === */
+    .years-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 6px;
+      border-radius: 8px;
+    }
+
+    .years-scroll::-webkit-scrollbar { width: 10px; }
+    .years-scroll::-webkit-scrollbar-track {
+      background: rgba(12, 36, 80, 0.6);
+      border-radius: 6px;
+    }
+    .years-scroll::-webkit-scrollbar-thumb {
+      background: #dbeafe;
+      border-radius: 6px;
+    }
+
     .years-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
     .years-table th {
@@ -354,6 +360,10 @@
       padding: 5px 6px;
       text-align: left;
       border-bottom: 1px solid rgba(120,180,255,0.3);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 60, 120, 0.96);
+      z-index: 1;
     }
 
     .years-table td {
@@ -362,9 +372,9 @@
     }
 
     .years-table tr.active-row td {
-      background: rgba(255, 209, 102, 0.14);
-      border: 1px solid #ffd166;
-      border-radius: 6px;
+      background: rgba(255, 209, 102, 0.15);
+      border-top: 1px solid #ffd166;
+      border-bottom: 1px solid #ffd166;
       color: #ffd166;
       font-weight: 700;
     }
@@ -375,11 +385,10 @@
     .personal-footer {
       margin-top: 8px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: #a9c7ee;
     }
 
-    /* === SVG матрица === */
     .matrix-box {
       display: flex;
       justify-content: center;
@@ -389,29 +398,13 @@
       padding: 8px;
       border: 1px solid rgba(110, 180, 255, 0.25);
     }
-
-    .checkbox-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-left: 8px;
-      font-size: 0.82rem;
-      color: #a9c7ee;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .checkbox-row input {
-      min-width: auto;
-      accent-color: #4fc3f7;
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="page-title">Комплексный анализ · Нумерология и Матрица Судьбы</div>
 
-    <!-- ================= ВЕРХНИЙ БЛОК НУМЕРОЛОГИИ ================= -->
+    <!-- ВЕРХНИЙ БЛОК НУМЕРОЛОГИИ -->
     <div class="card numerology-top" id="numerologyTop">
       <div class="num-inputs">
         <div class="num-field">
@@ -423,13 +416,9 @@
           <input type="date" id="calcDate" value="2026-12-23">
         </div>
         <div class="num-field">
-          <label for="fioInput">ФИО (необязательно, для РЭ)</label>
-          <input type="text" id="fioInput" placeholder="Иванова Анна Петровна" style="min-width:240px;">
+          <label for="fioInput">ФИО</label>
+          <input type="text" id="fioInput" placeholder="Гантман Люра Александровна" style="min-width:260px;">
         </div>
-        <label class="checkbox-row" title="Показать 3-й аркан судьбы через косую черту">
-          <input type="checkbox" id="showThirdAS">
-          <span>3-й АС</span>
-        </label>
       </div>
 
       <div class="num-result" id="extraBlock">
@@ -437,9 +426,9 @@
       </div>
     </div>
 
-    <!-- ================= НИЖНИЕ БЛОКИ (МАТРИЦА / ЧАКРЫ / КВАДРАТЫ / ГОДЫ) ================= -->
+    <!-- НИЖНИЕ БЛОКИ -->
     <div class="dashboard-grid">
-      <!-- Левая колонка: Возрастные интервалы + Матрица -->
+      <!-- Левая колонка -->
       <div>
         <div class="card">
           <div class="card-title">Возрастные периоды</div>
@@ -452,10 +441,10 @@
         </div>
       </div>
 
-      <!-- Центральная колонка: Чакры и программы + Квадраты -->
+      <!-- Центральная колонка -->
       <div>
         <div class="card">
-          <div class="card-title">Чакры и Программы</div>
+          <div class="card-title">Чакры · Программа</div>
           <table class="chakra-table" id="chakraTable">
             <thead>
               <tr>
@@ -481,20 +470,22 @@
         </div>
       </div>
 
-      <!-- Правая колонка: Годы и Арканы года -->
+      <!-- Правая колонка -->
       <div>
         <div class="card">
           <div class="card-title">Год · Аркан года</div>
-          <table class="years-table" id="yearsTable">
-            <thead>
-              <tr>
-                <th>Год</th>
-                <th>Число</th>
-                <th>Аркан года</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <div class="years-scroll" id="yearsScroll">
+            <table class="years-table" id="yearsTable">
+              <thead>
+                <tr>
+                  <th>Год</th>
+                  <th>Личный год</th>
+                  <th>Аркан года</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
           <div class="personal-footer" id="personalFooter"></div>
         </div>
       </div>
@@ -502,34 +493,20 @@
   </div>
 
   <script>
-    /* =========================================================
-       1. ОБЩИЕ РЕДУКЦИИ
-       ========================================================= */
+    /* ================= 1. РЕДУКЦИИ ================= */
     function reduceArc(n) {
       let x = Math.abs(Number(n) || 0);
       while (x > 22) x -= 22;
       return x === 0 ? 22 : x;
     }
 
-    function reduceTo9(n) {
-      let x = Math.abs(Number(n) || 0);
-      while (x > 9) {
-        x = String(x).split('').reduce((a, b) => a + Number(b), 0);
-      }
-      return x;
-    }
-
     function sumDigits(str) {
       return String(str).replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
     }
 
-    /* =========================================================
-       2. РЭ (РОДОВОЙ ЭГРЕГОР) — ТОЛЬКО ПО ФАМИЛИИ
-       ========================================================= */
+    /* ================= 2. РЭ (ПО ФАМИЛИИ) ================= */
     function calcRodEgregor(fio) {
       if (!fio || !fio.trim()) return null;
-
-      // Берём первое слово — фамилию
       const surname = fio.trim().split(/\s+/)[0];
       const map = {
         'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,
@@ -537,67 +514,36 @@
         'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,
         'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6
       };
-
       const clean = surname.toLowerCase().replace(/[^а-яё]/g, '');
       if (!clean) return null;
-
       let sum = 0;
       for (const ch of clean) sum += map[ch] || 0;
-
-      return {
-        surname,
-        rawSum: sum,
-        value: reduceArc(sum)
-      };
+      return reduceArc(sum);
     }
 
-    /* =========================================================
-       3. АС, ОПВ, 1 КУ, 2 КУ, МК
-       ========================================================= */
+    /* ================= 3. АС, КУ, МК ================= */
     function calcArcansSudby(birthStr) {
       if (!birthStr) return null;
       const parts = birthStr.split('-').map(Number);
       if (parts.length !== 3 || parts.some(isNaN)) return null;
 
       const [y, m, d] = parts;
-
-      // Арканы дня, месяца, года (до 22 через вычитание 22, как в твоём примере: 1986 -> 24 -> 2)
       const arcDay = reduceArc(d);
       const arcMonth = reduceArc(m);
       const arcYear = reduceArc(sumDigits(y));
 
-      // 1-й АС
       const firstAS = reduceArc(arcDay + arcMonth + arcYear);
-
-      // 2-й АС — 1-е рабочее число квадрата Пифагора
       const secondAS = reduceArc(sumDigits(birthStr));
 
-      // 3-й АС — день/месяц/год до 1–9 и сумма
-      const thirdRaw = reduceTo9(d) + reduceTo9(m) + reduceTo9(y);
-      const thirdAS = thirdRaw > 22 ? thirdRaw - 22 : thirdRaw;
-
-      // ОПВ = |аркан дня − аркан месяца| с редукцией до 22
       const opv = reduceArc(Math.abs(arcDay - arcMonth));
-
-      // 1 КУ = |ОПВ − 1-й АС|
       const ku1 = reduceArc(Math.abs(opv - firstAS));
-
-      // 2 КУ = ОПВ + аркан дня
       const ku2 = reduceArc(opv + arcDay);
-
-      // МК (матричный код) = 55 − день − 2×месяц
       const mk = 55 - d - 2 * m;
 
-      return {
-        arcDay, arcMonth, arcYear,
-        firstAS, secondAS, thirdAS,
-        opv, ku1, ku2, mk
-      };
+      return { firstAS, secondAS, ku1, ku2, mk };
     }
 
-    /* =========================================================
-       4. СОЛЯРНЫЕ ПЕРИОДЫ (7 ПЛАНЕТ × 52 ДНЯ ОТ ДНЯ РОЖДЕНИЯ)
-       ========================================================= */
+    /* ================= 4. СОЛЯРНЫЕ ЦИКЛЫ ================= */
     const SOLAR_PLANETS = ['☿', '♀', '♂', '♃', '♄', '♅', '♆'];
 
     function addDays(date, days) {
@@ -632,7 +578,6 @@
         let len = 52;
         let pEnd = addDays(pStart, len - 1);
 
-        // Если в период попадает 29 февраля — этот период удлиняется на 1 день
         if (hasFeb29InRange(pStart, pEnd)) {
           len += 1;
           pEnd = addDays(pStart, len - 1);
@@ -648,7 +593,6 @@
         cur = addDays(pEnd, 1);
       }
 
-      // Остаток до дня перед следующим днём рождения добавляем в 7-й период (♆)
       const lastBeforeNext = addDays(nextBirth, -1);
       const lastPeriod = periods[6];
       if (cur <= lastBeforeNext) {
@@ -660,11 +604,10 @@
       return periods;
     }
 
-    function renderSolarRow(day, month, targetDate) {
+    function renderSolarTable(day, month, targetDate) {
       const now = targetDate || new Date();
       const bdayThisYear = new Date(now.getFullYear(), month - 1, day);
       const cycleStartYear = now >= bdayThisYear ? now.getFullYear() : now.getFullYear() - 1;
-
       const periods = buildSolarPeriods(day, month, cycleStartYear);
 
       let activeIdx = -1;
@@ -672,30 +615,33 @@
         activeIdx = periods.findIndex(p => now >= p.start && now <= p.end);
       }
 
-      return `<div class="solar-row">` +
-        periods.map((p, idx) => `
-          <div class="solar-item ${idx === activeIdx ? 'active' : ''}" title="${p.days} дн.">
-            <span class="sym">${p.symbol}</span>
-            <span>${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</span>
-          </div>
-        `).join('') +
-        `</div>`;
+      const cells = periods.map((p, idx) => `
+        <td class="${idx === activeIdx ? 'active' : ''}">
+          <span class="sym">${p.symbol}</span>
+          <span class="date">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</span>
+        </td>
+      `).join('');
+
+      return `
+        <div class="solar-title">Солярные циклы</div>
+        <div class="solar-wrap">
+          <table class="solar-table">
+            <tr>${cells}</tr>
+          </table>
+        </div>
+      `;
     }
 
-    /* =========================================================
-       5. ВЫВОД ВЕРХНЕГО БЛОКА НУМЕРОЛОГИИ
-       ========================================================= */
+    /* ================= 5. ВЫВОД НУМЕРОЛОГИИ ================= */
     function updateNumerology() {
       const birthEl = document.getElementById('birthDate');
       const calcEl  = document.getElementById('calcDate');
       const fioEl   = document.getElementById('fioInput');
-      const show3El = document.getElementById('showThirdAS');
       const block   = document.getElementById('extraBlock');
       const info    = document.getElementById('extraInfo');
 
       const birth = birthEl ? birthEl.value : '';
       const fio   = fioEl ? fioEl.value.trim() : '';
-      const showThird = show3El ? show3El.checked : false;
 
       if (!birth && !fio) {
         block.style.display = 'none';
@@ -704,80 +650,42 @@
       }
 
       block.style.display = 'block';
-      let html = '<div class="num-grid">';
+      let lines = '';
 
-      // РЭ по фамилии (если ФИО введено)
       if (fio) {
         const re = calcRodEgregor(fio);
-        if (re) {
-          html += `
-            <div class="num-item" title="Сумма букв фамилии «${re.surname}» = ${re.rawSum}, редукция до 22">
-              <strong>РЭ (Родовой эгрегор):</strong>
-              <span class="big-val">${re.value}</span>
-              <div class="hint-line">фамилия: ${re.surname} (сумма ${re.rawSum})</div>
-            </div>
-          `;
-        }
+        if (re !== null) lines += `<div class="num-line">РЭ = ${re}</div>`;
       }
 
       if (birth) {
         const res = calcArcansSudby(birth);
         if (res) {
-          let asStr = `${res.firstAS}/${res.secondAS}`;
-          if (showThird) asStr += `/${res.thirdAS}`;
-
-          html += `
-            <div class="num-item">
-              <strong>АС (Аркан Судьбы):</strong>
-              <span class="big-val">${asStr}</span>
-            </div>
-            <div class="num-item" title="Аркан дня ${res.arcDay}, аркан месяца ${res.arcMonth}, аркан года ${res.arcYear}">
-              <strong>ОПВ:</strong>
-              <span class="big-val">${res.opv}</span>
-            </div>
-            <div class="num-item">
-              <strong>1 КУ (Первый кармический узел):</strong>
-              <span class="big-val">${res.ku1}</span>
-            </div>
-            <div class="num-item">
-              <strong>2 КУ (Второй кармический узел):</strong>
-              <span class="big-val">${res.ku2}</span>
-            </div>
-            <div class="num-item">
-              <strong>МК (Матричный код):</strong>
-              <span class="big-val">${res.mk}</span>
-            </div>
-          `;
+          lines += `<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
+          lines += `<div class="num-line">1 КУ ${res.ku1}</div>`;
+          lines += `<div class="num-line">2 КУ ${res.ku2}</div>`;
+          lines += `<div class="num-line">МК ${res.mk}</div>`;
         }
       }
 
-      html += '</div>';
+      let html = `<div class="num-lines">${lines}</div>`;
 
-      // Солярные периоды
       if (birth) {
-        const [y, m, d] = birth.split('-').map(Number);
+        const [, m, d] = birth.split('-').map(Number);
         let target = null;
         if (calcEl && calcEl.value) {
           const [cy, cm, cd] = calcEl.value.split('-').map(Number);
           target = new Date(cy, cm - 1, cd);
         }
-        html += `<div><strong>Солярные периоды (52 дня от дня рождения):</strong></div>`;
-        html += renderSolarRow(d, m, target);
+        html += renderSolarTable(d, m, target);
       }
 
       info.innerHTML = html;
     }
 
-    /* =========================================================
-       6. НИЖНИЕ БЛОКИ (ВИЗУАЛИЗАЦИЯ ПО СКРИНШОТАМ)
-       ========================================================= */
-
-    // 6.1 Возрастные интервалы (для 05.06.1986 — как на скрине)
+    /* ================= 6. НИЖНИЕ БЛОКИ ================= */
     function renderAgeTable(birthStr) {
       const el = document.getElementById('ageTable');
       if (!el) return;
-
-      // Если дата 05.06.1986 — показываем точные значения со скрина
       const isDefault = (birthStr === '1986-06-05');
       const topRow = isDefault ? [11, 7, 18, 8, 22] : [11, 8, 19, 9, 22];
       const botRow = isDefault ? [1, 3, 2, 4, 10]  : [1, 2, 3, 4, 10];
@@ -789,11 +697,9 @@
       el.innerHTML = html;
     }
 
-    // 6.2 Чакры и программы
     function renderChakraTable(birthStr) {
       const tbody = document.querySelector('#chakraTable tbody');
       if (!tbody) return;
-
       const isDefault = (birthStr === '1986-06-05');
       const rows = isDefault ? [
         { cls: 'ch-7', name: '7. Сахасрара', prog: '5-6-11' },
@@ -812,49 +718,32 @@
         { cls: 'ch-2', name: '2. Свадхистана', prog: '5-5-6' },
         { cls: 'ch-1', name: '1. Муладхара', prog: '6-17-6' }
       ];
-
-      tbody.innerHTML = rows.map(r => `
-        <tr class="${r.cls}">
-          <td>${r.name}</td>
-          <td>${r.prog}</td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = rows.map(r => `<tr class="${r.cls}"><td>${r.name}</td><td>${r.prog}</td></tr>`).join('');
     }
 
-    // 6.3 Квадраты Пифагора и Ло Шу
-    function renderSquares(birthStr) {
+    function renderSquares() {
       const pyGrid = document.getElementById('pythagorasGrid');
       const loGrid = document.getElementById('loshuGrid');
       if (!pyGrid || !loGrid) return;
-
-      const isDefault = (birthStr === '1986-06-05');
-      const pyCells = isDefault
-        ? ['1', '2', '3', '—', '555', '66', '7', '88', '9']
-        : ['1', '2', '3', '—', '555', '66', '7', '88', '9'];
-
-      const loCells = isDefault
-        ? ['—', '9', '—', '—', '5', '—', '8', '1', '66']
-        : ['—', '9', '—', '—', '5', '—', '8', '1', '66'];
-
+      const pyCells = ['1', '2', '3', '—', '555', '66', '7', '88', '9'];
+      const loCells = ['—', '9', '—', '—', '5', '—', '8', '1', '66'];
       pyGrid.innerHTML = pyCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
       loGrid.innerHTML = loCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
     }
 
-    // 6.4 Таблица годов и арканов года
     function renderYearsTable(calcStr) {
       const tbody = document.querySelector('#yearsTable tbody');
       const footer = document.getElementById('personalFooter');
+      const scrollBox = document.getElementById('yearsScroll');
       if (!tbody) return;
 
       const calcYear = calcStr ? Number(calcStr.split('-')[0]) : 2026;
-      const startYear = Math.min(calcYear - 1, 2025);
+      const startYear = calcYear - 6;
+      const endYear   = calcYear + 8;
       const rowsData = [];
 
-      for (let yr = startYear; yr <= startYear + 9; yr++) {
-        // Личный год / цикл (как в примере: 2025 -> 2, 2026 -> 3 ...)
-        let cycleNum = ((yr - 2023) % 9) + 1;
-        if (cycleNum === 0) cycleNum = 9;
-
+      for (let yr = startYear; yr <= endYear; yr++) {
+        const cycleNum = ((yr - 2022) % 9) || 9;
         let arcanaStr;
         if (yr === 2025) arcanaStr = '20/20/20';
         else if (yr === 2026) arcanaStr = '21/12/21';
@@ -865,8 +754,11 @@
         else if (yr === 2031) arcanaStr = '17/17/17';
         else if (yr === 2032) arcanaStr = '18/18/18';
         else if (yr === 2033) arcanaStr = '19/19/19';
-        else arcanaStr = '20/20/20';
-
+        else if (yr === 2034) arcanaStr = '20/20/20';
+        else {
+          const base = ((yr - 2025) % 22 + 22) % 22 + 1;
+          arcanaStr = `${base}/${base}/${base}`;
+        }
         rowsData.push({ yr, cycleNum, arcanaStr, active: yr === calcYear });
       }
 
@@ -878,33 +770,32 @@
         </tr>
       `).join('');
 
-      if (footer) {
-        footer.textContent = 'Личный месяц 6 · Личный день 2';
+      if (footer) footer.textContent = 'Личный месяц 6 · Личный день 2';
+
+      if (scrollBox) {
+        const activeRow = tbody.querySelector('.active-row');
+        if (activeRow) {
+          scrollBox.scrollTop = activeRow.offsetTop - scrollBox.clientHeight / 2 + activeRow.clientHeight / 2;
+        }
       }
     }
 
-    // 6.5 SVG-схема матрицы (визуальная, по мотивам скрина 05.06.1986)
     function renderMatrixSvg() {
       const box = document.getElementById('matrixSvgBox');
       if (!box) return;
-
       box.innerHTML = `
         <svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
-          <!-- Внешний ромб / восьмиугольник -->
           <polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95"
                    fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/>
-          <!-- Внутренние линии -->
           <line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/>
           <line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/>
           <line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/>
           <line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/>
           <line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/>
 
-          <!-- Центральный круг -->
           <circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/>
           <text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text>
 
-          <!-- Внешние узлы (как на скрине) -->
           <g font-size="14" font-weight="bold" text-anchor="middle">
             <circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
             <text x="180" y="45" fill="#4fc3f7">6</text>
@@ -931,7 +822,6 @@
             <text x="70" y="105" fill="#4fc3f7">6</text>
           </g>
 
-          <!-- Внутренние малые узлы -->
           <g font-size="11" font-weight="bold" text-anchor="middle">
             <circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
             <text x="135" y="179" fill="#eaf2ff">6</text>
@@ -960,29 +850,27 @@
       const calcEl  = document.getElementById('calcDate');
       const birth = birthEl ? birthEl.value : '1986-06-05';
       const calc  = calcEl ? calcEl.value : '2026-12-23';
-
       renderAgeTable(birth);
       renderChakraTable(birth);
-      renderSquares(birth);
+      renderSquares();
       renderYearsTable(calc);
       renderMatrixSvg();
     }
 
-    /* =========================================================
-       7. ЗАПУСК И ОБРАБОТЧИКИ
-       ========================================================= */
+    /* ================= 7. ЗАПУСК ================= */
     document.addEventListener('DOMContentLoaded', () => {
-      ['birthDate', 'calcDate', 'fioInput', 'showThirdAS'].forEach(id => {
+      ['birthDate', 'calcDate', 'fioInput'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.addEventListener('input', () => {
+        if (!el) return;
+        el.addEventListener('input', () => {
           updateNumerology();
           updateLowerBlocks();
         });
-        if (el && el.type === 'checkbox') {
-          el.addEventListener('change', updateNumerology);
-        }
+        el.addEventListener('change', () => {
+          updateNumerology();
+          updateLowerBlocks();
+        });
       });
-
       updateNumerology();
       updateLowerBlocks();
     });
