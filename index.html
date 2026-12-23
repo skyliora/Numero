@@ -23,7 +23,8 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 /* Вертикальная единая табличка солярных периодов */
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
-.solar-table-v td.solar-planet-cell{width:38px;font-family:'Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px}
+.solar-table-v td.solar-planet-cell{width:38px;font-family:'Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px;overflow:visible}
+.solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
 .solar-table-v td.solar-date-cell{font-size:.96rem;color:#cfe2ff;padding:2px 10px}
 .solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
@@ -65,20 +66,41 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
 
-.squares-wrap{display:flex;flex-direction:column;gap:12px}
-.mini-square{background:rgba(18,52,106,.65);border:1px solid rgba(110,180,255,.3);border-radius:12px;padding:10px}
-.mini-square h4{margin:0 0 8px 0;text-align:center;color:#ff9f43;font-size:.96rem}
-.sq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.sq-cell{background:rgba(34,86,160,.62);border:1px solid rgba(125,185,255,.3);border-radius:8px;color:#ffd166;text-align:center;padding:9px 4px;font-weight:700;font-size:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+/* Объединённый квадрат 6×6 (4 квадрата по 3×3) */
+.combined-wrap{display:flex;justify-content:center;padding:6px 0}
+.combined-grid{display:grid;grid-template-columns:repeat(6,42px);grid-template-rows:repeat(6,42px);background:rgba(10,32,70,.45);border-radius:8px;overflow:hidden}
+.cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:2px;box-sizing:border-box;background:rgba(18,52,104,.45)}
+.cg-cell .st{font-size:.68rem;color:#cfe2ff;line-height:1}
+.cg-cell .sb{font-size:.8rem;color:#eaf2ff;line-height:1}
+.cg-tl-top{border-top:2px solid #ff9f43}
+.cg-tl-left{border-left:2px solid #ff9f43}
+.cg-tl-bottom{border-bottom:2px solid #ff9f43}
+.cg-tl-right{border-right:2px solid #ff9f43}
+.cg-tr-top{border-top:2px solid #f472b6}
+.cg-tr-right{border-right:2px solid #f472b6}
+.cg-tr-bottom{border-bottom:2px solid #f472b6}
+.cg-tr-left{border-left:2px solid #f472b6}
+.cg-bl-bottom{border-bottom:2px solid #f472b6}
+.cg-bl-left{border-left:2px solid #f472b6}
+.cg-bl-top{border-top:2px solid #f472b6}
+.cg-bl-right{border-right:2px solid #f472b6}
+.cg-br-bottom{border-bottom:2px solid #ff9f43}
+.cg-br-right{border-right:2px solid #ff9f43}
+.cg-br-top{border-top:2px solid #ff9f43}
+.cg-br-left{border-left:2px solid #ff9f43}
+.cg-center-tl{box-shadow:inset 2px 2px 0 0 #22d3ee}
+.cg-center-tr{box-shadow:inset -2px 2px 0 0 #22d3ee}
+.cg-center-bl{box-shadow:inset 2px -2px 0 0 #22d3ee}
+.cg-center-br{box-shadow:inset -2px -2px 0 0 #22d3ee}
 
 .years-scroll{max-height:250px;overflow-y:auto;padding-right:6px;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:10px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#7fd3ff;padding:5px 4px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap}
+.years-table th{color:#7fd3ff;padding:5px 4px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15}
 .years-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
-.years-table th:nth-child(1),.years-table td:nth-child(1){padding-right:6px;text-align:left}
+.years-table th:nth-child(1),.years-table td:nth-child(1){padding-right:12px;text-align:left}
 .years-table th:nth-child(2),.years-table td:nth-child(2){padding-left:0;padding-right:10px;text-align:left}
 .years-table th:nth-child(3),.years-table td:nth-child(3){padding-left:0;text-align:left}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
@@ -110,16 +132,13 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 </div>
 <div>
 <div class="card"><table class="chakra-table" id="chakraTable"><tbody></tbody></table></div>
-<div class="card"><div class="squares-wrap">
-<div class="mini-square"><h4>Квадрат Пифагора</h4><div class="sq-grid" id="pythagorasGrid"></div></div>
-<div class="mini-square"><h4>Квадрат Ло Шу</h4><div class="sq-grid" id="loshuGrid"></div></div>
-</div></div>
+<div class="card"><div class="combined-wrap"><div class="combined-grid" id="combinedGrid"></div></div></div>
 </div>
 <div>
 <div class="card">
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<thead><tr><th></th><th>Личный год</th><th>Аркан</th></tr></thead>
+<thead><tr><th></th><th>Личный<br>год</th><th>Аркан</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -194,7 +213,7 @@ function renderSolarVertical(day,month,targetDate){
   if(targetDate)activeIdx=periods.findIndex(p=>now>=p.start&&now<=p.end);
   const rows=periods.map((p,idx)=>`
     <tr class="${idx===activeIdx?'active':''}">
-      <td class="solar-planet-cell">${p.symbol}</td>
+      <td class="solar-planet-cell">${idx>=3?`<span class="tall-sym">${p.symbol}</span>`:p.symbol}</td>
       <td class="solar-date-cell">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>
     </tr>
   `).join('');
@@ -298,6 +317,72 @@ function renderKsGe(){
   el.innerHTML=html;
 }
 
+function renderCombinedSquares(){
+  const el=document.getElementById('combinedGrid');
+  if(!el)return;
+  const cells=[
+    {t:'—'}, {t:'66'}, {t:'9'},
+    {t:'—'}, {t:'5'},  {t:'8'},
+    {t:'1'}, {t:'—'},  {t:'—'},
+    {t:'44',s:'4'}, {t:'—'}, {t:'2'},
+    {t:'—'},        {t:'—'}, {t:'—'},
+    {t:'88'},       {t:'—'}, {t:'6'},
+    {t:'1'}, {t:'—'},   {t:'7'},
+    {t:'2'}, {t:'555'}, {t:'88'},
+    {t:'3'}, {t:'66'},  {t:'9'},
+    {t:'1111',s:'111'}, {t:'2'}, {t:'33'},
+    {t:'444'},          {t:'55'}, {t:'6666',s:'6666'},
+    {t:'7'},            {t:'—'},  {t:'9'}
+  ];
+
+  const classesFor=(r,c)=>{
+    let cls='cg-cell';
+    if(r<=2&&c<=2){
+      if(r===0)cls+=' cg-tl-top';
+      if(c===0)cls+=' cg-tl-left';
+      if(r===2)cls+=' cg-tl-bottom';
+      if(c===2)cls+=' cg-tl-right';
+    }
+    if(r<=2&&c>=3){
+      if(r===0)cls+=' cg-tr-top';
+      if(c===5)cls+=' cg-tr-right';
+      if(r===2)cls+=' cg-tr-bottom';
+      if(c===3)cls+=' cg-tr-left';
+    }
+    if(r>=3&&c<=2){
+      if(r===5)cls+=' cg-bl-bottom';
+      if(c===0)cls+=' cg-bl-left';
+      if(r===3)cls+=' cg-bl-top';
+      if(c===2)cls+=' cg-bl-right';
+    }
+    if(r>=3&&c>=3){
+      if(r===5)cls+=' cg-br-bottom';
+      if(c===5)cls+=' cg-br-right';
+      if(r===3)cls+=' cg-br-top';
+      if(c===3)cls+=' cg-br-left';
+    }
+    if(r===2&&c===2)cls+=' cg-center-tl';
+    if(r===2&&c===3)cls+=' cg-center-tr';
+    if(r===3&&c===2)cls+=' cg-center-bl';
+    if(r===3&&c===3)cls+=' cg-center-br';
+    return cls;
+  };
+
+  let html='';
+  for(let r=0;r<6;r++){
+    for(let c=0;c<6;c++){
+      const cell=cells[r*6+c]||{t:'—'};
+      const cls=classesFor(r,c);
+      if(cell.s){
+        html+=`<div class="${cls}"><span class="st">${cell.t}</span><span class="sb">${cell.s}</span></div>`;
+      }else{
+        html+=`<div class="${cls}">${cell.t}</div>`;
+      }
+    }
+  }
+  el.innerHTML=html;
+}
+
 function renderChakraTable(birthStr){
   const tbody=document.querySelector('#chakraTable tbody');
   if(!tbody)return;
@@ -306,14 +391,6 @@ function renderChakraTable(birthStr){
   const names=['7. Сахасрара','6. Аджна','5. Вишудха','4. Анахата (центр)','3. Манипура','2. Свадхистана','1. Муладхара'];
   const classes=['ch-7','ch-6','ch-5','ch-4','ch-3','ch-2','ch-1'];
   tbody.innerHTML=progs.map((p,i)=>`<tr class="${classes[i]}"><td><div class="chakra-row"><span class="chakra-name">${names[i]}</span><span class="chakra-prog">${p}</span></div></td></tr>`).join('');
-}
-
-function renderSquares(){
-  const py=document.getElementById('pythagorasGrid'),lo=document.getElementById('loshuGrid');
-  if(!py||!lo)return;
-  const pyCells=['1','2','3','—','555','66','7','88','9'],loCells=['—','9','—','—','5','—','8','1','66'];
-  py.innerHTML=pyCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
-  lo.innerHTML=loCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
 }
 
 function renderYearsTable(calcStr){
@@ -384,7 +461,7 @@ function updateLowerBlocks(){
   renderAgeLayout();
   renderKsGe();
   renderChakraTable(birth);
-  renderSquares();
+  renderCombinedSquares();
   renderYearsTable(calc);
   renderMatrixSvg();
 }
