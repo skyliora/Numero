@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Комплексный анализ и прогностика</title>
+<script src="https://cdn.jsdelivr.net/npm/lunar-javascript/lunar.js"></script>
 <style>
   :root {
     --bg: #0f1226;
@@ -16,12 +17,13 @@
     --loshu: #ffb74d;
     --current: #ffb74d;
     --title: #ff2a2a;
+    --karma-red: #ff5252;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(135deg, #0f1226, #1a1f3c);
+    background: #7a8291;
     color: var(--text);
     min-height: 100vh;
     padding: 6px;
@@ -64,12 +66,11 @@
   input[type="date"]:focus { outline: none; border-color: var(--accent); }
   .result { display: none; }
   .result.show { display: block; }
-  .top-line { display: flex; gap: 14px; align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; }
   .work-numbers { font-size: .95rem; font-weight: 700; color: var(--accent2); letter-spacing: 1px; text-align: left; align-self: center; margin-left: 10px; }
+
   .layout { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
   .left-col { flex: 0 0 210px; max-width: 210px; }
   .mid-col { flex: 0 0 230px; max-width: 230px; }
-  .right-col { flex: 1 1 760px; min-width: 320px; }
   h2 { font-size: .85rem; margin: 0 0 4px; text-align: center; }
   .matrix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
   .cell {
@@ -81,46 +82,71 @@
   .cell.empty .digits { color: #3a3f60; }
   .matrix.pifagor .cell .digits { color: var(--pifagor); }
   .matrix.loshu .cell .digits { color: var(--loshu); }
-  .years-box { display: flex; gap: 4px; }
-  .years-list {
-    display: flex; flex-direction: column; gap: 2px;
-    max-height: 300px; overflow-y: auto; padding-right: 3px;
-    flex: 0 0 95px; min-width: 0;
+
+  .years-scroll {
+    max-height: 300px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 4px;
   }
+  .year-line { display: flex; gap: 6px; align-items: center; }
   .year-row {
     display: flex; justify-content: space-between; align-items: center;
     padding: 3px 5px; border-radius: 5px; background: #12162e;
     border: 1px solid rgba(124,92,255,.12);
     font-size: .9rem; color: #ffffff; font-weight: 700;
+    flex: 0 0 95px;
   }
-  .year-row.current { border-color: var(--current); background: rgba(255,183,77,.12); color: #ffffff; }
+  .year-row.current { border-color: var(--current); background: rgba(255,183,77,.12); }
   .year-row .yr { font-weight: 700; color: #fff; }
   .year-row .num { font-weight: 700; color: #fff; }
   .year-row.current .num { color: var(--current); }
-  .arcan-col {
-    display: flex; flex-direction: column; gap: 2px;
-    max-height: 300px; overflow-y: auto;
-    flex: 1 1 auto; font-size: .74rem; white-space: nowrap;
-  }
+
   .arcan-cell {
+    flex: 1 1 auto;
     padding: 3px 3px; border-radius: 5px; background: #12162e;
     border: 1px solid rgba(124,92,255,.12); color: var(--accent2);
     text-align: center; font-weight: 700;
+    font-size: .74rem; white-space: nowrap;
   }
   .arcan-cell.current { border-color: var(--current); color: var(--current); background: rgba(255,183,77,.12); }
-  .years-head { display: flex; gap: 4px; margin-bottom: 3px; font-size: .7rem; color: var(--muted); text-align: center; }
+  .arcan-cell.karma-hit { color: var(--karma-red); border-color: var(--karma-red); }
+
+  .years-head { display: flex; gap: 6px; margin-bottom: 3px; font-size: .7rem; color: var(--muted); text-align: center; }
   .years-head .h1 { flex: 0 0 95px; }
   .years-head .h2c { flex: 1 1 auto; }
   .personal-now { margin-top: 4px; font-size: .78rem; line-height: 1.4; text-align: center; }
   .personal-now span { color: var(--accent2); font-weight: 700; }
+
   .matrices-row { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: center; overflow-x: auto; }
   .matrix-card { flex: 0 0 49%; max-width: 49%; min-width: 260px; }
   .matrix-card h3 { text-align: center; font-size: .78rem; margin: 0 0 3px; color: var(--accent2); }
   .matrix-svg { width: 100%; height: auto; display: block; }
+
   .chakra-table { width: auto; border-collapse: collapse; font-size: 0.95rem; margin-bottom: 6px; display: inline-table; }
   .chakra-table th, .chakra-table td { padding: 3px 8px; text-align: left; border: 1px solid rgba(255,255,255,.08); line-height: 1.2; white-space: nowrap; }
   .chakra-table th { color: var(--muted); font-weight: 700; text-align: left; font-size: 0.95rem; }
   .chakra-table td { color: #fff; font-weight: 700; font-size: 0.95rem; }
+
+  .top-block {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .karma-box { flex: 0 0 auto; }
+  .chakra-box { flex: 0 0 auto; }
+  .matrices-box { flex: 1 1 500px; min-width: 300px; }
+
+  .months-row { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .month-item {
+    background: #12162e; border-radius: 5px; padding: 3px 6px;
+    font-size: .72rem; border: 1px solid rgba(124,92,255,.15);
+  }
+  .month-item.current { border-color: var(--current); background: rgba(255,183,77,.12); }
 </style>
 </head>
 <body>
@@ -134,7 +160,7 @@
         <input type="date" id="birthDate">
       </div>
       <div>
-        <label>Сегодня</label>
+        <label>День расчёта</label>
         <input type="date" id="todayDate">
       </div>
       <div class="work-numbers" id="workNumbers"></div>
@@ -142,11 +168,22 @@
   </div>
 
   <div id="result" class="result">
-    <div class="card">
-      <div class="top-line">
-        <div id="karmaSvg"></div>
-        <div style="display:inline-block;">
-          <table class="chakra-table" id="chakraTable"></table>
+
+    <div class="card top-block">
+      <div class="karma-box" id="karmaSvg"></div>
+      <div class="chakra-box" style="display:inline-block;">
+        <table class="chakra-table" id="chakraTable"></table>
+      </div>
+      <div class="matrices-box">
+        <div class="matrices-row">
+          <div class="matrix-card">
+            <h3>Личная</h3>
+            <div id="destinyMatrix"></div>
+          </div>
+          <div class="matrix-card">
+            <h3 id="solarTitle">Солярная</h3>
+            <div id="solarMatrix"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -165,32 +202,12 @@
 
       <div class="mid-col">
         <div class="card">
-          <h2 style="color: var(--current)">Личный год</h2>
           <div class="years-head">
             <div class="h1">год</div>
-            <div class="h2c">аркан</div>
+            <div class="h2c">аркан года</div>
           </div>
-          <div class="years-box">
-            <div class="years-list" id="yearsList"></div>
-            <div class="arcan-col" id="arcanList"></div>
-          </div>
+          <div class="years-scroll" id="yearsScroll"></div>
           <div class="personal-now" id="personalNow"></div>
-        </div>
-      </div>
-
-      <div class="right-col">
-        <div class="card">
-          <h2 style="color: var(--accent2)">Матрица Судьбы</h2>
-          <div class="matrices-row">
-            <div class="matrix-card">
-              <h3>Личная</h3>
-              <div id="destinyMatrix"></div>
-            </div>
-            <div class="matrix-card">
-              <h3 id="solarTitle">Солярная</h3>
-              <div id="solarMatrix"></div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -272,8 +289,8 @@ function renderKarmaSVG(karma) {
     const x = x0 + i * cw;
     svg += `<rect x="${x}" y="${y0}" width="${cw}" height="${ch}" fill="#12162e" stroke="rgba(124,92,255,.4)" stroke-width="1"/>`;
     svg += `<text x="${x + cw/2}" y="${y0 + ch/2 + 6}" text-anchor="middle" fill="#4dd0e1" font-size="17" font-weight="700">${karma.top[i]}</text>`;
-    svg += `<rect x="${x}" y="${y0 + ch}" width="${cw}" height="${ch}" fill="#12162e" stroke="rgba(124,92,255,.4)" stroke-width="1"/>`;
-    svg += `<text x="${x + cw/2}" y="${y0 + ch + ch/2 + 6}" text-anchor="middle" fill="#ff9800" font-size="17" font-weight="700">${karma.bot[i]}</text>`;
+    svg += `<rect x="${x}" y="${y0 + ch}" width="${cw}" height="${ch}" fill="#12162e" stroke="rgba(255,82,82,.6)" stroke-width="1"/>`;
+    svg += `<text x="${x + cw/2}" y="${y0 + ch + ch/2 + 6}" text-anchor="middle" fill="#ff5252" font-size="17" font-weight="700">${karma.bot[i]}</text>`;
   }
   for (let i = 0; i < 5; i++) {
     const bx = x0 + i * cw + cw;
@@ -295,10 +312,10 @@ function calcSolarCycle(birthStr, todayStr) {
   const birthdayThisYear = new Date(ty, bm - 1, bd);
   const today = new Date(ty, tm - 1, td);
   const startYear = today >= birthdayThisYear ? ty : ty - 1;
-  const personalYear = y => reduce22(sumDigits(bd) + sumDigits(bm) + sumDigits(y));
+  const personalYear = y => reduceOne(sumDigits(bd) + sumDigits(bm) + sumDigits(y));
   const currentYearNum = personalYear(startYear);
-  const personalMonth = reduce22(currentYearNum + tm);
-  const personalDay = reduce22(personalMonth + td);
+  const personalMonth = reduceOne(currentYearNum + tm);
+  const personalDay = reduceOne(personalMonth + td);
   const list = [];
   for (let k = -8; k <= 8; k++) {
     const yr = startYear + k;
@@ -336,14 +353,7 @@ function calcDestiny(birthStr) {
   const M = reduce22(K + L);
   const N = reduce22(K + M);
   const O = reduce22(L + M);
-  const sky = reduce22(B + G);
-  const earth = reduce22(A + C);
-  const personal = reduce22(sky + earth);
-  const manTask = reduce22(E + I);
-  const womanTask = reduce22(J + Z);
-  const social = reduce22(manTask + womanTask);
-  const spirit = reduce22(personal + social);
-  return { A,B,C,G,D,E,J,I,Z,K,L,M,N,O, sky,earth,personal,manTask,womanTask,social,spirit };
+  return { A,B,C,G,D,E,J,I,Z,K,L,M,N,O };
 }
 
 function arcSum(a, b) {
@@ -390,18 +400,15 @@ function renderDestinySVG(p, showPrognosis, prognosis) {
   const W = 520, H = 560;
   const cx = W / 2, cy = H / 2 + 10;
   const R = 190, r2 = 130;
-
   const pts = {
     A: [cx - R, cy], B: [cx, cy - R], C: [cx + R, cy], G: [cx, cy + R],
     E: [cx - r2, cy - r2], J: [cx + r2, cy - r2], I: [cx + r2, cy + r2], Z: [cx - r2, cy + r2],
     D: [cx, cy]
   };
-
   function circle(x, y, val, color, r = 17, bold = false) {
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="#12162e" stroke="${color}" stroke-width="${bold ? 2.4 : 1.3}"/>` +
            `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${color}" font-size="${bold ? 13 : 10}" font-weight="700">${val}</text>`;
   }
-
   let svg = `<svg viewBox="0 0 ${W} ${H}" class="matrix-svg">`;
   svg += `<polygon points="${pts.A.join(',')} ${pts.B.join(',')} ${pts.C.join(',')} ${pts.G.join(',')}" fill="none" stroke="#7c5cff" stroke-width="1.6"/>`;
   svg += `<polygon points="${pts.E.join(',')} ${pts.J.join(',')} ${pts.I.join(',')} ${pts.Z.join(',')}" fill="none" stroke="#4dd0e1" stroke-width="1.6"/>`;
@@ -415,7 +422,6 @@ function renderDestinySVG(p, showPrognosis, prognosis) {
   </defs>`;
   svg += `<text x="${cx - 95}" y="${cy - 80}" text-anchor="middle" fill="#4da3ff" font-size="9" transform="rotate(-45 ${cx - 95} ${cy - 80})">линия мужского рода</text>`;
   svg += `<text x="${cx + 95}" y="${cy - 80}" text-anchor="middle" fill="#ff5c7a" font-size="9" transform="rotate(45 ${cx + 95} ${cy - 80})">линия женского рода</text>`;
-
   svg += circle(pts.A[0], pts.A[1], p.A, '#9c6bff', 20, true);
   svg += circle(pts.B[0], pts.B[1], p.B, '#9c6bff', 20, true);
   svg += circle(pts.C[0], pts.C[1], p.C, '#ff5c5c', 20, true);
@@ -432,7 +438,6 @@ function renderDestinySVG(p, showPrognosis, prognosis) {
   const p6v = [cx, cy + 55];
   const p7v = [cx, cy + 105];
   const p5v = [cx, cy + 145];
-
   svg += circle(p19[0], p19[1], reduce22(p.B + p.G), '#4da3ff', 16);
   svg += circle(p13[0], p13[1], reduce22(p.D + p.G), '#4dd0e1', 16);
   svg += circle(p20[0], p20[1], reduce22(p.D + p.E), '#4caf50', 15);
@@ -478,16 +483,16 @@ function renderDestinySVG(p, showPrognosis, prognosis) {
 
 function calcChakras(birthStr) {
   const [y, m, d] = birthStr.split('-').map(Number);
-  const D = reduceArc(d);
-  const M = reduceArc(m);
-  const G = reduceArc(sumDigits(y));
-  const sah = [D, M, reduceArc(D + M)];
-  const ajna = [reduceArc(G + D), reduceArc(G + M), reduceArc(G + D + G + M)];
-  const vish = [reduceArc(ajna[0] + D), reduceArc(ajna[1] + M), reduceArc(ajna[0] + D + ajna[1] + M)];
-  const anah = [reduceArc(D + M + G), reduceArc(D + G), reduceArc(D + M + G + D + G)];
-  const manip = [reduceArc(anah[0] + D), reduceArc(anah[1] + G), reduceArc(anah[0] + D + anah[1] + G)];
-  const svad = [reduceArc(manip[0] + D), reduceArc(manip[1] + M), reduceArc(manip[0] + D + manip[1] + M)];
-  const mul = [G, reduceArc(D + M + G), reduceArc(G + D + M + G)];
+  const D = reduce22(d);
+  const M = reduce22(m);
+  const G = reduce22(sumDigits(y));
+  const sah = [D, M, reduce22(D + M)];
+  const ajna = [reduce22(G + D), reduce22(G + M), reduce22(G + D + G + M)];
+  const vish = [reduce22(ajna[0] + D), reduce22(ajna[1] + M), reduce22(ajna[0] + D + ajna[1] + M)];
+  const anah = [reduce22(D + M + G), reduce22(D + G), reduce22(D + M + G + D + G)];
+  const manip = [reduce22(anah[0] + D), reduce22(anah[1] + G), reduce22(anah[0] + D + anah[1] + G)];
+  const svad = [reduce22(manip[0] + D), reduce22(manip[1] + M), reduce22(manip[0] + D + manip[1] + M)];
+  const mul = [G, reduce22(D + M + G), reduce22(G + D + M + G)];
   return [
     ['7. Сахасрара', '#2b0b4f', sah],
     ['6. Аджна', '#1e3c72', ajna],
@@ -503,10 +508,51 @@ function renderChakraTable(birthStr) {
   const ch = calcChakras(birthStr);
   let html = '<thead><tr><th>Чакра</th><th>Программа</th></tr></thead><tbody>';
   ch.forEach(row => {
-    html += `<tr style="background:${row[1]}"><td>${row[0]}</td><td>${row[2].join(', ')}</td></tr>`;
+    html += `<tr style="background:${row[1]}"><td>${row[0]}</td><td>${row[2].join('-')}</td></tr>`;
   });
   html += '</tbody>';
   return html;
+}
+
+function calcRodEgregor(fio) {
+  if (!fio) return null;
+  const map = {
+    'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,'и':10,'й':11,
+    'к':12,'л':13,'м':14,'н':15,'о':16,'п':17,'р':18,'с':19,'т':20,'у':21,'ф':22,
+    'х':23,'ц':24,'ч':25,'ш':26,'щ':27,'ъ':28,'ы':29,'ь':30,'э':31,'ю':32,'я':33
+  };
+  const clean = fio.toLowerCase().replace(/[^а-яё]/g, '');
+  if (!clean) return null;
+  let sum = 0;
+  for (const ch of clean) sum += map[ch] || 0;
+  let res = sum;
+  while (res > 22) res -= 22;
+  return res;
+}
+
+function calcArcansSudby(birthStr) {
+  const [y, m, d] = birthStr.split('-').map(Number);
+  const A = reduceArc(d);
+  const B = reduceArc(m);
+  const C = reduceArc(sumDigits(y));
+  const s1 = reduceArc(A + B + C);
+  const p = calcPythagoras(birthStr);
+  const s2 = reduceArc(p.first);
+  const d1 = reduceOne(d), m1 = reduceOne(m), y1 = reduceOne(y);
+  const s3 = reduceArc(d1 + m1 + y1);
+  return [s1, s2, s3];
+}
+
+function calcKU(birthStr) {
+  const [y, m, d] = birthStr.split('-').map(Number);
+  const A = reduceArc(d);
+  const B = reduceArc(m);
+  let opv = Math.abs(A - B);
+  if (opv === 0) opv = 22;
+  const as = calcArcansSudby(birthStr)[0];
+  const ku1 = Math.abs(opv - as);
+  const ku2 = reduceArc(opv + A);
+  return { opv, ku1, ku2 };
 }
 
 function calculate() {
@@ -534,13 +580,18 @@ function calculate() {
   document.getElementById('matrix').innerHTML = renderMatrix(p.counts, null);
   document.getElementById('loShuMatrix').innerHTML = renderMatrix(calcLoShu(p.dateDigits), LOSHU_LAYOUT);
 
-  document.getElementById('yearsList').innerHTML = solar.list.map(item =>
-    `<div class="year-row ${item.current ? 'current' : ''}"><span class="yr">${item.year}</span><span class="num">${item.num}</span></div>`
-  ).join('');
+  const karmaSet = new Set(karma.bot);
 
-  document.getElementById('arcanList').innerHTML = solar.list.map(item =>
-    `<div class="arcan-cell ${item.current ? 'current' : ''}">${item.arcan.join('/')}</div>`
-  ).join('');
+  document.getElementById('yearsScroll').innerHTML = solar.list.map(item => {
+    const hit = item.arcan.some(a => karmaSet.has(a));
+    return `<div class="year-line">` +
+      `<div class="year-row ${item.current ? 'current' : ''}">` +
+        `<span class="yr">${item.year}</span>` +
+        `<span class="num">${item.num}</span>` +
+      `</div>` +
+      `<div class="arcan-cell ${item.current ? 'current' : ''} ${hit ? 'karma-hit' : ''}">${item.arcan.join('/')}</div>` +
+    `</div>`;
+  }).join('');
 
   document.getElementById('personalNow').innerHTML =
     `Личный месяц <span>${solar.personalMonth}</span> · Личный день <span>${solar.personalDay}</span>`;
