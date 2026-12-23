@@ -19,11 +19,14 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .num-lines{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
 .num-line{font-size:1.12rem;font-weight:700;letter-spacing:.4px;color:#ffd166}
 .pyth-line{font-size:1.12rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
-.solar-vertical{display:flex;flex-direction:column;gap:5px;margin-top:10px;max-width:230px}
-.solar-v-row{display:flex;align-items:center;gap:6px}
-.solar-planet-box{width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.42);background:rgba(24,64,124,.62);border-radius:6px;font-size:1.35rem;font-weight:700;color:#6ce3ff;text-shadow:0 0 8px rgba(108,227,255,.45)}
-.solar-date-box{flex:1;height:38px;display:flex;align-items:center;justify-content:center;padding:0 8px;border:1px solid rgba(125,185,255,.42);background:rgba(24,64,124,.62);border-radius:6px;font-size:.96rem;color:#cfe2ff;white-space:nowrap}
-.solar-v-row.active .solar-planet-box,.solar-v-row.active .solar-date-box{box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
+
+/* Вертикальная единая табличка солярных периодов */
+.solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
+.solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
+.solar-table-v td.solar-planet-cell{width:38px;font-family:'Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px}
+.solar-table-v td.solar-date-cell{font-size:.96rem;color:#cfe2ff;padding:2px 10px}
+.solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
+
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr 1.05fr;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
@@ -36,7 +39,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .age-top-cell:not(:first-child),.age-bot-cell:not(:first-child){border-left:none}
 .age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0;margin-top:-1px}
 .age-diag-svg{display:block;width:440px;height:82px;overflow:visible;margin-top:0}
-/* КС и ГЭ */
+
 .ksge-card{padding:14px 16px;overflow-x:auto}
 .ksge-grid{display:inline-grid;grid-template-columns:34px repeat(7,34px);gap:4px;align-items:center;margin:0 auto}
 .ksge-label{color:#7fd3ff;font-weight:700;font-size:1rem;text-align:right;padding-right:4px}
@@ -46,6 +49,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ksge-split .top-num{position:absolute;top:1px;right:3px;font-size:.78rem;color:#ffd166;line-height:1}
 .ksge-split .bot-num{position:absolute;bottom:1px;left:3px;font-size:.78rem;color:#cfe2ff;line-height:1}
 .ksge-age{width:34px;height:28px;display:flex;align-items:center;justify-content:center;color:#dbeafe;font-size:.8rem;font-weight:600;border-bottom:1px solid rgba(145,200,255,.15)}
+
 .chakra-table{width:100%;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
@@ -60,19 +64,23 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ch-3 td{color:#111!important}
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
+
 .squares-wrap{display:flex;flex-direction:column;gap:12px}
 .mini-square{background:rgba(18,52,106,.65);border:1px solid rgba(110,180,255,.3);border-radius:12px;padding:10px}
 .mini-square h4{margin:0 0 8px 0;text-align:center;color:#ff9f43;font-size:.96rem}
 .sq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .sq-cell{background:rgba(34,86,160,.62);border:1px solid rgba(125,185,255,.3);border-radius:8px;color:#ffd166;text-align:center;padding:9px 4px;font-weight:700;font-size:1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+
 .years-scroll{max-height:250px;overflow-y:auto;padding-right:6px;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:10px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.years-table{width:auto;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#7fd3ff;padding:5px 5px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap}
-.years-table td{padding:5px 5px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
-.years-table th:nth-child(2),.years-table td:nth-child(2){padding-left:2px}
+.years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
+.years-table th{color:#7fd3ff;padding:5px 4px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap}
+.years-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.years-table th:nth-child(1),.years-table td:nth-child(1){padding-right:6px;text-align:left}
+.years-table th:nth-child(2),.years-table td:nth-child(2){padding-left:0;padding-right:10px;text-align:left}
+.years-table th:nth-child(3),.years-table td:nth-child(3){padding-left:0;text-align:left}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px}
@@ -127,32 +135,32 @@ function reduceTo9(n){let x=Math.abs(Number(n)||0);while(x>9)x=String(x).split('
 function sumDigits(s){return String(s).replace(/\D/g,'').split('').reduce((a,b)=>a+Number(b),0)}
 
 function calcRodEgregor(fio){
-  if(!fio||!fio.trim())return null;
-  const surname=fio.trim().split(/\s+/)[0];
-  const map={'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6};
-  const clean=surname.toLowerCase().replace(/[^а-яё]/g,'');
-  if(!clean)return null;
-  let sum=0;
-  for(const ch of clean)sum+=map[ch]||0;
-  return reduceArc(sum);
+  if(!fio||!fio.trim())return null;
+  const surname=fio.trim().split(/\s+/)[0];
+  const map={'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6};
+  const clean=surname.toLowerCase().replace(/[^а-яё]/g,'');
+  if(!clean)return null;
+  let sum=0;
+  for(const ch of clean)sum+=map[ch]||0;
+  return reduceArc(sum);
 }
 
 function calcArcansSudby(b){
-  if(!b)return null;
-  const p=b.split('-').map(Number);
-  if(p.length!==3||p.some(isNaN))return null;
-  const[y,m,d]=p;
-  const arcDay=reduceArc(d),arcMonth=reduceArc(m),arcYear=reduceArc(sumDigits(y));
-  const firstAS=reduceArc(arcDay+arcMonth+arcYear);
-  const secondAS=reduceArc(sumDigits(b));
-  const opv=reduceArc(Math.abs(arcDay-arcMonth));
-  const ku1=reduceArc(Math.abs(opv-firstAS));
-  const ku2=reduceArc(opv+arcDay);
-  const mk=55-d-2*m;
-  const n1=sumDigits(b),n2=sumDigits(n1);
-  const firstDayDigit=d<10?d:Math.floor(d/10);
-  const n3=Math.abs(n1-2*firstDayDigit),n4=sumDigits(n3);
-  return{firstAS,secondAS,ku1,ku2,mk,pyth1:`${n1}.${n2}`,pyth2:`${n3}.${n4}`,day:d,month:m,year:y};
+  if(!b)return null;
+  const p=b.split('-').map(Number);
+  if(p.length!==3||p.some(isNaN))return null;
+  const[y,m,d]=p;
+  const arcDay=reduceArc(d),arcMonth=reduceArc(m),arcYear=reduceArc(sumDigits(y));
+  const firstAS=reduceArc(arcDay+arcMonth+arcYear);
+  const secondAS=reduceArc(sumDigits(b));
+  const opv=reduceArc(Math.abs(arcDay-arcMonth));
+  const ku1=reduceArc(Math.abs(opv-firstAS));
+  const ku2=reduceArc(opv+arcDay);
+  const mk=55-d-2*m;
+  const n1=sumDigits(b),n2=sumDigits(n1);
+  const firstDayDigit=d<10?d:Math.floor(d/10);
+  const n3=Math.abs(n1-2*firstDayDigit),n4=sumDigits(n3);
+  return{firstAS,secondAS,ku1,ku2,mk,pyth1:`${n1}.${n2}`,pyth2:`${n3}.${n4}`,day:d,month:m,year:y};
 }
 
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
@@ -161,238 +169,235 @@ function fmtDDMM(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getM
 function hasFeb29(s,e){for(let y=s.getFullYear();y<=e.getFullYear();y++){const f=new Date(y,1,29);if(f.getMonth()===1&&f>=s&&f<=e)return true}return false}
 
 function buildSolarPeriods(day,month,cycleStartYear){
-  const startBirth=new Date(cycleStartYear,month-1,day),nextBirth=new Date(cycleStartYear+1,month-1,day);
-  const periods=[];let cur=new Date(startBirth.getTime());
-  for(let i=0;i<7;i++){
-    const pStart=new Date(cur.getTime());let len=52,pEnd=addDays(pStart,len-1);
-    if(hasFeb29(pStart,pEnd)){len+=1;pEnd=addDays(pStart,len-1)}
-    periods.push({symbol:SOLAR_PLANETS[i],start:pStart,end:pEnd,days:len});
-    cur=addDays(pEnd,1);
-  }
-  const lastBeforeNext=addDays(nextBirth,-1),lastPeriod=periods[6];
-  if(cur<=lastBeforeNext){
-    const extra=Math.round((lastBeforeNext-cur)/86400000)+1;
-    lastPeriod.end=new Date(lastBeforeNext.getTime());lastPeriod.days+=extra;
-  }
-  return periods;
+  const startBirth=new Date(cycleStartYear,month-1,day),nextBirth=new Date(cycleStartYear+1,month-1,day);
+  const periods=[];let cur=new Date(startBirth.getTime());
+  for(let i=0;i<7;i++){
+    const pStart=new Date(cur.getTime());let len=52,pEnd=addDays(pStart,len-1);
+    if(hasFeb29(pStart,pEnd)){len+=1;pEnd=addDays(pStart,len-1)}
+    periods.push({symbol:SOLAR_PLANETS[i],start:pStart,end:pEnd,days:len});
+    cur=addDays(pEnd,1);
+  }
+  const lastBeforeNext=addDays(nextBirth,-1),lastPeriod=periods[6];
+  if(cur<=lastBeforeNext){
+    const extra=Math.round((lastBeforeNext-cur)/86400000)+1;
+    lastPeriod.end=new Date(lastBeforeNext.getTime());lastPeriod.days+=extra;
+  }
+  return periods;
 }
 
 function renderSolarVertical(day,month,targetDate){
-  const now=targetDate||new Date();
-  const bdayThisYear=new Date(now.getFullYear(),month-1,day);
-  const cycleStartYear=now>=bdayThisYear?now.getFullYear():now.getFullYear()-1;
-  const periods=buildSolarPeriods(day,month,cycleStartYear);
-  let activeIdx=-1;
-  if(targetDate)activeIdx=periods.findIndex(p=>now>=p.start&&now<=p.end);
-  return '<div class="solar-vertical">'+periods.map((p,idx)=>`
-    <div class="solar-v-row ${idx===activeIdx?'active':''}">
-      <div class="solar-planet-box">${p.symbol}</div>
-      <div class="solar-date-box">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</div>
-    </div>
-  `).join('')+'</div>';
+  const now=targetDate||new Date();
+  const bdayThisYear=new Date(now.getFullYear(),month-1,day);
+  const cycleStartYear=now>=bdayThisYear?now.getFullYear():now.getFullYear()-1;
+  const periods=buildSolarPeriods(day,month,cycleStartYear);
+  let activeIdx=-1;
+  if(targetDate)activeIdx=periods.findIndex(p=>now>=p.start&&now<=p.end);
+  const rows=periods.map((p,idx)=>`
+    <tr class="${idx===activeIdx?'active':''}">
+      <td class="solar-planet-cell">${p.symbol}</td>
+      <td class="solar-date-cell">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>
+    </tr>
+  `).join('');
+  return `<table class="solar-table-v"><tbody>${rows}</tbody></table>`;
 }
 
 function updateNumerology(){
-  const birthEl=document.getElementById('birthDate'),calcEl=document.getElementById('calcDate'),fioEl=document.getElementById('fioInput'),block=document.getElementById('extraBlock'),info=document.getElementById('extraInfo');
-  const birth=birthEl?birthEl.value:'',fio=fioEl?fioEl.value.trim():'';
-  if(!birth&&!fio){block.style.display='none';info.innerHTML='';return}
-  block.style.display='block';
-  let lines='';
-  if(birth){
-    const res=calcArcansSudby(birth);
-    if(res){
-      lines+=`<div class="pyth-line"><span>${res.pyth1}</span><span>${res.pyth2}</span></div>`;
-      lines+=`<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
-      lines+=`<div class="num-line">1 КУ ${res.ku1}</div>`;
-      lines+=`<div class="num-line">2 КУ ${res.ku2}</div>`;
-      lines+=`<div class="num-line">МК ${res.mk}</div>`;
-    }
-  }
-  if(fio){
-    const re=calcRodEgregor(fio);
-    if(re!==null)lines+=`<div class="num-line">РЭ = ${re}</div>`;
-  }
-  let html=`<div class="num-lines">${lines}</div>`;
-  if(birth){
-    const[,m,d]=birth.split('-').map(Number);
-    let target=null;
-    if(calcEl&&calcEl.value){
-      const[cy,cm,cd]=calcEl.value.split('-').map(Number);
-      target=new Date(cy,cm-1,cd);
-    }
-    html+=renderSolarVertical(d,m,target);
-  }
-  info.innerHTML=html;
+  const birthEl=document.getElementById('birthDate'),calcEl=document.getElementById('calcDate'),fioEl=document.getElementById('fioInput'),block=document.getElementById('extraBlock'),info=document.getElementById('extraInfo');
+  const birth=birthEl?birthEl.value:'',fio=fioEl?fioEl.value.trim():'';
+  if(!birth&&!fio){block.style.display='none';info.innerHTML='';return}
+  block.style.display='block';
+  let lines='';
+  if(birth){
+    const res=calcArcansSudby(birth);
+    if(res){
+      lines+=`<div class="pyth-line"><span>${res.pyth1}</span><span>${res.pyth2}</span></div>`;
+      lines+=`<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
+      lines+=`<div class="num-line">1 КУ ${res.ku1}</div>`;
+      lines+=`<div class="num-line">2 КУ ${res.ku2}</div>`;
+      lines+=`<div class="num-line">МК ${res.mk}</div>`;
+    }
+  }
+  if(fio){
+    const re=calcRodEgregor(fio);
+    if(re!==null)lines+=`<div class="num-line">РЭ = ${re}</div>`;
+  }
+  let html=`<div class="num-lines">${lines}</div>`;
+  if(birth){
+    const[,m,d]=birth.split('-').map(Number);
+    let target=null;
+    if(calcEl&&calcEl.value){
+      const[cy,cm,cd]=calcEl.value.split('-').map(Number);
+      target=new Date(cy,cm-1,cd);
+    }
+    html+=renderSolarVertical(d,m,target);
+  }
+  info.innerHTML=html;
 }
 
 function renderAgeLayout(){
-  const el=document.getElementById('ageLayout');
-  if(!el)return;
-  const top=[11,7,18,8,22],bot=[1,3,2,4,10],labels=['до 28','28–36','37–45','46+'];
-  let svgLines='';
-  labels.forEach((l,i)=>{
-    const x=(i+1)*88;
-    svgLines+=`<line x1="${x}" y1="0" x2="${x-54}" y2="54" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
-    svgLines+=`<text x="${x-36}" y="16" fill="#eaf2ff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-36} 16)">${l}</text>`;
-  });
-  svgLines+=`<text x="396" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
-  let html='<div class="age-grid">';
-  top.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
-  bot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
-  html+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 440 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
-  html+='</div>';
-  el.innerHTML=html;
+  const el=document.getElementById('ageLayout');
+  if(!el)return;
+  const top=[11,7,18,8,22],bot=[1,3,2,4,10],labels=['до 28','28–36','37–45','46+'];
+  let svgLines='';
+  labels.forEach((l,i)=>{
+    const x=(i+1)*88;
+    svgLines+=`<line x1="${x}" y1="0" x2="${x-54}" y2="54" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
+    svgLines+=`<text x="${x-40}" y="40" dy="-5" fill="#eaf2ff" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-40} 40)">${l}</text>`;
+  });
+  svgLines+=`<text x="396" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
+  let html='<div class="age-grid">';
+  top.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
+  bot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
+  html+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 440 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
+  html+='</div>';
+  el.innerHTML=html;
 }
 
 function renderKsGe(){
-  const el=document.getElementById('ksGeGrid');
-  const birthEl=document.getElementById('birthDate');
-  const calcEl=document.getElementById('calcDate');
-  if(!el||!birthEl||!birthEl.value)return;
-  const b=birthEl.value.split('-').map(Number);
-  const [by,bm,bd]=b;
-  const dd=String(bd).padStart(2,'0'), mm=String(bm).padStart(2,'0');
+  const el=document.getElementById('ksGeGrid');
+  const birthEl=document.getElementById('birthDate');
+  const calcEl=document.getElementById('calcDate');
+  if(!el||!birthEl||!birthEl.value)return;
+  const b=birthEl.value.split('-').map(Number);
+  const [by,bm,bd]=b;
+  const dd=String(bd).padStart(2,'0'), mm=String(bm).padStart(2,'0');
 
-  // КС: (день+месяц слитно с нулями) * год
-  const ksNum = Number(dd+mm) * by;
-  let ksDigits = String(ksNum).split('').slice(0,7);
-  while(ksDigits.length<7) ksDigits.push('0');
+  const ksNum = Number(dd+mm) * by;
+  let ksDigits = String(ksNum).split('').slice(0,7);
+  while(ksDigits.length<7) ksDigits.push('0');
 
-  // ГЭ: день * месяц * год
-  const geNum = bd * bm * by;
-  const geDigits = String(geNum).split('');
+  const geNum = bd * bm * by;
+  const geDigits = String(geNum).split('');
 
-  // Текущий возраст
-  const c=calcEl&&calcEl.value?calcEl.value.split('-').map(Number):[2026,12,23];
-  let age = c[0] - by;
-  if(c[1]<bm || (c[1]===bm && c[2]<bd)) age--;
+  const c=calcEl&&calcEl.value?calcEl.value.split('-').map(Number):[2026,12,23];
+  let age = c[0] - by;
+  if(c[1]<bm || (c[1]===bm && c[2]<bd)) age--;
 
-  // 7 клеток ГЭ с диагональным делением для недостающих
-  let geCells='';
-  for(let i=0;i<7;i++){
-    if(i<geDigits.length){
-      geCells+=`<div class="ksge-cell">${geDigits[i]}</div>`;
-    }else{
-      const topDigit=geDigits[(i-geDigits.length)%geDigits.length]||'0';
-      geCells+=`<div class="ksge-cell ksge-split"><span class="top-num">${topDigit}</span><span class="bot-num">0</span></div>`;
-    }
-  }
+  let geCells='';
+  for(let i=0;i<7;i++){
+    if(i<geDigits.length){
+      geCells+=`<div class="ksge-cell">${geDigits[i]}</div>`;
+    }else{
+      const topDigit=geDigits[(i-geDigits.length)%geDigits.length]||'0';
+      geCells+=`<div class="ksge-cell ksge-split"><span class="top-num">${topDigit}</span><span class="bot-num">0</span></div>`;
+    }
+  }
 
-  const midBase = age - (age % 7);
-  const rowsAge = [midBase-7, midBase, midBase+7];
+  const midBase = age - (age % 7);
+  const rowsAge = [midBase-7, midBase, midBase+7];
 
-  let html='';
-  html+=`<div class="ksge-label">КС</div>`+ksDigits.map(d=>`<div class="ksge-cell">${d}</div>`).join('');
-  html+=`<div class="ksge-label">ГЭ</div>`+geCells;
-  rowsAge.forEach(base=>{
-    html+=`<div class="ksge-label"></div>`;
-    for(let i=0;i<7;i++){
-      html+=`<div class="ksge-age">${base+i}</div>`;
-    }
-  });
-  el.innerHTML=html;
+  let html='';
+  html+=`<div class="ksge-label">КС</div>`+ksDigits.map(d=>`<div class="ksge-cell">${d}</div>`).join('');
+  html+=`<div class="ksge-label">ГЭ</div>`+geCells;
+  rowsAge.forEach(base=>{
+    html+=`<div class="ksge-label"></div>`;
+    for(let i=0;i<7;i++){
+      html+=`<div class="ksge-age">${base+i}</div>`;
+    }
+  });
+  el.innerHTML=html;
 }
 
 function renderChakraTable(birthStr){
-  const tbody=document.querySelector('#chakraTable tbody');
-  if(!tbody)return;
-  const isDefault=(birthStr==='1986-06-05');
-  const progs=isDefault?['5-6-11','11-12-5','16-18-7','17-11-10','22-17-12','9-5-5','6-17-5']:['5-6-11','11-12-5','15-15-7','17-11-10','22-15-12','5-5-6','6-17-6'];
-  const names=['7. Сахасрара','6. Аджна','5. Вишудха','4. Анахата (центр)','3. Манипура','2. Свадхистана','1. Муладхара'];
-  const classes=['ch-7','ch-6','ch-5','ch-4','ch-3','ch-2','ch-1'];
-  tbody.innerHTML=progs.map((p,i)=>`<tr class="${classes[i]}"><td><div class="chakra-row"><span class="chakra-name">${names[i]}</span><span class="chakra-prog">${p}</span></div></td></tr>`).join('');
+  const tbody=document.querySelector('#chakraTable tbody');
+  if(!tbody)return;
+  const isDefault=(birthStr==='1986-06-05');
+  const progs=isDefault?['5-6-11','11-12-5','16-18-7','17-11-10','22-17-12','9-5-5','6-17-5']:['5-6-11','11-12-5','15-15-7','17-11-10','22-15-12','5-5-6','6-17-6'];
+  const names=['7. Сахасрара','6. Аджна','5. Вишудха','4. Анахата (центр)','3. Манипура','2. Свадхистана','1. Муладхара'];
+  const classes=['ch-7','ch-6','ch-5','ch-4','ch-3','ch-2','ch-1'];
+  tbody.innerHTML=progs.map((p,i)=>`<tr class="${classes[i]}"><td><div class="chakra-row"><span class="chakra-name">${names[i]}</span><span class="chakra-prog">${p}</span></div></td></tr>`).join('');
 }
 
 function renderSquares(){
-  const py=document.getElementById('pythagorasGrid'),lo=document.getElementById('loshuGrid');
-  if(!py||!lo)return;
-  const pyCells=['1','2','3','—','555','66','7','88','9'],loCells=['—','9','—','—','5','—','8','1','66'];
-  py.innerHTML=pyCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
-  lo.innerHTML=loCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
+  const py=document.getElementById('pythagorasGrid'),lo=document.getElementById('loshuGrid');
+  if(!py||!lo)return;
+  const pyCells=['1','2','3','—','555','66','7','88','9'],loCells=['—','9','—','—','5','—','8','1','66'];
+  py.innerHTML=pyCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
+  lo.innerHTML=loCells.map(c=>`<div class="sq-cell">${c}</div>`).join('');
 }
 
 function renderYearsTable(calcStr){
-  const tbody=document.querySelector('#yearsTable tbody'),footer=document.getElementById('personalFooter'),scrollBox=document.getElementById('yearsScroll');
-  if(!tbody)return;
-  const birthEl=document.getElementById('birthDate');
-  const birth=birthEl?birthEl.value:'1986-06-05';
-  const bParts=birth.split('-').map(Number);
-  const bDay=bParts[2]||5,bMonth=bParts[1]||6;
-  const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
-  const startYear=calcYear-6,endYear=calcYear+8;
-  const redSet=[1,3,2,4,10];
-  const rowsData=[];
+  const tbody=document.querySelector('#yearsTable tbody'),footer=document.getElementById('personalFooter'),scrollBox=document.getElementById('yearsScroll');
+  if(!tbody)return;
+  const birthEl=document.getElementById('birthDate');
+  const birth=birthEl?birthEl.value:'1986-06-05';
+  const bParts=birth.split('-').map(Number);
+  const bDay=bParts[2]||5,bMonth=bParts[1]||6;
+  const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
+  const startYear=calcYear-6,endYear=calcYear+8;
+  const redSet=[1,3,2,4,10];
+  const rowsData=[];
 
-  for(let yr=startYear;yr<=endYear;yr++){
-    const ySum=sumDigits(yr);
-    const personalYear=reduceTo9(reduceTo9(ySum)+bDay+bMonth);
+  for(let yr=startYear;yr<=endYear;yr++){
+    const ySum=sumDigits(yr);
+    const personalYear=reduceTo9(reduceTo9(ySum)+bDay+bMonth);
 
-    const a1=reduceArc(reduceArc(bDay)+reduceArc(bMonth)+reduceArc(ySum));
-    const dd=String(bDay).padStart(2,'0'), mm=String(bMonth).padStart(2,'0');
-    const a2=reduceArc(sumDigits(`${dd}.${mm}.${yr}`));
-    const a3raw=reduceTo9(bDay)+reduceTo9(bMonth)+reduceTo9(yr);
-    const a3=a3raw>22?a3raw-22:a3raw;
+    const a1=reduceArc(reduceArc(bDay)+reduceArc(bMonth)+reduceArc(ySum));
+    const dd=String(bDay).padStart(2,'0'), mm=String(bMonth).padStart(2,'0');
+    const a2=reduceArc(sumDigits(`${dd}.${mm}.${yr}`));
+    const a3raw=reduceTo9(bDay)+reduceTo9(bMonth)+reduceTo9(yr);
+    const a3=a3raw>22?a3raw-22:a3raw;
 
-    const arcParts=[a1];
-    if(a2!==a1)arcParts.push(a2);
-    if(a3!==a1&&a3!==a2)arcParts.push(a3);
+    const arcParts=[a1];
+    if(a2!==a1)arcParts.push(a2);
+    if(a3!==a1&&a3!==a2)arcParts.push(a3);
 
-    rowsData.push({yr,personalYear,arcParts,active:yr===calcYear});
-  }
+    rowsData.push({yr,personalYear,arcParts,active:yr===calcYear});
+  }
 
-  tbody.innerHTML=rowsData.map(r=>{
-    const arcHtml=r.arcParts.map(n=>{
-      const isRed=redSet.includes(n);
-      return isRed?`<span class="a-red">${n}</span>`:`<span>${n}</span>`;
-    }).join('/');
-    return`<tr class="${r.active?'active-row':''}">
-      <td class="y-val">${r.yr}</td>
-      <td class="y-val">${r.personalYear}</td>
-      <td class="a-val">${arcHtml}</td>
-    </tr>`;
-  }).join('');
+  tbody.innerHTML=rowsData.map(r=>{
+    const arcHtml=r.arcParts.map(n=>{
+      const isRed=redSet.includes(n);
+      return isRed?`<span class="a-red">${n}</span>`:`<span>${n}</span>`;
+    }).join('/');
+    return`<tr class="${r.active?'active-row':''}">
+      <td class="y-val">${r.yr}</td>
+      <td class="y-val">${r.personalYear}</td>
+      <td class="a-val">${arcHtml}</td>
+    </tr>`;
+  }).join('');
 
-  const calcDateStr=calcStr||'2026-12-23';
-  const cParts=calcDateStr.split('-').map(Number);
-  const cMonth=cParts[1]||12,cDay=cParts[2]||23;
-  const calcYearNum=cParts[0]||2026;
-  const pyCalc=reduceTo9(sumDigits(calcYearNum)+bDay+bMonth);
-  const personalMonth=reduceTo9(pyCalc+cMonth);
-  const personalDay=reduceTo9(personalMonth+cDay);
-  if(footer)footer.textContent=`Личный месяц ${personalMonth} · Личный день ${personalDay}`;
+  const calcDateStr=calcStr||'2026-12-23';
+  const cParts=calcDateStr.split('-').map(Number);
+  const cMonth=cParts[1]||12,cDay=cParts[2]||23;
+  const calcYearNum=cParts[0]||2026;
+  const pyCalc=reduceTo9(sumDigits(calcYearNum)+bDay+bMonth);
+  const personalMonth=reduceTo9(pyCalc+cMonth);
+  const personalDay=reduceTo9(personalMonth+cDay);
+  if(footer)footer.textContent=`Личный месяц ${personalMonth} · Личный день ${personalDay}`;
 
-  if(scrollBox){
-    const activeRow=tbody.querySelector('.active-row');
-    if(activeRow)scrollBox.scrollTop=activeRow.offsetTop-scrollBox.clientHeight/2+activeRow.clientHeight/2;
-  }
+  if(scrollBox){
+    const activeRow=tbody.querySelector('.active-row');
+    if(activeRow)scrollBox.scrollTop=activeRow.offsetTop-scrollBox.clientHeight/2+activeRow.clientHeight/2;
+  }
 }
 
 function renderMatrixSvg(){
-  const box=document.getElementById('matrixSvgBox');
-  if(!box)return;
-  box.innerHTML=`<svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg"><polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95" fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/><line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/><line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/><line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/><circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/><text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text><g font-size="14" font-weight="bold" text-anchor="middle"><circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="180" y="45" fill="#4fc3f7">6</text><circle cx="290" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="290" y="105" fill="#4fc3f7">12</text><circle cx="318" cy="210" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="318" y="215" fill="#ff6b6b">6</text><circle cx="232" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="232" y="313" fill="#4fc3f7">5</text><circle cx="180" cy="308" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="180" y="313" fill="#ff6b6b">17</text><circle cx="128" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="128" y="313" fill="#4fc3f7">22</text><circle cx="42" cy="210" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="42" y="215" fill="#4fc3f7">6</text><circle cx="70" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="70" y="105" fill="#4fc3f7">6</text></g><g font-size="11" font-weight="bold" text-anchor="middle"><circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="135" y="179" fill="#eaf2ff">6</text><circle cx="155" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="155" y="179" fill="#eaf2ff">7</text><circle cx="215" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="215" y="179" fill="#ffd166">1</text><circle cx="238" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="238" y="179" fill="#ffd166">5</text><circle cx="180" cy="140" r="11" fill="#123366" stroke="#22c55e" stroke-width="1.5"/><text x="180" y="144" fill="#86efac">8</text><circle cx="180" cy="255" r="11" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="180" y="259" fill="#4fc3f7">6</text></g></svg>`;
+  const box=document.getElementById('matrixSvgBox');
+  if(!box)return;
+  box.innerHTML=`<svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg"><polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95" fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/><line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/><line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/><line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/><circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/><text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text><g font-size="14" font-weight="bold" text-anchor="middle"><circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="180" y="45" fill="#4fc3f7">6</text><circle cx="290" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="290" y="105" fill="#4fc3f7">12</text><circle cx="318" cy="210" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="318" y="215" fill="#ff6b6b">6</text><circle cx="232" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="232" y="313" fill="#4fc3f7">5</text><circle cx="180" cy="308" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="180" y="313" fill="#ff6b6b">17</text><circle cx="128" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="128" y="313" fill="#4fc3f7">22</text><circle cx="42" cy="210" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="42" y="215" fill="#4fc3f7">6</text><circle cx="70" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="70" y="105" fill="#4fc3f7">6</text></g><g font-size="11" font-weight="bold" text-anchor="middle"><circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="135" y="179" fill="#eaf2ff">6</text><circle cx="155" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="155" y="179" fill="#eaf2ff">7</text><circle cx="215" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="215" y="179" fill="#ffd166">1</text><circle cx="238" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="238" y="179" fill="#ffd166">5</text><circle cx="180" cy="140" r="11" fill="#123366" stroke="#22c55e" stroke-width="1.5"/><text x="180" y="144" fill="#86efac">8</text><circle cx="180" cy="255" r="11" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="180" y="259" fill="#4fc3f7">6</text></g></svg>`;
 }
 
 function updateLowerBlocks(){
-  const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
-  const birth=bEl?bEl.value:'1986-06-05',calc=cEl?cEl.value:'2026-12-23';
-  renderAgeLayout();
-  renderKsGe();
-  renderChakraTable(birth);
-  renderSquares();
-  renderYearsTable(calc);
-  renderMatrixSvg();
+  const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
+  const birth=bEl?bEl.value:'1986-06-05',calc=cEl?cEl.value:'2026-12-23';
+  renderAgeLayout();
+  renderKsGe();
+  renderChakraTable(birth);
+  renderSquares();
+  renderYearsTable(calc);
+  renderMatrixSvg();
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  ['birthDate','calcDate','fioInput'].forEach(id=>{
-    const el=document.getElementById(id);
-    if(!el)return;
-    el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks()});
-    el.addEventListener('change',()=>{updateNumerology();updateLowerBlocks()});
-  });
-  updateNumerology();
-  updateLowerBlocks();
+  ['birthDate','calcDate','fioInput'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks()});
+    el.addEventListener('change',()=>{updateNumerology();updateLowerBlocks()});
+  });
+  updateNumerology();
+  updateLowerBlocks();
 });
 </script>
 </body>
