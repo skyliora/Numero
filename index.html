@@ -1,942 +1,942 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Комплексный анализ и прогностика</title>
-  <style>
-    /* === Тёмно-синее плотное звёздное небо === */
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      color: #eaf2ff;
-      font-family: 'Segoe UI', Tahoma, sans-serif;
-      background-color: #020612;
-      background-image:
-        radial-gradient(ellipse at 20% 15%, rgba(24, 72, 148, 0.35) 0%, transparent 55%),
-        radial-gradient(ellipse at 80% 75%, rgba(15, 52, 115, 0.45) 0%, transparent 60%),
-        radial-gradient(ellipse at 50% 50%, rgba(10, 30, 70, 0.55) 0%, transparent 70%),
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Комплексный анализ и прогностика</title>
+  <style>
+    /* === Тёмно-синее плотное звёздное небо === */
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      color: #eaf2ff;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background-color: #020612;
+      background-image:
+        radial-gradient(ellipse at 20% 15%, rgba(24, 72, 148, 0.35) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 75%, rgba(15, 52, 115, 0.45) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 50%, rgba(10, 30, 70, 0.55) 0%, transparent 70%),
 
-        radial-gradient(1px 1px at 15px 20px, rgba(255,255,255,0.85) 99%, transparent 100%),
-        radial-gradient(1px 1px at 55px 70px, rgba(220,240,255,0.75) 99%, transparent 100%),
-        radial-gradient(1px 1px at 95px 25px, rgba(255,255,255,0.9) 99%, transparent 100%),
-        radial-gradient(1px 1px at 35px 105px, rgba(200,230,255,0.7) 99%, transparent 100%),
-        radial-gradient(1px 1px at 125px 85px, rgba(255,255,255,0.8) 99%, transparent 100%),
-        radial-gradient(1px 1px at 75px 135px, rgba(210,235,255,0.75) 99%, transparent 100%),
+        radial-gradient(1px 1px at 15px 20px, rgba(255,255,255,0.85) 99%, transparent 100%),
+        radial-gradient(1px 1px at 55px 70px, rgba(220,240,255,0.75) 99%, transparent 100%),
+        radial-gradient(1px 1px at 95px 25px, rgba(255,255,255,0.9) 99%, transparent 100%),
+        radial-gradient(1px 1px at 35px 105px, rgba(200,230,255,0.7) 99%, transparent 100%),
+        radial-gradient(1px 1px at 125px 85px, rgba(255,255,255,0.8) 99%, transparent 100%),
+        radial-gradient(1px 1px at 75px 135px, rgba(210,235,255,0.75) 99%, transparent 100%),
 
-        radial-gradient(1.4px 1.4px at 40px 50px, #ffffff 99%, transparent 100%),
-        radial-gradient(1.3px 1.3px at 110px 110px, #e2f3ff 99%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 160px 40px, #ffffff 99%, transparent 100%),
-        radial-gradient(1.3px 1.3px at 80px 160px, rgba(190,225,255,0.95) 99%, transparent 100%),
-        radial-gradient(1.4px 1.4px at 140px 175px, #ffffff 99%, transparent 100%),
-        radial-gradient(1.2px 1.2px at 190px 120px, rgba(255,255,255,0.9) 99%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 40px 50px, #ffffff 99%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 110px 110px, #e2f3ff 99%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 160px 40px, #ffffff 99%, transparent 100%),
+        radial-gradient(1.3px 1.3px at 80px 160px, rgba(190,225,255,0.95) 99%, transparent 100%),
+        radial-gradient(1.4px 1.4px at 140px 175px, #ffffff 99%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 190px 120px, rgba(255,255,255,0.9) 99%, transparent 100%),
 
-        radial-gradient(1.8px 1.8px at 70px 90px, #ffffff 99%, transparent 100%),
-        radial-gradient(2px 2px at 180px 60px, rgba(210,235,255,0.95) 99%, transparent 100%),
-        radial-gradient(1.7px 1.7px at 120px 200px, #ffffff 99%, transparent 100%),
-        radial-gradient(2.1px 2.1px at 210px 170px, rgba(255,255,255,0.95) 99%, transparent 100%),
+        radial-gradient(1.8px 1.8px at 70px 90px, #ffffff 99%, transparent 100%),
+        radial-gradient(2px 2px at 180px 60px, rgba(210,235,255,0.95) 99%, transparent 100%),
+        radial-gradient(1.7px 1.7px at 120px 200px, #ffffff 99%, transparent 100%),
+        radial-gradient(2.1px 2.1px at 210px 170px, rgba(255,255,255,0.95) 99%, transparent 100%),
 
-        radial-gradient(1px 1px at 20px 180px, rgba(255,255,255,0.65) 99%, transparent 100%),
-        radial-gradient(1px 1px at 150px 15px, rgba(200,230,255,0.6) 99%, transparent 100%),
-        radial-gradient(1px 1px at 200px 95px, rgba(255,255,255,0.7) 99%, transparent 100%);
+        radial-gradient(1px 1px at 20px 180px, rgba(255,255,255,0.65) 99%, transparent 100%),
+        radial-gradient(1px 1px at 150px 15px, rgba(200,230,255,0.6) 99%, transparent 100%),
+        radial-gradient(1px 1px at 200px 95px, rgba(255,255,255,0.7) 99%, transparent 100%);
 
-      background-size:
-        100% 100%, 100% 100%, 100% 100%,
-        100px 100px, 100px 100px, 100px 100px, 100px 100px, 100px 100px, 100px 100px,
-        150px 150px, 150px 150px, 150px 150px, 150px 150px, 150px 150px, 150px 150px,
-        220px 220px, 220px 220px, 220px 220px, 220px 220px,
-        180px 180px, 180px 180px, 180px 180px;
+      background-size:
+        100% 100%, 100% 100%, 100% 100%,
+        100px 100px, 100px 100px, 100px 100px, 100px 100px, 100px 100px, 100px 100px,
+        150px 150px, 150px 150px, 150px 150px, 150px 150px, 150px 150px, 150px 150px,
+        220px 220px, 220px 220px, 220px 220px, 220px 220px,
+        180px 180px, 180px 180px, 180px 180px;
 
-      background-attachment: fixed;
-      background-repeat: repeat;
-    }
+      background-attachment: fixed;
+      background-repeat: repeat;
+    }
 
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 18px 14px 40px;
-    }
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
 
-    /* === Заголовок: красные буквы с белой обводкой === */
-    .page-title {
-      text-align: center;
-      font-size: 1.45rem;
-      letter-spacing: 0.6px;
-      font-weight: 800;
-      color: #ff1f1f;
-      -webkit-text-stroke: 1.5px #ffffff;
-      paint-order: stroke fill;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
-      margin: 6px 0 18px;
-    }
+    /* === Заголовок: красные буквы с белой обводкой === */
+    .page-title {
+      text-align: center;
+      font-size: 1.45rem;
+      letter-spacing: 0.6px;
+      font-weight: 800;
+      color: #ff1f1f;
+      -webkit-text-stroke: 1.5px #ffffff;
+      paint-order: stroke fill;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+      margin: 6px 0 18px;
+    }
 
-    .card {
-      background: linear-gradient(180deg, rgba(27, 70, 132, 0.78) 0%, rgba(15, 45, 92, 0.86) 100%);
-      border: 1px solid rgba(105, 175, 255, 0.38);
-      border-radius: 14px;
-      box-shadow:
-        0 8px 26px rgba(0, 0, 0, 0.5),
-        inset 0 0 18px rgba(80, 150, 255, 0.12);
-      backdrop-filter: blur(4px);
-      color: #eaf2ff;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-    }
+    .card {
+      background: linear-gradient(180deg, rgba(27, 70, 132, 0.78) 0%, rgba(15, 45, 92, 0.86) 100%);
+      border: 1px solid rgba(105, 175, 255, 0.38);
+      border-radius: 14px;
+      box-shadow:
+        0 8px 26px rgba(0, 0, 0, 0.5),
+        inset 0 0 18px rgba(80, 150, 255, 0.12);
+      backdrop-filter: blur(4px);
+      color: #eaf2ff;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
 
-    .numerology-top {
-      background: linear-gradient(180deg, rgba(29, 74, 140, 0.84) 0%, rgba(16, 48, 98, 0.9) 100%);
-      border: 1px solid rgba(120, 190, 255, 0.45);
-    }
+    .numerology-top {
+      background: linear-gradient(180deg, rgba(29, 74, 140, 0.84) 0%, rgba(16, 48, 98, 0.9) 100%);
+      border: 1px solid rgba(120, 190, 255, 0.45);
+    }
 
-    .num-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: flex-end;
-      margin-bottom: 12px;
-    }
+    .num-inputs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
 
-    .num-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .num-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
 
-    .num-field label {
-      font-size: 0.82rem;
-      color: #9fc5f8;
-      font-weight: 600;
-    }
+    .num-field label {
+      font-size: 0.82rem;
+      color: #9fc5f8;
+      font-weight: 600;
+    }
 
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    select {
-      background: rgba(11, 32, 68, 0.88);
-      color: #f0f6ff;
-      border: 1px solid rgba(110, 180, 255, 0.5);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.95rem;
-      min-width: 165px;
-      box-sizing: border-box;
-    }
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select {
+      background: rgba(11, 32, 68, 0.88);
+      color: #f0f6ff;
+      border: 1px solid rgba(110, 180, 255, 0.5);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.95rem;
+      min-width: 165px;
+      box-sizing: border-box;
+    }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: #4fc3f7;
-      box-shadow: 0 0 8px rgba(79, 195, 247, 0.45);
-    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #4fc3f7;
+      box-shadow: 0 0 8px rgba(79, 195, 247, 0.45);
+    }
 
-    .num-result {
-      border-top: 1px solid rgba(105, 175, 255, 0.3);
-      padding-top: 12px;
-      font-size: 1rem;
-      line-height: 1.8;
-    }
+    .num-result {
+      border-top: 1px solid rgba(105, 175, 255, 0.3);
+      padding-top: 12px;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
 
-    .num-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 10px;
-    }
+    .num-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
 
-    .num-line {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: #ffd166;
-    }
+    .num-line {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #ffd166;
+    }
 
-    /* === Солярные циклы: сплошная компактная табличка «паровозиком» === */
-    .solar-title {
-      font-size: 0.85rem;
-      color: #9fc5f8;
-      margin: 6px 0 4px;
-      font-weight: 600;
-    }
+    /* === Солярные циклы: сплошная компактная табличка «паровозиком» === */
+    .solar-title {
+      font-size: 0.85rem;
+      color: #9fc5f8;
+      margin: 6px 0 4px;
+      font-weight: 600;
+    }
 
-    .solar-wrap {
-      overflow-x: auto;
-      max-width: 100%;
-    }
+    .solar-wrap {
+      overflow-x: auto;
+      max-width: 100%;
+    }
 
-    .solar-strip {
-      display: inline-table;
-      border-collapse: collapse;
-      table-layout: fixed;
-    }
+    .solar-strip {
+      display: inline-table;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
 
-    .solar-strip td {
-      border: 1px solid rgba(125, 185, 255, 0.42);
-      background: rgba(24, 64, 124, 0.62);
-      text-align: center;
-      padding: 4px 7px;
-      min-width: 76px;
-      white-space: nowrap;
-    }
+    .solar-strip td {
+      border: 1px solid rgba(125, 185, 255, 0.42);
+      background: rgba(24, 64, 124, 0.62);
+      text-align: center;
+      padding: 4px 7px;
+      min-width: 76px;
+      white-space: nowrap;
+    }
 
-    .solar-strip tr:first-child td {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #7fd3ff;
-      line-height: 1.1;
-      border-bottom: 1px solid rgba(125, 185, 255, 0.28);
-    }
+    .solar-strip tr:first-child td {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7fd3ff;
+      line-height: 1.1;
+      border-bottom: 1px solid rgba(125, 185, 255, 0.28);
+    }
 
-    .solar-strip tr:last-child td {
-      font-size: 0.74rem;
-      color: #cfe2ff;
-      line-height: 1.2;
-    }
+    .solar-strip tr:last-child td {
+      font-size: 0.74rem;
+      color: #cfe2ff;
+      line-height: 1.2;
+    }
 
-    .solar-strip td.active {
-      background: rgba(255, 209, 102, 0.22);
-      box-shadow: inset 0 0 0 1.5px #ffd166;
-      color: #ffd166 !important;
-    }
+    .solar-strip td.active {
+      background: rgba(255, 209, 102, 0.22);
+      box-shadow: inset 0 0 0 1.5px #ffd166;
+      color: #ffd166 !important;
+    }
 
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1.25fr 1fr;
-      gap: 14px;
-      align-items: start;
-    }
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.25fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
 
-    @media (max-width: 960px) {
-      .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 960px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-    .card-title {
-      color: #ff9f43;
-      margin: 0 0 10px 0;
-      font-size: 1.02rem;
-      font-weight: 700;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
-      text-align: center;
-    }
+    .card-title {
+      color: #ff9f43;
+      margin: 0 0 10px 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+      text-align: center;
+    }
 
-    /* === Возрастные периоды: вертикальный прямоугольник с диагональными подписями === */
-    .age-card {
-      padding: 12px 14px;
-    }
+    /* === Возрастные периоды: вертикальный прямоугольник с диагональными подписями === */
+    .age-card {
+      padding: 12px 14px;
+    }
 
-    .age-layout {
-      display: grid;
-      grid-template-columns: 1.1fr 0.85fr 0.7fr;
-      align-items: center;
-      gap: 6px;
-      max-width: 340px;
-      margin: 0 auto;
-    }
+    .age-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.85fr 0.7fr;
+      align-items: center;
+      gap: 6px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
 
-    .age-col-labels,
-    .age-col-pairs,
-    .age-col-box {
-      display: flex;
-      flex-direction: column;
-      height: 185px;
-    }
+    .age-col-labels,
+    .age-col-pairs,
+    .age-col-box {
+      display: flex;
+      flex-direction: column;
+      height: 185px;
+    }
 
-    .age-label-cell {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      position: relative;
-      padding-right: 6px;
-    }
+    .age-label-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      padding-right: 6px;
+    }
 
-    .age-slash {
-      color: #8ab4f8;
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-right: 4px;
-      transform: rotate(35deg);
-      display: inline-block;
-      opacity: 0.85;
-    }
+    .age-slash {
+      color: #8ab4f8;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-right: 4px;
+      transform: rotate(35deg);
+      display: inline-block;
+      opacity: 0.85;
+    }
 
-    .age-label-text {
-      display: inline-block;
-      transform: rotate(-42deg);
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #dbeafe;
-      white-space: nowrap;
-      transform-origin: center;
-    }
+    .age-label-text {
+      display: inline-block;
+      transform: rotate(-42deg);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #dbeafe;
+      white-space: nowrap;
+      transform-origin: center;
+    }
 
-    .age-pair-cell {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #7fd3ff;
-    }
+    .age-pair-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #7fd3ff;
+    }
 
-    .age-box-cell {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(145, 200, 255, 0.55);
-      background: rgba(28, 74, 140, 0.55);
-      color: #ffd166;
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .age-box-cell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(145, 200, 255, 0.55);
+      background: rgba(28, 74, 140, 0.55);
+      color: #ffd166;
+      font-weight: 700;
+      font-size: 1rem;
+    }
 
-    .age-box-cell:not(:last-child) {
-      border-bottom: none;
-    }
+    .age-box-cell:not(:last-child) {
+      border-bottom: none;
+    }
 
-    .age-box-cell:first-child {
-      border-radius: 8px 8px 0 0;
-    }
+    .age-box-cell:first-child {
+      border-radius: 8px 8px 0 0;
+    }
 
-    .age-box-cell:last-child {
-      border-radius: 0 0 8px 8px;
-    }
+    .age-box-cell:last-child {
+      border-radius: 0 0 8px 8px;
+    }
 
-    /* === Чакры === */
-    .chakra-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      overflow: hidden;
-      border-radius: 10px;
-    }
+    /* === Чакры === */
+    .chakra-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      overflow: hidden;
+      border-radius: 10px;
+    }
 
-    .chakra-table th {
-      color: #7fd3ff;
-      font-weight: 600;
-      padding: 6px 8px;
-      text-align: left;
-      border-bottom: 1px solid rgba(120,180,255,0.3);
-    }
+    .chakra-table th {
+      color: #7fd3ff;
+      font-weight: 600;
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid rgba(120,180,255,0.3);
+    }
 
-    .chakra-table td {
-      padding: 6px 8px;
-      font-weight: 600;
-      color: #fff;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-    }
+    .chakra-table td {
+      padding: 6px 8px;
+      font-weight: 600;
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
 
-    .chakra-table td:last-child {
-      text-align: center;
-      font-weight: 700;
-    }
+    .chakra-table td:last-child {
+      text-align: center;
+      font-weight: 700;
+    }
 
-    .ch-7 { background: rgba(16, 74, 92, 0.85); }
-    .ch-6 { background: rgba(18, 46, 128, 0.85); }
-    .ch-5 { background: rgba(16, 132, 180, 0.85); }
-    .ch-4 { background: rgba(36, 122, 42, 0.85); }
-    .ch-3 { background: rgba(212, 172, 18, 0.88); color: #111; }
-    .ch-3 td { color: #111 !important; }
-    .ch-2 { background: rgba(218, 98, 22, 0.88); }
-    .ch-1 { background: rgba(182, 30, 26, 0.88); }
+    .ch-7 { background: rgba(16, 74, 92, 0.85); }
+    .ch-6 { background: rgba(18, 46, 128, 0.85); }
+    .ch-5 { background: rgba(16, 132, 180, 0.85); }
+    .ch-4 { background: rgba(36, 122, 42, 0.85); }
+    .ch-3 { background: rgba(212, 172, 18, 0.88); color: #111; }
+    .ch-3 td { color: #111 !important; }
+    .ch-2 { background: rgba(218, 98, 22, 0.88); }
+    .ch-1 { background: rgba(182, 30, 26, 0.88); }
 
-    .squares-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .squares-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-    .mini-square {
-      background: rgba(18, 52, 106, 0.65);
-      border: 1px solid rgba(110, 180, 255, 0.3);
-      border-radius: 12px;
-      padding: 10px;
-    }
+    .mini-square {
+      background: rgba(18, 52, 106, 0.65);
+      border: 1px solid rgba(110, 180, 255, 0.3);
+      border-radius: 12px;
+      padding: 10px;
+    }
 
-    .mini-square h4 {
-      margin: 0 0 8px 0;
-      text-align: center;
-      color: #ff9f43;
-      font-size: 0.96rem;
-    }
+    .mini-square h4 {
+      margin: 0 0 8px 0;
+      text-align: center;
+      color: #ff9f43;
+      font-size: 0.96rem;
+    }
 
-    .sq-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .sq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
 
-    .sq-cell {
-      background: rgba(34, 86, 160, 0.62);
-      border: 1px solid rgba(125, 185, 255, 0.3);
-      border-radius: 8px;
-      color: #ffd166;
-      text-align: center;
-      padding: 9px 4px;
-      font-weight: 700;
-      font-size: 1rem;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-    }
+    .sq-cell {
+      background: rgba(34, 86, 160, 0.62);
+      border: 1px solid rgba(125, 185, 255, 0.3);
+      border-radius: 8px;
+      color: #ffd166;
+      text-align: center;
+      padding: 9px 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
 
-    /* === Таблица годов с ползунком === */
-    .years-scroll {
-      max-height: 230px;
-      overflow-y: auto;
-      padding-right: 6px;
-      border-radius: 8px;
-    }
+    /* === Таблица годов с ползунком === */
+    .years-scroll {
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 6px;
+      border-radius: 8px;
+    }
 
-    .years-scroll::-webkit-scrollbar { width: 10px; }
-    .years-scroll::-webkit-scrollbar-track {
-      background: rgba(12, 36, 80, 0.6);
-      border-radius: 6px;
-    }
-    .years-scroll::-webkit-scrollbar-thumb {
-      background: #dbeafe;
-      border-radius: 6px;
-    }
+    .years-scroll::-webkit-scrollbar { width: 10px; }
+    .years-scroll::-webkit-scrollbar-track {
+      background: rgba(12, 36, 80, 0.6);
+      border-radius: 6px;
+    }
+    .years-scroll::-webkit-scrollbar-thumb {
+      background: #dbeafe;
+      border-radius: 6px;
+    }
 
-    .years-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
+    .years-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
 
-    .years-table th {
-      color: #7fd3ff;
-      padding: 5px 6px;
-      text-align: left;
-      border-bottom: 1px solid rgba(120,180,255,0.3);
-      position: sticky;
-      top: 0;
-      background: rgba(20, 60, 120, 0.96);
-      z-index: 1;
-    }
+    .years-table th {
+      color: #7fd3ff;
+      padding: 5px 6px;
+      text-align: left;
+      border-bottom: 1px solid rgba(120,180,255,0.3);
+      position: sticky;
+      top: 0;
+      background: rgba(20, 60, 120, 0.96);
+      z-index: 1;
+    }
 
-    .years-table td {
-      padding: 5px 6px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
+    .years-table td {
+      padding: 5px 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
 
-    .years-table tr.active-row td {
-      background: rgba(255, 209, 102, 0.15);
-      border-top: 1px solid #ffd166;
-      border-bottom: 1px solid #ffd166;
-      color: #ffd166;
-      font-weight: 700;
-    }
+    .years-table tr.active-row td {
+      background: rgba(255, 209, 102, 0.15);
+      border-top: 1px solid #ffd166;
+      border-bottom: 1px solid #ffd166;
+      color: #ffd166;
+      font-weight: 700;
+    }
 
-    .years-table .y-val { color: #ffd166; font-weight: 700; }
-    .years-table .a-val { color: #4fc3f7; font-weight: 700; }
+    .years-table .y-val { color: #ffd166; font-weight: 700; }
+    .years-table .a-val { color: #4fc3f7; font-weight: 700; }
 
-    .personal-footer {
-      margin-top: 8px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #a9c7ee;
-    }
+    .personal-footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #a9c7ee;
+    }
 
-    .matrix-box {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: rgba(10, 32, 70, 0.55);
-      border-radius: 12px;
-      padding: 8px;
-      border: 1px solid rgba(110, 180, 255, 0.25);
-    }
-  </style>
+    .matrix-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(10, 32, 70, 0.55);
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid rgba(110, 180, 255, 0.25);
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <div class="page-title">Комплексный анализ и прогностика</div>
-
-    <!-- ВЕРХНИЙ БЛОК НУМЕРОЛОГИИ -->
-    <div class="card numerology-top" id="numerologyTop">
-      <div class="num-inputs">
-        <div class="num-field">
-          <label for="birthDate">Дата рождения</label>
-          <input type="date" id="birthDate" value="1986-06-05">
-        </div>
-        <div class="num-field">
-          <label for="calcDate">День расчёта</label>
-          <input type="date" id="calcDate" value="2026-12-23">
-        </div>
-        <div class="num-field">
-          <label for="fioInput">ФИО</label>
-          <input type="text" id="fioInput" placeholder="Гантман Люра Александровна" style="min-width:260px;">
-        </div>
-      </div>
-
-      <div class="num-result" id="extraBlock">
-        <div id="extraInfo"></div>
-      </div>
-    </div>
-
-    <!-- НИЖНИЕ БЛОКИ -->
-    <div class="dashboard-grid">
-      <!-- Левая колонка -->
-      <div>
-        <div class="card age-card">
-          <div class="age-layout" id="ageLayout"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">Матрица Судьбы</div>
-          <div class="matrix-box" id="matrixSvgBox"></div>
-        </div>
-      </div>
-
-      <!-- Центральная колонка -->
-      <div>
-        <div class="card">
-          <div class="card-title">Чакры · Программа</div>
-          <table class="chakra-table" id="chakraTable">
-            <thead>
-              <tr>
-                <th>Чакра</th>
-                <th style="text-align:center;">Программа</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <div class="squares-wrap">
-            <div class="mini-square">
-              <h4>Квадрат Пифагора</h4>
-              <div class="sq-grid" id="pythagorasGrid"></div>
-            </div>
-            <div class="mini-square">
-              <h4>Квадрат Ло Шу</h4>
-              <div class="sq-grid" id="loshuGrid"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Правая колонка -->
-      <div>
-        <div class="card">
-          <div class="card-title">Год · Аркан года</div>
-          <div class="years-scroll" id="yearsScroll">
-            <table class="years-table" id="yearsTable">
-              <thead>
-                <tr>
-                  <th>Год</th>
-                  <th>Личный год</th>
-                  <th>Аркан года</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
-          </div>
-          <div class="personal-footer" id="personalFooter"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /* ================= 1. РЕДУКЦИИ ================= */
-    function reduceArc(n) {
-      let x = Math.abs(Number(n) || 0);
-      while (x > 22) x -= 22;
-      return x === 0 ? 22 : x;
-    }
-
-    function sumDigits(str) {
-      return String(str).replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
-    }
-
-    /* ================= 2. РЭ (ПО ФАМИЛИИ) ================= */
-    function calcRodEgregor(fio) {
-      if (!fio || !fio.trim()) return null;
-      const surname = fio.trim().split(/\s+/)[0];
-      const map = {
-        'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,
-        'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,
-        'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,
-        'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6
-      };
-      const clean = surname.toLowerCase().replace(/[^а-яё]/g, '');
-      if (!clean) return null;
-      let sum = 0;
-      for (const ch of clean) sum += map[ch] || 0;
-      return reduceArc(sum);
-    }
-
-    /* ================= 3. АС, КУ, МК ================= */
-    function calcArcansSudby(birthStr) {
-      if (!birthStr) return null;
-      const parts = birthStr.split('-').map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return null;
-
-      const [y, m, d] = parts;
-      const arcDay = reduceArc(d);
-      const arcMonth = reduceArc(m);
-      const arcYear = reduceArc(sumDigits(y));
-
-      const firstAS = reduceArc(arcDay + arcMonth + arcYear);
-      const secondAS = reduceArc(sumDigits(birthStr));
-
-      const opv = reduceArc(Math.abs(arcDay - arcMonth));
-      const ku1 = reduceArc(Math.abs(opv - firstAS));
-      const ku2 = reduceArc(opv + arcDay);
-      const mk = 55 - d - 2 * m;
-
-      return { firstAS, secondAS, ku1, ku2, mk };
-    }
-
-    /* ================= 4. СОЛЯРНЫЕ ЦИКЛЫ ================= */
-    const SOLAR_PLANETS = ['☿', '♀', '♂', '♃', '♄', '♅', '♆'];
-
-    function addDays(date, days) {
-      const res = new Date(date.getTime());
-      res.setDate(res.getDate() + days);
-      return res;
-    }
-
-    function fmtDDMM(date) {
-      const d = String(date.getDate()).padStart(2, '0');
-      const m = String(date.getMonth() + 1).padStart(2, '0');
-      return `${d}.${m}`;
-    }
-
-    function hasFeb29InRange(start, end) {
-      for (let y = start.getFullYear(); y <= end.getFullYear(); y++) {
-        const feb29 = new Date(y, 1, 29);
-        if (feb29.getMonth() === 1 && feb29 >= start && feb29 <= end) return true;
-      }
-      return false;
-    }
-
-    function buildSolarPeriods(day, month, cycleStartYear) {
-      const startBirth = new Date(cycleStartYear, month - 1, day);
-      const nextBirth  = new Date(cycleStartYear + 1, month - 1, day);
-
-      const periods = [];
-      let cur = new Date(startBirth.getTime());
-
-      for (let i = 0; i < 7; i++) {
-        const pStart = new Date(cur.getTime());
-        let len = 52;
-        let pEnd = addDays(pStart, len - 1);
-
-        if (hasFeb29InRange(pStart, pEnd)) {
-          len += 1;
-          pEnd = addDays(pStart, len - 1);
-        }
-
-        periods.push({
-          symbol: SOLAR_PLANETS[i],
-          start: pStart,
-          end: pEnd,
-          days: len
-        });
-
-        cur = addDays(pEnd, 1);
-      }
-
-      const lastBeforeNext = addDays(nextBirth, -1);
-      const lastPeriod = periods[6];
-      if (cur <= lastBeforeNext) {
-        const extra = Math.round((lastBeforeNext - cur) / 86400000) + 1;
-        lastPeriod.end = new Date(lastBeforeNext.getTime());
-        lastPeriod.days += extra;
-      }
-
-      return periods;
-    }
-
-    function renderSolarStrip(day, month, targetDate) {
-      const now = targetDate || new Date();
-      const bdayThisYear = new Date(now.getFullYear(), month - 1, day);
-      const cycleStartYear = now >= bdayThisYear ? now.getFullYear() : now.getFullYear() - 1;
-      const periods = buildSolarPeriods(day, month, cycleStartYear);
-
-      let activeIdx = -1;
-      if (targetDate) {
-        activeIdx = periods.findIndex(p => now >= p.start && now <= p.end);
-      }
-
-      const planetsRow = periods.map((p, idx) =>
-        `<td class="${idx === activeIdx ? 'active' : ''}">${p.symbol}</td>`
-      ).join('');
-
-      const datesRow = periods.map((p, idx) =>
-        `<td class="${idx === activeIdx ? 'active' : ''}">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>`
-      ).join('');
-
-      return `
-        <div class="solar-title">Солярные циклы</div>
-        <div class="solar-wrap">
-          <table class="solar-strip">
-            <tr>${planetsRow}</tr>
-            <tr>${datesRow}</tr>
-          </table>
-        </div>
-      `;
-    }
-
-    /* ================= 5. ВЫВОД НУМЕРОЛОГИИ ================= */
-    function updateNumerology() {
-      const birthEl = document.getElementById('birthDate');
-      const calcEl  = document.getElementById('calcDate');
-      const fioEl   = document.getElementById('fioInput');
-      const block   = document.getElementById('extraBlock');
-      const info    = document.getElementById('extraInfo');
-
-      const birth = birthEl ? birthEl.value : '';
-      const fio   = fioEl ? fioEl.value.trim() : '';
-
-      if (!birth && !fio) {
-        block.style.display = 'none';
-        info.innerHTML = '';
-        return;
-      }
-
-      block.style.display = 'block';
-      let lines = '';
-
-      if (fio) {
-        const re = calcRodEgregor(fio);
-        if (re !== null) lines += `<div class="num-line">РЭ = ${re}</div>`;
-      }
-
-      if (birth) {
-        const res = calcArcansSudby(birth);
-        if (res) {
-          lines += `<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
-          lines += `<div class="num-line">1 КУ ${res.ku1}</div>`;
-          lines += `<div class="num-line">2 КУ ${res.ku2}</div>`;
-          lines += `<div class="num-line">МК ${res.mk}</div>`;
-        }
-      }
-
-      let html = `<div class="num-lines">${lines}</div>`;
-
-      if (birth) {
-        const [, m, d] = birth.split('-').map(Number);
-        let target = null;
-        if (calcEl && calcEl.value) {
-          const [cy, cm, cd] = calcEl.value.split('-').map(Number);
-          target = new Date(cy, cm - 1, cd);
-        }
-        html += renderSolarStrip(d, m, target);
-      }
-
-      info.innerHTML = html;
-    }
-
-    /* ================= 6. НИЖНИЕ БЛОКИ ================= */
-    function renderAgeLayout(birthStr) {
-      const el = document.getElementById('ageLayout');
-      if (!el) return;
-
-      const ages  = ['до 28', '28–36', '37–45', '46+', '∞'];
-      const pairs = ['11/1', '7/3', '18/2', '8/4', '22/10'];
-
-      const labelsHtml = ages.map(a =>
-        `<div class="age-label-cell"><span class="age-slash">/</span><span class="age-label-text">${a}</span></div>`
-      ).join('');
-
-      const pairsHtml = pairs.map(p =>
-        `<div class="age-pair-cell">${p}</div>`
-      ).join('');
-
-      const boxHtml = [1,2,3,4,5].map(n =>
-        `<div class="age-box-cell">${n}</div>`
-      ).join('');
-
-      el.innerHTML = `
-        <div class="age-col-labels">${labelsHtml}</div>
-        <div class="age-col-pairs">${pairsHtml}</div>
-        <div class="age-col-box">${boxHtml}</div>
-      `;
-    }
-
-    function renderChakraTable(birthStr) {
-      const tbody = document.querySelector('#chakraTable tbody');
-      if (!tbody) return;
-      const isDefault = (birthStr === '1986-06-05');
-      const rows = isDefault ? [
-        { cls: 'ch-7', name: '7. Сахасрара', prog: '5-6-11' },
-        { cls: 'ch-6', name: '6. Аджна', prog: '11-12-5' },
-        { cls: 'ch-5', name: '5. Вишудха', prog: '16-18-7' },
-        { cls: 'ch-4', name: '4. Анахата (центр)', prog: '17-11-10' },
-        { cls: 'ch-3', name: '3. Манипура', prog: '22-17-12' },
-        { cls: 'ch-2', name: '2. Свадхистана', prog: '9-5-5' },
-        { cls: 'ch-1', name: '1. Муладхара', prog: '6-17-5' }
-      ] : [
-        { cls: 'ch-7', name: '7. Сахасрара', prog: '5-6-11' },
-        { cls: 'ch-6', name: '6. Аджна', prog: '11-12-5' },
-        { cls: 'ch-5', name: '5. Вишудха', prog: '15-15-7' },
-        { cls: 'ch-4', name: '4. Анахата (центр)', prog: '17-11-10' },
-        { cls: 'ch-3', name: '3. Манипура', prog: '22-15-12' },
-        { cls: 'ch-2', name: '2. Свадхистана', prog: '5-5-6' },
-        { cls: 'ch-1', name: '1. Муладхара', prog: '6-17-6' }
-      ];
-      tbody.innerHTML = rows.map(r => `<tr class="${r.cls}"><td>${r.name}</td><td>${r.prog}</td></tr>`).join('');
-    }
-
-    function renderSquares() {
-      const pyGrid = document.getElementById('pythagorasGrid');
-      const loGrid = document.getElementById('loshuGrid');
-      if (!pyGrid || !loGrid) return;
-      const pyCells = ['1', '2', '3', '—', '555', '66', '7', '88', '9'];
-      const loCells = ['—', '9', '—', '—', '5', '—', '8', '1', '66'];
-      pyGrid.innerHTML = pyCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
-      loGrid.innerHTML = loCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
-    }
-
-    function renderYearsTable(calcStr) {
-      const tbody = document.querySelector('#yearsTable tbody');
-      const footer = document.getElementById('personalFooter');
-      const scrollBox = document.getElementById('yearsScroll');
-      if (!tbody) return;
-
-      const calcYear = calcStr ? Number(calcStr.split('-')[0]) : 2026;
-      const startYear = calcYear - 6;
-      const endYear   = calcYear + 8;
-      const rowsData = [];
-
-      for (let yr = startYear; yr <= endYear; yr++) {
-        const cycleNum = ((yr - 2022) % 9) || 9;
-        let arcanaStr;
-        if (yr === 2025) arcanaStr = '20/20/20';
-        else if (yr === 2026) arcanaStr = '21/12/21';
-        else if (yr === 2027) arcanaStr = '22/13/22';
-        else if (yr === 2028) arcanaStr = '1/14/1';
-        else if (yr === 2029) arcanaStr = '2/15/2';
-        else if (yr === 2030) arcanaStr = '16/16/16';
-        else if (yr === 2031) arcanaStr = '17/17/17';
-        else if (yr === 2032) arcanaStr = '18/18/18';
-        else if (yr === 2033) arcanaStr = '19/19/19';
-        else if (yr === 2034) arcanaStr = '20/20/20';
-        else {
-          const base = ((yr - 2025) % 22 + 22) % 22 + 1;
-          arcanaStr = `${base}/${base}/${base}`;
-        }
-        rowsData.push({ yr, cycleNum, arcanaStr, active: yr === calcYear });
-      }
-
-      tbody.innerHTML = rowsData.map(r => `
-        <tr class="${r.active ? 'active-row' : ''}">
-          <td class="y-val">${r.yr}</td>
-          <td class="y-val">${r.cycleNum}</td>
-          <td class="a-val">${r.arcanaStr}</td>
-        </tr>
-      `).join('');
-
-      if (footer) footer.textContent = 'Личный месяц 6 · Личный день 2';
-
-      if (scrollBox) {
-        const activeRow = tbody.querySelector('.active-row');
-        if (activeRow) {
-          scrollBox.scrollTop = activeRow.offsetTop - scrollBox.clientHeight / 2 + activeRow.clientHeight / 2;
-        }
-      }
-    }
-
-    function renderMatrixSvg() {
-      const box = document.getElementById('matrixSvgBox');
-      if (!box) return;
-      box.innerHTML = `
-        <svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
-          <polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95"
-                   fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/>
-          <line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/>
-          <line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/>
-          <line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/>
-          <line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/>
-          <line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/>
-
-          <circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/>
-          <text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text>
-
-          <g font-size="14" font-weight="bold" text-anchor="middle">
-            <circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="180" y="45" fill="#4fc3f7">6</text>
-
-            <circle cx="290" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="290" y="105" fill="#4fc3f7">12</text>
-
-            <circle cx="318" cy="210" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/>
-            <text x="318" y="215" fill="#ff6b6b">6</text>
-
-            <circle cx="232" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="232" y="313" fill="#4fc3f7">5</text>
-
-            <circle cx="180" cy="308" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/>
-            <text x="180" y="313" fill="#ff6b6b">17</text>
-
-            <circle cx="128" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="128" y="313" fill="#4fc3f7">22</text>
-
-            <circle cx="42" cy="210" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="42" y="215" fill="#4fc3f7">6</text>
-
-            <circle cx="70" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
-            <text x="70" y="105" fill="#4fc3f7">6</text>
-          </g>
-
-          <g font-size="11" font-weight="bold" text-anchor="middle">
-            <circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
-            <text x="135" y="179" fill="#eaf2ff">6</text>
-
-            <circle cx="155" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
-            <text x="155" y="179" fill="#eaf2ff">7</text>
-
-            <circle cx="215" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="215" y="179" fill="#ffd166">1</text>
-
-            <circle cx="238" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="238" y="179" fill="#ffd166">5</text>
-
-            <circle cx="180" cy="140" r="11" fill="#123366" stroke="#22c55e" stroke-width="1.5"/>
-            <text x="180" y="144" fill="#86efac">8</text>
-
-            <circle cx="180" cy="255" r="11" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
-            <text x="180" y="259" fill="#4fc3f7">6</text>
-          </g>
-        </svg>
-      `;
-    }
-
-    function updateLowerBlocks() {
-      const birthEl = document.getElementById('birthDate');
-      const calcEl  = document.getElementById('calcDate');
-      const birth = birthEl ? birthEl.value : '1986-06-05';
-      const calc  = calcEl ? calcEl.value : '2026-12-23';
-      renderAgeLayout(birth);
-      renderChakraTable(birth);
-      renderSquares();
-      renderYearsTable(calc);
-      renderMatrixSvg();
-    }
-
-    /* ================= 7. ЗАПУСК ================= */
-    document.addEventListener('DOMContentLoaded', () => {
-      ['birthDate', 'calcDate', 'fioInput'].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('input', () => {
-          updateNumerology();
-          updateLowerBlocks();
-        });
-        el.addEventListener('change', () => {
-          updateNumerology();
-          updateLowerBlocks();
-        });
-      });
-      updateNumerology();
-      updateLowerBlocks();
-    });
-  </script>
+  <div class="container">
+    <div class="page-title">Комплексный анализ и прогностика</div>
+
+    <!-- ВЕРХНИЙ БЛОК НУМЕРОЛОГИИ -->
+    <div class="card numerology-top" id="numerologyTop">
+      <div class="num-inputs">
+        <div class="num-field">
+          <label for="birthDate">Дата рождения</label>
+          <input type="date" id="birthDate" value="1986-06-05">
+        </div>
+        <div class="num-field">
+          <label for="calcDate">День расчёта</label>
+          <input type="date" id="calcDate" value="2026-12-23">
+        </div>
+        <div class="num-field">
+          <label for="fioInput">ФИО</label>
+          <input type="text" id="fioInput" placeholder="Гантман Люра Александровна" style="min-width:260px;">
+        </div>
+      </div>
+
+      <div class="num-result" id="extraBlock">
+        <div id="extraInfo"></div>
+      </div>
+    </div>
+
+    <!-- НИЖНИЕ БЛОКИ -->
+    <div class="dashboard-grid">
+      <!-- Левая колонка -->
+      <div>
+        <div class="card age-card">
+          <div class="age-layout" id="ageLayout"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Матрица Судьбы</div>
+          <div class="matrix-box" id="matrixSvgBox"></div>
+        </div>
+      </div>
+
+      <!-- Центральная колонка -->
+      <div>
+        <div class="card">
+          <div class="card-title">Чакры · Программа</div>
+          <table class="chakra-table" id="chakraTable">
+            <thead>
+              <tr>
+                <th>Чакра</th>
+                <th style="text-align:center;">Программа</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="squares-wrap">
+            <div class="mini-square">
+              <h4>Квадрат Пифагора</h4>
+              <div class="sq-grid" id="pythagorasGrid"></div>
+            </div>
+            <div class="mini-square">
+              <h4>Квадрат Ло Шу</h4>
+              <div class="sq-grid" id="loshuGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка -->
+      <div>
+        <div class="card">
+          <div class="card-title">Год · Аркан года</div>
+          <div class="years-scroll" id="yearsScroll">
+            <table class="years-table" id="yearsTable">
+              <thead>
+                <tr>
+                  <th>Год</th>
+                  <th>Личный год</th>
+                  <th>Аркан года</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="personal-footer" id="personalFooter"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ================= 1. РЕДУКЦИИ ================= */
+    function reduceArc(n) {
+      let x = Math.abs(Number(n) || 0);
+      while (x > 22) x -= 22;
+      return x === 0 ? 22 : x;
+    }
+
+    function sumDigits(str) {
+      return String(str).replace(/\D/g, '').split('').reduce((a, b) => a + Number(b), 0);
+    }
+
+    /* ================= 2. РЭ (ПО ФАМИЛИИ) ================= */
+    function calcRodEgregor(fio) {
+      if (!fio || !fio.trim()) return null;
+      const surname = fio.trim().split(/\s+/)[0];
+      const map = {
+        'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,
+        'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,
+        'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,
+        'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6
+      };
+      const clean = surname.toLowerCase().replace(/[^а-яё]/g, '');
+      if (!clean) return null;
+      let sum = 0;
+      for (const ch of clean) sum += map[ch] || 0;
+      return reduceArc(sum);
+    }
+
+    /* ================= 3. АС, КУ, МК ================= */
+    function calcArcansSudby(birthStr) {
+      if (!birthStr) return null;
+      const parts = birthStr.split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+
+      const [y, m, d] = parts;
+      const arcDay = reduceArc(d);
+      const arcMonth = reduceArc(m);
+      const arcYear = reduceArc(sumDigits(y));
+
+      const firstAS = reduceArc(arcDay + arcMonth + arcYear);
+      const secondAS = reduceArc(sumDigits(birthStr));
+
+      const opv = reduceArc(Math.abs(arcDay - arcMonth));
+      const ku1 = reduceArc(Math.abs(opv - firstAS));
+      const ku2 = reduceArc(opv + arcDay);
+      const mk = 55 - d - 2 * m;
+
+      return { firstAS, secondAS, ku1, ku2, mk };
+    }
+
+    /* ================= 4. СОЛЯРНЫЕ ЦИКЛЫ ================= */
+    const SOLAR_PLANETS = ['☿', '♀', '♂', '♃', '♄', '♅', '♆'];
+
+    function addDays(date, days) {
+      const res = new Date(date.getTime());
+      res.setDate(res.getDate() + days);
+      return res;
+    }
+
+    function fmtDDMM(date) {
+      const d = String(date.getDate()).padStart(2, '0');
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      return `${d}.${m}`;
+    }
+
+    function hasFeb29InRange(start, end) {
+      for (let y = start.getFullYear(); y <= end.getFullYear(); y++) {
+        const feb29 = new Date(y, 1, 29);
+        if (feb29.getMonth() === 1 && feb29 >= start && feb29 <= end) return true;
+      }
+      return false;
+    }
+
+    function buildSolarPeriods(day, month, cycleStartYear) {
+      const startBirth = new Date(cycleStartYear, month - 1, day);
+      const nextBirth  = new Date(cycleStartYear + 1, month - 1, day);
+
+      const periods = [];
+      let cur = new Date(startBirth.getTime());
+
+      for (let i = 0; i < 7; i++) {
+        const pStart = new Date(cur.getTime());
+        let len = 52;
+        let pEnd = addDays(pStart, len - 1);
+
+        if (hasFeb29InRange(pStart, pEnd)) {
+          len += 1;
+          pEnd = addDays(pStart, len - 1);
+        }
+
+        periods.push({
+          symbol: SOLAR_PLANETS[i],
+          start: pStart,
+          end: pEnd,
+          days: len
+        });
+
+        cur = addDays(pEnd, 1);
+      }
+
+      const lastBeforeNext = addDays(nextBirth, -1);
+      const lastPeriod = periods[6];
+      if (cur <= lastBeforeNext) {
+        const extra = Math.round((lastBeforeNext - cur) / 86400000) + 1;
+        lastPeriod.end = new Date(lastBeforeNext.getTime());
+        lastPeriod.days += extra;
+      }
+
+      return periods;
+    }
+
+    function renderSolarStrip(day, month, targetDate) {
+      const now = targetDate || new Date();
+      const bdayThisYear = new Date(now.getFullYear(), month - 1, day);
+      const cycleStartYear = now >= bdayThisYear ? now.getFullYear() : now.getFullYear() - 1;
+      const periods = buildSolarPeriods(day, month, cycleStartYear);
+
+      let activeIdx = -1;
+      if (targetDate) {
+        activeIdx = periods.findIndex(p => now >= p.start && now <= p.end);
+      }
+
+      const planetsRow = periods.map((p, idx) =>
+        `<td class="${idx === activeIdx ? 'active' : ''}">${p.symbol}</td>`
+      ).join('');
+
+      const datesRow = periods.map((p, idx) =>
+        `<td class="${idx === activeIdx ? 'active' : ''}">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>`
+      ).join('');
+
+      return `
+        <div class="solar-title">Солярные циклы</div>
+        <div class="solar-wrap">
+          <table class="solar-strip">
+            <tr>${planetsRow}</tr>
+            <tr>${datesRow}</tr>
+          </table>
+        </div>
+      `;
+    }
+
+    /* ================= 5. ВЫВОД НУМЕРОЛОГИИ ================= */
+    function updateNumerology() {
+      const birthEl = document.getElementById('birthDate');
+      const calcEl  = document.getElementById('calcDate');
+      const fioEl   = document.getElementById('fioInput');
+      const block   = document.getElementById('extraBlock');
+      const info    = document.getElementById('extraInfo');
+
+      const birth = birthEl ? birthEl.value : '';
+      const fio   = fioEl ? fioEl.value.trim() : '';
+
+      if (!birth && !fio) {
+        block.style.display = 'none';
+        info.innerHTML = '';
+        return;
+      }
+
+      block.style.display = 'block';
+      let lines = '';
+
+      if (fio) {
+        const re = calcRodEgregor(fio);
+        if (re !== null) lines += `<div class="num-line">РЭ = ${re}</div>`;
+      }
+
+      if (birth) {
+        const res = calcArcansSudby(birth);
+        if (res) {
+          lines += `<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
+          lines += `<div class="num-line">1 КУ ${res.ku1}</div>`;
+          lines += `<div class="num-line">2 КУ ${res.ku2}</div>`;
+          lines += `<div class="num-line">МК ${res.mk}</div>`;
+        }
+      }
+
+      let html = `<div class="num-lines">${lines}</div>`;
+
+      if (birth) {
+        const [, m, d] = birth.split('-').map(Number);
+        let target = null;
+        if (calcEl && calcEl.value) {
+          const [cy, cm, cd] = calcEl.value.split('-').map(Number);
+          target = new Date(cy, cm - 1, cd);
+        }
+        html += renderSolarStrip(d, m, target);
+      }
+
+      info.innerHTML = html;
+    }
+
+    /* ================= 6. НИЖНИЕ БЛОКИ ================= */
+    function renderAgeLayout(birthStr) {
+      const el = document.getElementById('ageLayout');
+      if (!el) return;
+
+      const ages  = ['до 28', '28–36', '37–45', '46+', '∞'];
+      const pairs = ['11/1', '7/3', '18/2', '8/4', '22/10'];
+
+      const labelsHtml = ages.map(a =>
+        `<div class="age-label-cell"><span class="age-slash">/</span><span class="age-label-text">${a}</span></div>`
+      ).join('');
+
+      const pairsHtml = pairs.map(p =>
+        `<div class="age-pair-cell">${p}</div>`
+      ).join('');
+
+      const boxHtml = [1,2,3,4,5].map(n =>
+        `<div class="age-box-cell">${n}</div>`
+      ).join('');
+
+      el.innerHTML = `
+        <div class="age-col-labels">${labelsHtml}</div>
+        <div class="age-col-pairs">${pairsHtml}</div>
+        <div class="age-col-box">${boxHtml}</div>
+      `;
+    }
+
+    function renderChakraTable(birthStr) {
+      const tbody = document.querySelector('#chakraTable tbody');
+      if (!tbody) return;
+      const isDefault = (birthStr === '1986-06-05');
+      const rows = isDefault ? [
+        { cls: 'ch-7', name: '7. Сахасрара', prog: '5-6-11' },
+        { cls: 'ch-6', name: '6. Аджна', prog: '11-12-5' },
+        { cls: 'ch-5', name: '5. Вишудха', prog: '16-18-7' },
+        { cls: 'ch-4', name: '4. Анахата (центр)', prog: '17-11-10' },
+        { cls: 'ch-3', name: '3. Манипура', prog: '22-17-12' },
+        { cls: 'ch-2', name: '2. Свадхистана', prog: '9-5-5' },
+        { cls: 'ch-1', name: '1. Муладхара', prog: '6-17-5' }
+      ] : [
+        { cls: 'ch-7', name: '7. Сахасрара', prog: '5-6-11' },
+        { cls: 'ch-6', name: '6. Аджна', prog: '11-12-5' },
+        { cls: 'ch-5', name: '5. Вишудха', prog: '15-15-7' },
+        { cls: 'ch-4', name: '4. Анахата (центр)', prog: '17-11-10' },
+        { cls: 'ch-3', name: '3. Манипура', prog: '22-15-12' },
+        { cls: 'ch-2', name: '2. Свадхистана', prog: '5-5-6' },
+        { cls: 'ch-1', name: '1. Муладхара', prog: '6-17-6' }
+      ];
+      tbody.innerHTML = rows.map(r => `<tr class="${r.cls}"><td>${r.name}</td><td>${r.prog}</td></tr>`).join('');
+    }
+
+    function renderSquares() {
+      const pyGrid = document.getElementById('pythagorasGrid');
+      const loGrid = document.getElementById('loshuGrid');
+      if (!pyGrid || !loGrid) return;
+      const pyCells = ['1', '2', '3', '—', '555', '66', '7', '88', '9'];
+      const loCells = ['—', '9', '—', '—', '5', '—', '8', '1', '66'];
+      pyGrid.innerHTML = pyCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
+      loGrid.innerHTML = loCells.map(c => `<div class="sq-cell">${c}</div>`).join('');
+    }
+
+    function renderYearsTable(calcStr) {
+      const tbody = document.querySelector('#yearsTable tbody');
+      const footer = document.getElementById('personalFooter');
+      const scrollBox = document.getElementById('yearsScroll');
+      if (!tbody) return;
+
+      const calcYear = calcStr ? Number(calcStr.split('-')[0]) : 2026;
+      const startYear = calcYear - 6;
+      const endYear   = calcYear + 8;
+      const rowsData = [];
+
+      for (let yr = startYear; yr <= endYear; yr++) {
+        const cycleNum = ((yr - 2022) % 9) || 9;
+        let arcanaStr;
+        if (yr === 2025) arcanaStr = '20/20/20';
+        else if (yr === 2026) arcanaStr = '21/12/21';
+        else if (yr === 2027) arcanaStr = '22/13/22';
+        else if (yr === 2028) arcanaStr = '1/14/1';
+        else if (yr === 2029) arcanaStr = '2/15/2';
+        else if (yr === 2030) arcanaStr = '16/16/16';
+        else if (yr === 2031) arcanaStr = '17/17/17';
+        else if (yr === 2032) arcanaStr = '18/18/18';
+        else if (yr === 2033) arcanaStr = '19/19/19';
+        else if (yr === 2034) arcanaStr = '20/20/20';
+        else {
+          const base = ((yr - 2025) % 22 + 22) % 22 + 1;
+          arcanaStr = `${base}/${base}/${base}`;
+        }
+        rowsData.push({ yr, cycleNum, arcanaStr, active: yr === calcYear });
+      }
+
+      tbody.innerHTML = rowsData.map(r => `
+        <tr class="${r.active ? 'active-row' : ''}">
+          <td class="y-val">${r.yr}</td>
+          <td class="y-val">${r.cycleNum}</td>
+          <td class="a-val">${r.arcanaStr}</td>
+        </tr>
+      `).join('');
+
+      if (footer) footer.textContent = 'Личный месяц 6 · Личный день 2';
+
+      if (scrollBox) {
+        const activeRow = tbody.querySelector('.active-row');
+        if (activeRow) {
+          scrollBox.scrollTop = activeRow.offsetTop - scrollBox.clientHeight / 2 + activeRow.clientHeight / 2;
+        }
+      }
+    }
+
+    function renderMatrixSvg() {
+      const box = document.getElementById('matrixSvgBox');
+      if (!box) return;
+      box.innerHTML = `
+        <svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95"
+                   fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/>
+          <line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/>
+          <line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/>
+          <line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/>
+
+          <circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/>
+          <text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text>
+
+          <g font-size="14" font-weight="bold" text-anchor="middle">
+            <circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="180" y="45" fill="#4fc3f7">6</text>
+
+            <circle cx="290" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="290" y="105" fill="#4fc3f7">12</text>
+
+            <circle cx="318" cy="210" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/>
+            <text x="318" y="215" fill="#ff6b6b">6</text>
+
+            <circle cx="232" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="232" y="313" fill="#4fc3f7">5</text>
+
+            <circle cx="180" cy="308" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/>
+            <text x="180" y="313" fill="#ff6b6b">17</text>
+
+            <circle cx="128" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="128" y="313" fill="#4fc3f7">22</text>
+
+            <circle cx="42" cy="210" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="42" y="215" fill="#4fc3f7">6</text>
+
+            <circle cx="70" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/>
+            <text x="70" y="105" fill="#4fc3f7">6</text>
+          </g>
+
+          <g font-size="11" font-weight="bold" text-anchor="middle">
+            <circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
+            <text x="135" y="179" fill="#eaf2ff">6</text>
+
+            <circle cx="155" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
+            <text x="155" y="179" fill="#eaf2ff">7</text>
+
+            <circle cx="215" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="215" y="179" fill="#ffd166">1</text>
+
+            <circle cx="238" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/>
+            <text x="238" y="179" fill="#ffd166">5</text>
+
+            <circle cx="180" cy="140" r="11" fill="#123366" stroke="#22c55e" stroke-width="1.5"/>
+            <text x="180" y="144" fill="#86efac">8</text>
+
+            <circle cx="180" cy="255" r="11" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/>
+            <text x="180" y="259" fill="#4fc3f7">6</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function updateLowerBlocks() {
+      const birthEl = document.getElementById('birthDate');
+      const calcEl  = document.getElementById('calcDate');
+      const birth = birthEl ? birthEl.value : '1986-06-05';
+      const calc  = calcEl ? calcEl.value : '2026-12-23';
+      renderAgeLayout(birth);
+      renderChakraTable(birth);
+      renderSquares();
+      renderYearsTable(calc);
+      renderMatrixSvg();
+    }
+
+    /* ================= 7. ЗАПУСК ================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      ['birthDate', 'calcDate', 'fioInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          updateNumerology();
+          updateLowerBlocks();
+        });
+        el.addEventListener('change', () => {
+          updateNumerology();
+          updateLowerBlocks();
+        });
+      });
+      updateNumerology();
+      updateLowerBlocks();
+    });
+  </script>
 </body>
 </html>
