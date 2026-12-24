@@ -78,7 +78,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
 .eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content}
-.ecl-scroll{flex:1 1 auto;min-height:60px;width:fit-content;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.ecl-scroll{flex:1 1 auto;min-height:60px;height:186px;width:fit-content;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .ecl-scroll::-webkit-scrollbar{width:8px;height:0}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -434,7 +434,7 @@ const PROG_POINTS=[
  {t:'15:00',desc:'Час Венеры: знакомство с событиями, знаменитые люди.'},
  {t:'15:39',desc:'Мир-проекты и лестница (уточнить).'},
  {t:'15:51',desc:'Неприятности через деньги.'},
- {t:'16:00',desc:'Час Юпитера: подарки судьбы (уточнить).'},
+ {t:'16:00',desc:'Час Юпитera: подарки судьбы (уточнить).'},
  {t:'16:16',desc:'Финансовые расходы.'},
  {t:'16:40',desc:'Риск потерять крупные суммы.'},
  {t:'17:00',desc:'Час Сатурна: глобальные вести и конкуренция.'},
@@ -959,15 +959,193 @@ function parseNatal(text){
 const ECL_ORB=3;
 
 const ECLIPSE_DB=[
+ {d:16,m:2,y:1980,t:'S',deg:27,s:10},
+ {d:1,m:3,y:1980,t:'L',deg:11,s:5},
+ {d:10,m:8,y:1980,t:'S',deg:18,s:4},
+ {d:27,m:7,y:1980,t:'L',deg:5,s:10},
+ {d:4,m:2,y:1981,t:'S',deg:16,s:10},
+ {d:20,m:1,y:1981,t:'L',deg:0,s:4},
+ {d:31,m:7,y:1981,t:'S',deg:8,s:4},
+ {d:17,m:7,y:1981,t:'L',deg:25,s:9},
+ {d:25,m:1,y:1982,t:'S',deg:5,s:10},
+ {d:9,m:1,y:1982,t:'L',deg:19,s:3},
+ {d:21,m:6,y:1982,t:'S',deg:30,s:2},
+ {d:6,m:7,y:1982,t:'L',deg:14,s:9},
+ {d:20,m:7,y:1982,t:'S',deg:28,s:3},
+ {d:15,m:12,y:1982,t:'S',deg:23,s:8},
+ {d:30,m:12,y:1982,t:'L',deg:8,s:3},
+ {d:11,m:6,y:1983,t:'S',deg:20,s:2},
+ {d:25,m:6,y:1983,t:'L',deg:3,s:9},
+ {d:4,m:12,y:1983,t:'S',deg:12,s:8},
+ {d:20,m:12,y:1983,t:'L',deg:28,s:2},
+ {d:30,m:5,y:1984,t:'S',deg:9,s:2},
+ {d:15,m:5,y:1984,t:'L',deg:24,s:7},
+ {d:13,m:6,y:1984,t:'L',deg:23,s:8},
+ {d:22,m:11,y:1984,t:'S',deg:1,s:8},
+ {d:8,m:11,y:1984,t:'L',deg:16,s:1},
+ {d:19,m:5,y:1985,t:'S',deg:29,s:1},
+ {d:4,m:5,y:1985,t:'L',deg:14,s:7},
+ {d:12,m:11,y:1985,t:'S',deg:20,s:7},
+ {d:28,m:10,y:1985,t:'L',deg:5,s:1},
+ {d:9,m:4,y:1986,t:'S',deg:19,s:0},
+ {d:24,m:4,y:1986,t:'L',deg:4,s:7},
+ {d:3,m:10,y:1986,t:'S',deg:10,s:6},
+ {d:17,m:10,y:1986,t:'L',deg:24,s:0},
+ {d:29,m:3,y:1987,t:'S',deg:8,s:0},
+ {d:14,m:4,y:1987,t:'L',deg:24,s:6},
+ {d:23,m:9,y:1987,t:'S',deg:30,s:5},
+ {d:7,m:10,y:1987,t:'L',deg:13,s:0},
+ {d:18,m:3,y:1988,t:'S',deg:28,s:11},
+ {d:3,m:3,y:1988,t:'L',deg:13,s:5},
+ {d:11,m:9,y:1988,t:'S',deg:19,s:5},
+ {d:27,m:8,y:1988,t:'L',deg:4,s:11},
+ {d:7,m:3,y:1989,t:'S',deg:17,s:11},
+ {d:20,m:2,y:1989,t:'L',deg:2,s:5},
+ {d:31,m:8,y:1989,t:'S',deg:8,s:5},
+ {d:17,m:8,y:1989,t:'L',deg:24,s:10},
+ {d:26,m:1,y:1990,t:'S',deg:7,s:10},
+ {d:9,m:2,y:1990,t:'L',deg:21,s:4},
+ {d:22,m:7,y:1990,t:'S',deg:29,s:3},
+ {d:6,m:8,y:1990,t:'L',deg:14,s:10},
+ {d:15,m:1,y:1991,t:'S',deg:26,s:9},
+ {d:30,m:1,y:1991,t:'L',deg:10,s:4},
+ {d:11,m:7,y:1991,t:'S',deg:19,s:3},
+ {d:27,m:6,y:1991,t:'L',deg:5,s:9},
+ {d:26,m:7,y:1991,t:'L',deg:3,s:10},
+ {d:4,m:1,y:1992,t:'S',deg:14,s:9},
+ {d:21,m:12,y:1991,t:'L',deg:29,s:2},
+ {d:30,m:6,y:1992,t:'S',deg:9,s:3},
+ {d:15,m:6,y:1992,t:'L',deg:24,s:8},
+ {d:24,m:12,y:1992,t:'S',deg:2,s:9},
+ {d:9,m:12,y:1992,t:'L',deg:18,s:2},
+ {d:21,m:5,y:1993,t:'S',deg:1,s:2},
+ {d:4,m:6,y:1993,t:'L',deg:14,s:8},
+ {d:13,m:11,y:1993,t:'S',deg:22,s:7},
+ {d:29,m:11,y:1993,t:'L',deg:7,s:2},
+ {d:10,m:5,y:1994,t:'S',deg:20,s:1},
+ {d:25,m:5,y:1994,t:'L',deg:4,s:8},
+ {d:3,m:11,y:1994,t:'S',deg:11,s:7},
+ {d:18,m:11,y:1994,t:'L',deg:26,s:1},
+ {d:29,m:4,y:1995,t:'S',deg:9,s:1},
+ {d:15,m:4,y:1995,t:'L',deg:25,s:6},
+ {d:24,m:10,y:1995,t:'S',deg:0,s:7},
+ {d:8,m:10,y:1995,t:'L',deg:15,s:0},
+ {d:17,m:4,y:1996,t:'S',deg:28,s:0},
+ {d:4,m:4,y:1996,t:'L',deg:15,s:6},
+ {d:12,m:10,y:1996,t:'S',deg:20,s:6},
+ {d:27,m:9,y:1996,t:'L',deg:4,s:0},
+ {d:9,m:3,y:1997,t:'S',deg:19,s:11},
+ {d:24,m:3,y:1997,t:'L',deg:4,s:6},
+ {d:1,m:9,y:1997,t:'S',deg:10,s:5},
+ {d:16,m:9,y:1997,t:'L',deg:24,s:11},
+ {d:26,m:2,y:1998,t:'S',deg:8,s:11},
+ {d:13,m:3,y:1998,t:'L',deg:22,s:5},
+ {d:22,m:8,y:1998,t:'S',deg:29,s:4},
+ {d:8,m:8,y:1998,t:'L',deg:15,s:10},
+ {d:6,m:9,y:1998,t:'L',deg:14,s:11},
+ {d:16,m:2,y:1999,t:'S',deg:27,s:10},
+ {d:31,m:1,y:1999,t:'L',deg:11,s:4},
+ {d:11,m:8,y:1999,t:'S',deg:18,s:4},
+ {d:28,m:7,y:1999,t:'L',deg:5,s:10},
+ {d:5,m:2,y:2000,t:'S',deg:16,s:10},
+ {d:21,m:1,y:2000,t:'L',deg:1,s:4},
+ {d:1,m:7,y:2000,t:'S',deg:10,s:3},
+ {d:16,m:7,y:2000,t:'L',deg:24,s:9},
+ {d:31,m:7,y:2000,t:'S',deg:8,s:4},
+ {d:25,m:12,y:2000,t:'S',deg:4,s:9},
+ {d:9,m:1,y:2001,t:'L',deg:20,s:3},
+ {d:21,m:6,y:2001,t:'S',deg:0,s:3},
+ {d:5,m:7,y:2001,t:'L',deg:14,s:9},
+ {d:14,m:12,y:2001,t:'S',deg:23,s:8},
+ {d:30,m:12,y:2001,t:'L',deg:9,s:3},
+ {d:10,m:6,y:2002,t:'S',deg:20,s:2},
+ {d:26,m:5,y:2002,t:'L',deg:5,s:8},
+ {d:24,m:6,y:2002,t:'L',deg:3,s:9},
+ {d:31,m:5,y:2003,t:'S',deg:9,s:2},
+ {d:16,m:5,y:2003,t:'L',deg:25,s:7},
+ {d:23,m:11,y:2003,t:'S',deg:1,s:8},
+ {d:9,m:11,y:2003,t:'L',deg:16,s:1},
+ {d:19,m:4,y:2004,t:'S',deg:30,s:0},
+ {d:4,m:5,y:2004,t:'L',deg:15,s:7},
+ {d:14,m:10,y:2004,t:'S',deg:21,s:6},
+ {d:28,m:10,y:2004,t:'L',deg:5,s:1},
+ {d:8,m:4,y:2005,t:'S',deg:19,s:0},
+ {d:24,m:4,y:2005,t:'L',deg:4,s:7},
+ {d:3,m:10,y:2005,t:'S',deg:10,s:6},
+ {d:17,m:10,y:2005,t:'L',deg:24,s:0},
+ {d:29,m:3,y:2006,t:'S',deg:8,s:0},
+ {d:14,m:3,y:2006,t:'L',deg:24,s:5},
+ {d:22,m:9,y:2006,t:'S',deg:29,s:5},
+ {d:7,m:9,y:2006,t:'L',deg:15,s:11},
+ {d:19,m:3,y:2007,t:'S',deg:28,s:11},
+ {d:3,m:3,y:2007,t:'L',deg:13,s:5},
+ {d:11,m:9,y:2007,t:'S',deg:18,s:5},
+ {d:28,m:8,y:2007,t:'L',deg:5,s:11},
+ {d:7,m:2,y:2008,t:'S',deg:18,s:10},
+ {d:21,m:2,y:2008,t:'L',deg:2,s:5},
+ {d:1,m:8,y:2008,t:'S',deg:10,s:4},
+ {d:16,m:8,y:2008,t:'L',deg:24,s:10},
+ {d:26,m:1,y:2009,t:'S',deg:6,s:10},
+ {d:9,m:2,y:2009,t:'L',deg:21,s:4},
+ {d:22,m:7,y:2009,t:'S',deg:29,s:3},
+ {d:7,m:7,y:2009,t:'L',deg:15,s:9},
+ {d:6,m:8,y:2009,t:'L',deg:14,s:10},
+ {d:15,m:1,y:2010,t:'S',deg:25,s:9},
+ {d:31,m:12,y:2009,t:'L',deg:10,s:3},
+ {d:11,m:7,y:2010,t:'S',deg:19,s:3},
+ {d:26,m:6,y:2010,t:'L',deg:5,s:9},
+ {d:4,m:1,y:2011,t:'S',deg:14,s:9},
+ {d:21,m:12,y:2010,t:'L',deg:29,s:2},
+ {d:1,m:6,y:2011,t:'S',deg:11,s:2},
+ {d:15,m:6,y:2011,t:'L',deg:24,s:8},
+ {d:1,m:7,y:2011,t:'S',deg:9,s:3},
+ {d:25,m:11,y:2011,t:'S',deg:2,s:8},
+ {d:10,m:12,y:2011,t:'L',deg:18,s:2},
+ {d:20,m:5,y:2012,t:'S',deg:0,s:2},
+ {d:4,m:6,y:2012,t:'L',deg:14,s:8},
+ {d:13,m:11,y:2012,t:'S',deg:22,s:7},
+ {d:28,m:11,y:2012,t:'L',deg:7,s:2},
+ {d:10,m:5,y:2013,t:'S',deg:20,s:1},
+ {d:25,m:4,y:2013,t:'L',deg:6,s:7},
+ {d:25,m:5,y:2013,t:'L',deg:4,s:8},
+ {d:3,m:11,y:2013,t:'S',deg:11,s:7},
+ {d:8,m:10,y:2013,t:'L',deg:26,s:0},
+ {d:29,m:4,y:2014,t:'S',deg:9,s:1},
+ {d:15,m:4,y:2014,t:'L',deg:25,s:6},
+ {d:23,m:10,y:2014,t:'S',deg:1,s:7},
+ {d:8,m:10,y:2014,t:'L',deg:15,s:0},
+ {d:20,m:3,y:2015,t:'S',deg:29,s:11},
+ {d:4,m:4,y:2015,t:'L',deg:14,s:6},
+ {d:13,m:9,y:2015,t:'S',deg:20,s:5},
+ {d:28,m:9,y:2015,t:'L',deg:5,s:0},
+ {d:9,m:3,y:2016,t:'S',deg:19,s:11},
+ {d:23,m:3,y:2016,t:'L',deg:3,s:6},
+ {d:1,m:9,y:2016,t:'S',deg:9,s:5},
+ {d:16,m:9,y:2016,t:'L',deg:24,s:11},
  {d:26,m:2,y:2017,t:'S',deg:8,s:11},
- {d:5,m:6,y:2020,t:'L',deg:14,s:8},
+ {d:11,m:2,y:2017,t:'L',deg:22,s:4},
+ {d:21,m:8,y:2017,t:'S',deg:29,s:4},
+ {d:7,m:8,y:2017,t:'L',deg:15,s:10},
+ {d:15,m:2,y:2018,t:'S',deg:27,s:10},
+ {d:31,m:1,y:2018,t:'L',deg:12,s:4},
+ {d:13,m:7,y:2018,t:'S',deg:21,s:3},
+ {d:27,m:7,y:2018,t:'L',deg:5,s:10},
+ {d:11,m:8,y:2018,t:'S',deg:19,s:4},
+ {d:6,m:1,y:2019,t:'S',deg:15,s:9},
+ {d:21,m:1,y:2019,t:'L',deg:1,s:4},
+ {d:2,m:7,y:2019,t:'S',deg:11,s:3},
+ {d:16,m:7,y:2019,t:'L',deg:24,s:9},
+ {d:26,m:12,y:2019,t:'S',deg:4,s:9},
+ {d:10,m:1,y:2020,t:'L',deg:20,s:3},
  {d:21,m:6,y:2020,t:'S',deg:0,s:3},
- {d:30,m:11,y:2020,t:'L',deg:9,s:2},
+ {d:5,m:6,y:2020,t:'L',deg:16,s:8},
+ {d:5,m:7,y:2020,t:'L',deg:14,s:9},
  {d:14,m:12,y:2020,t:'S',deg:23,s:8},
- {d:26,m:5,y:2021,t:'L',deg:5,s:8},
+ {d:30,m:11,y:2020,t:'L',deg:9,s:2},
  {d:10,m:6,y:2021,t:'S',deg:20,s:2},
- {d:19,m:11,y:2021,t:'L',deg:27,s:1},
+ {d:26,m:5,y:2021,t:'L',deg:5,s:8},
  {d:4,m:12,y:2021,t:'S',deg:12,s:8},
+ {d:19,m:11,y:2021,t:'L',deg:27,s:1},
  {d:30,m:4,y:2022,t:'S',deg:10,s:1},
  {d:16,m:5,y:2022,t:'L',deg:25,s:7},
  {d:25,m:10,y:2022,t:'S',deg:2,s:7},
@@ -976,43 +1154,88 @@ const ECLIPSE_DB=[
  {d:5,m:5,y:2023,t:'L',deg:15,s:7},
  {d:14,m:10,y:2023,t:'S',deg:21,s:6},
  {d:28,m:10,y:2023,t:'L',deg:5,s:1},
- {d:25,m:3,y:2024,t:'L',deg:5,s:6},
  {d:8,m:4,y:2024,t:'S',deg:19,s:0},
- {d:18,m:9,y:2024,t:'L',deg:26,s:11},
+ {d:25,m:3,y:2024,t:'L',deg:5,s:6},
  {d:2,m:10,y:2024,t:'S',deg:10,s:6},
- {d:14,m:3,y:2025,t:'L',deg:24,s:5},
+ {d:18,m:9,y:2024,t:'L',deg:26,s:11},
  {d:29,m:3,y:2025,t:'S',deg:9,s:0},
- {d:7,m:9,y:2025,t:'L',deg:15,s:11},
+ {d:14,m:3,y:2025,t:'L',deg:24,s:5},
  {d:21,m:9,y:2025,t:'S',deg:29,s:5},
+ {d:7,m:9,y:2025,t:'L',deg:15,s:11},
+ {d:17,m:2,y:2026,t:'S',deg:29,s:10},
  {d:3,m:3,y:2026,t:'L',deg:13,s:5},
- {d:17,m:2,y:2026,t:'S',deg:28,s:10},
- {d:28,m:8,y:2026,t:'L',deg:5,s:11},
  {d:12,m:8,y:2026,t:'S',deg:20,s:4},
+ {d:28,m:8,y:2026,t:'L',deg:5,s:11},
  {d:6,m:2,y:2027,t:'S',deg:18,s:10},
  {d:20,m:2,y:2027,t:'L',deg:2,s:5},
  {d:2,m:8,y:2027,t:'S',deg:10,s:4},
  {d:18,m:7,y:2027,t:'L',deg:26,s:9},
+ {d:17,m:8,y:2027,t:'L',deg:24,s:10},
  {d:26,m:1,y:2028,t:'S',deg:6,s:10},
  {d:12,m:1,y:2028,t:'L',deg:21,s:3},
- {d:6,m:7,y:2028,t:'L',deg:15,s:9},
  {d:22,m:7,y:2028,t:'S',deg:30,s:3},
+ {d:6,m:7,y:2028,t:'L',deg:15,s:9},
  {d:31,m:12,y:2028,t:'L',deg:11,s:3},
  {d:14,m:1,y:2029,t:'S',deg:25,s:9},
  {d:12,m:6,y:2029,t:'S',deg:21,s:2},
  {d:26,m:6,y:2029,t:'L',deg:5,s:9},
- {d:11,m:7,y:2029,t:'L',deg:20,s:3},
+ {d:11,m:7,y:2029,t:'S',deg:20,s:3},
  {d:5,m:12,y:2029,t:'S',deg:14,s:8},
- {d:20,m:12,y:2029,t:'L',deg:28,s:2},
+ {d:20,m:12,y:2029,t:'L',deg:29,s:2},
  {d:1,m:6,y:2030,t:'S',deg:11,s:2},
- {d:13,m:6,y:2030,t:'L',deg:25,s:8},
- {d:29,m:11,y:2030,t:'S',deg:3,s:8},
- {d:20,m:12,y:2030,t:'L',deg:28,s:2},
+ {d:15,m:6,y:2030,t:'L',deg:25,s:8},
+ {d:25,m:11,y:2030,t:'S',deg:3,s:8},
+ {d:9,m:12,y:2030,t:'L',deg:18,s:2},
  {d:21,m:5,y:2031,t:'S',deg:0,s:2},
  {d:7,m:5,y:2031,t:'L',deg:16,s:7},
- {d:30,m:10,y:2031,t:'L',deg:7,s:1},
  {d:14,m:11,y:2031,t:'S',deg:22,s:7},
+ {d:30,m:10,y:2031,t:'L',deg:7,s:1},
+ {d:9,m:5,y:2032,t:'S',deg:19,s:1},
+ {d:25,m:4,y:2032,t:'L',deg:
  {d:25,m:4,y:2032,t:'L',deg:6,s:7},
- {d:9,m:5,y:2032,t:'S',deg:19,s:1}
+ {d:9,m:5,y:2032,t:'S',deg:19,s:1},
+ {d:18,m:10,y:2032,t:'L',deg:26,s:0},
+ {d:3,m:11,y:2032,t:'S',deg:11,s:7},
+ {d:14,m:4,y:2033,t:'L',deg:25,s:6},
+ {d:30,m:3,y:2033,t:'S',deg:10,s:0},
+ {d:8,m:10,y:2033,t:'L',deg:15,s:0},
+ {d:23,m:9,y:2033,t:'S',deg:1,s:6},
+ {d:3,m:4,y:2034,t:'L',deg:14,s:6},
+ {d:20,m:3,y:2034,t:'S',deg:30,s:11},
+ {d:28,m:9,y:2034,t:'L',deg:5,s:0},
+ {d:12,m:9,y:2034,t:'S',deg:20,s:5},
+ {d:22,m:2,y:2035,t:'L',deg:4,s:5},
+ {d:9,m:3,y:2035,t:'S',deg:19,s:11},
+ {d:19,m:8,y:2035,t:'L',deg:26,s:10},
+ {d:2,m:9,y:2035,t:'S',deg:9,s:5},
+ {d:11,m:2,y:2036,t:'L',deg:23,s:4},
+ {d:27,m:2,y:2036,t:'S',deg:8,s:11},
+ {d:7,m:8,y:2036,t:'L',deg:15,s:10},
+ {d:23,m:7,y:2036,t:'S',deg:1,s:4},
+ {d:21,m:8,y:2036,t:'S',deg:29,s:4},
+ {d:31,m:1,y:2037,t:'L',deg:12,s:4},
+ {d:16,m:1,y:2037,t:'S',deg:27,s:9},
+ {d:27,m:7,y:2037,t:'L',deg:4,s:10},
+ {d:13,m:7,y:2037,t:'S',deg:21,s:3},
+ {d:21,m:1,y:2038,t:'L',deg:1,s:4},
+ {d:5,m:1,y:2038,t:'S',deg:15,s:9},
+ {d:17,m:6,y:2038,t:'L',deg:26,s:8},
+ {d:2,m:7,y:2038,t:'S',deg:11,s:3},
+ {d:16,m:7,y:2038,t:'L',deg:24,s:9},
+ {d:11,m:12,y:2038,t:'L',deg:20,s:2},
+ {d:26,m:12,y:2038,t:'S',deg:4,s:9},
+ {d:6,m:6,y:2039,t:'L',deg:16,s:8},
+ {d:21,m:6,y:2039,t:'S',deg:0,s:3},
+ {d:30,m:11,y:2039,t:'L',deg:8,s:2},
+ {d:15,m:12,y:2039,t:'S',deg:23,s:8},
+ {d:26,m:5,y:2040,t:'L',deg:6,s:8},
+ {d:11,m:5,y:2040,t:'S',deg:21,s:1},
+ {d:18,m:11,y:2040,t:'L',deg:27,s:1},
+ {d:4,m:11,y:2040,t:'S',deg:13,s:7},
+ {d:16,m:5,y:2041,t:'L',deg:26,s:7},
+ {d:30,m:4,y:2041,t:'S',deg:10,s:1},
+ {d:8,m:11,y:2041,t:'L',deg:16,s:1},
+ {d:25,m:10,y:2041,t:'S',deg:2,s:7}
 ];
 
 function eclLong(e){return e.s*30+e.deg}
@@ -1020,6 +1243,7 @@ function angDiff(a,b){const d=Math.abs(a-b)%360;return d>180?360-d:d}
 
 function renderEclipses(){
   const tbody=document.querySelector('#eclTable tbody');
+  const scrollBox=document.getElementById('eclScroll');
   if(!tbody)return;
   const natalInput=document.getElementById('natalInput');
   const natal=natalInput?parseNatal(natalInput.value):[];
@@ -1036,9 +1260,14 @@ function renderEclipses(){
   }
   if(!natal.length&&bDay===null){
     tbody.innerHTML=`<tr><td colspan="2" class="ecl-empty">Введите натальную карту сверху — таблица заполнится</td></tr>`;
+    if(scrollBox)scrollBox.scrollTop=0;
     return;
   }
-  const rows=[];
+  const cEl=document.getElementById('calcDate');
+  const calcYear=cEl&&cEl.value?Number(cEl.value.split('-')[0]):new Date().getFullYear();
+  const rowsHtml=[];
+  const targets=[];
+  let scrollIdx=-1;
   for(const e of ECLIPSE_DB){
     const eL=eclLong(e);
     let matchedPlanet=null;
@@ -1050,14 +1279,31 @@ function renderEclipses(){
     if(!matchedPlanet&&!bdayHit)continue;
     const esign=SIGNS[e.s];
     const eclSym=e.t==='S'?'☉':'☾';
-    const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:'';
-    const infoHtml=(matchedPlanet?`<span class="ecl-sym ecl-planet">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym ecl-white">${esign.sym}</span> `:'')+`<span class="ecl-sym ecl-white">${eclSym}</span>${bdayCell}`;
-    rows.push(`<tr class="${matchedPlanet?'ecl-hit':''}">
+    const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:`<span class="ecl-sym ecl-white">${eclSym}</span>`;
+    const infoHtml=(matchedPlanet?`<span class="ecl-sym ecl-planet">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym ecl-white">${esign.sym}</span> `:'')+bdayCell;
+    const hitClass=matchedPlanet?' ecl-hit':'';
+    rowsHtml.push(`<tr class="${hitClass}">
       <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
       <td class="e-info">${infoHtml}</td>
     </tr>`);
+    targets.push({tr:e,trClass:hitClass,year:e.y});
   }
-  tbody.innerHTML=rows.length?rows.join(''):`<tr><td colspan="2" class="ecl-empty">Пересечений в орбисе 3° не найдено</td></tr>`;
+  tbody.innerHTML=rowsHtml.length?rowsHtml.join(''):`<tr><td colspan="2" class="ecl-empty">Пересечений в орбисе 3° не найдено</td></tr>`;
+  if(scrollBox&&rowsHtml.length){
+    const trs=tbody.querySelectorAll('tr');
+    let aim=-1;
+    for(let i=0;i<targets.length;i++){
+      if(targets[i].trClass){aim=i;break}
+    }
+    if(aim<0){
+      for(let i=0;i<targets.length;i++){
+        if(targets[i].year>=calcYear){aim=i;break}
+      }
+    }
+    if(aim<0)aim=targets.length-1;
+    const tr=trs[aim];
+    if(tr)scrollBox.scrollTop=tr.offsetTop-scrollBox.clientHeight/2+tr.clientHeight/2;
+  }
 }
 
 function renderMatrixSvg(){
