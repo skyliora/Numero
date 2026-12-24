@@ -20,7 +20,6 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .num-line{font-size:1.12rem;font-weight:700;letter-spacing:.4px;color:#ffd166}
 .pyth-line{font-size:1.12rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
 
-/* Вертикальная единая табличка солярных периодов */
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
 .solar-table-v td.solar-planet-cell{width:38px;font-family:'Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px;overflow:visible}
@@ -66,12 +65,11 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
 
-/* Объединённый квадрат 6×6 (4 квадрата по 3×3) */
 .combined-wrap{display:flex;justify-content:center;padding:6px 0}
-.combined-grid{display:grid;grid-template-columns:repeat(6,42px);grid-template-rows:repeat(6,42px);background:rgba(10,32,70,.45);border-radius:8px;overflow:hidden}
-.cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:2px;box-sizing:border-box;background:rgba(18,52,104,.45)}
-.cg-cell .st{font-size:.68rem;color:#cfe2ff;line-height:1}
-.cg-cell .sb{font-size:.8rem;color:#eaf2ff;line-height:1}
+.combined-grid{display:grid;grid-template-columns:repeat(6,44px);grid-template-rows:repeat(6,44px);background:rgba(10,32,70,.45);border-radius:8px;overflow:hidden}
+.cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:1px;box-sizing:border-box;background:rgba(18,52,104,.45);overflow:hidden}
+.cg-cell .st{font-size:.66rem;color:#cfe2ff;line-height:1}
+.cg-cell .sb{font-size:.78rem;color:#eaf2ff;line-height:1}
 .cg-tl-top{border-top:2px solid #ff9f43}
 .cg-tl-left{border-left:2px solid #ff9f43}
 .cg-tl-bottom{border-bottom:2px solid #ff9f43}
@@ -98,11 +96,9 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#7fd3ff;padding:5px 4px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15}
-.years-table td{padding:5px 4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
-.years-table th:nth-child(1),.years-table td:nth-child(1){padding-right:12px;text-align:left}
-.years-table th:nth-child(2),.years-table td:nth-child(2){padding-left:0;padding-right:10px;text-align:left}
-.years-table th:nth-child(3),.years-table td:nth-child(3){padding-left:0;text-align:left}
+.years-table th{color:#7fd3ff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15}
+.years-table td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.years-table th:first-child,.years-table td:first-child{padding-left:0}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px}
@@ -138,7 +134,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="card">
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<thead><tr><th></th><th>Личный<br>год</th><th>Аркан</th></tr></thead>
+<thead><tr><th colspan="2" style="text-align:left;">Личный<br>год</th><th>Аркан</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -153,14 +149,15 @@ function reduceArc(n){let x=Math.abs(Number(n)||0);while(x>22)x-=22;return x===0
 function reduceTo9(n){let x=Math.abs(Number(n)||0);while(x>9)x=String(x).split('').reduce((a,b)=>a+Number(b),0);return x}
 function sumDigits(s){return String(s).replace(/\D/g,'').split('').reduce((a,b)=>a+Number(b),0)}
 
+const LETTER_MAP={'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6};
+
 function calcRodEgregor(fio){
   if(!fio||!fio.trim())return null;
   const surname=fio.trim().split(/\s+/)[0];
-  const map={'а':1,'б':2,'в':3,'г':4,'д':5,'е':6,'ё':7,'ж':8,'з':9,'и':1,'й':2,'к':3,'л':4,'м':5,'н':6,'о':7,'п':8,'р':9,'с':1,'т':2,'у':3,'ф':4,'х':5,'ц':6,'ч':7,'ш':8,'щ':9,'ъ':1,'ы':2,'ь':3,'э':4,'ю':5,'я':6};
   const clean=surname.toLowerCase().replace(/[^а-яё]/g,'');
   if(!clean)return null;
   let sum=0;
-  for(const ch of clean)sum+=map[ch]||0;
+  for(const ch of clean)sum+=LETTER_MAP[ch]||0;
   return reduceArc(sum);
 }
 
@@ -317,23 +314,99 @@ function renderKsGe(){
   el.innerHTML=html;
 }
 
+function formatCount(count,digit){
+  if(count===0)return '—';
+  const s=String(digit).repeat(count);
+  if(s.length<=4)return s;
+  const mid=Math.ceil(s.length/2);
+  return `<span class="st">${s.slice(0,mid)}</span><span class="sb">${s.slice(mid)}</span>`;
+}
+
+function countDigits(digitsArr){
+  const counts={1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+  for(const d of digitsArr){
+    if(d>='1'&&d<='9')counts[d]++;
+  }
+  return counts;
+}
+
 function renderCombinedSquares(){
   const el=document.getElementById('combinedGrid');
-  if(!el)return;
-  const cells=[
-    {t:'—'}, {t:'66'}, {t:'9'},
-    {t:'—'}, {t:'5'},  {t:'8'},
-    {t:'1'}, {t:'—'},  {t:'—'},
-    {t:'44',s:'4'}, {t:'—'}, {t:'2'},
-    {t:'—'},        {t:'—'}, {t:'—'},
-    {t:'88'},       {t:'—'}, {t:'6'},
-    {t:'1'}, {t:'—'},   {t:'7'},
-    {t:'2'}, {t:'555'}, {t:'88'},
-    {t:'3'}, {t:'66'},  {t:'9'},
-    {t:'1111',s:'111'}, {t:'2'}, {t:'33'},
-    {t:'444'},          {t:'55'}, {t:'6666',s:'6666'},
-    {t:'7'},            {t:'—'},  {t:'9'}
+  const birthEl=document.getElementById('birthDate');
+  const fioEl=document.getElementById('fioInput');
+  if(!el||!birthEl||!birthEl.value)return;
+
+  const parts=birthEl.value.split('-').map(Number);
+  const [by,bm,bd]=parts;
+  const dd=String(bd).padStart(2,'0');
+  const mm=String(bm).padStart(2,'0');
+  const yyyy=String(by);
+
+  const fullDateStr=dd+mm+yyyy;
+  const dateDigitsNonZero=fullDateStr.split('').filter(ch=>ch!=='0');
+
+  const birthCounts=countDigits(dateDigitsNonZero);
+
+  const loShuCounts=birthCounts;
+
+  const n1=sumDigits(fullDateStr);
+  const n2=sumDigits(String(n1));
+  const firstDayDigit=bd<10?bd:Math.floor(bd/10);
+  const n3=Math.abs(n1-2*firstDayDigit);
+  const n4=sumDigits(String(n3));
+  const pythAllDigits=[...dateDigitsNonZero, ...String(n1).split(''), ...String(n2).split(''), ...String(n3).split(''), ...String(n4).split('')].filter(ch=>ch!=='0');
+  const pythCounts=countDigits(pythAllDigits);
+
+  let fioDigits=[];
+  const fio=(fioEl?fioEl.value:'').toLowerCase().replace(/[^а-яё]/g,'');
+  for(const ch of fio){
+    const val=LETTER_MAP[ch];
+    if(val)fioDigits.push(String(val));
+  }
+  const inclCounts=countDigits([...dateDigitsNonZero, ...fioDigits]);
+
+  const birthLayout=[
+    [3,6,9],
+    [2,5,8],
+    [1,4,7]
   ];
+  const loShuLayout=[
+    [4,9,2],
+    [3,5,7],
+    [8,1,6]
+  ];
+  const pythLayout=[
+    [1,4,7],
+    [2,5,8],
+    [3,6,9]
+  ];
+  const inclLayout=[
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+  ];
+
+  const cells=[];
+  for(let r=0;r<3;r++){
+    for(let c=0;c<3;c++){
+      const d=birthLayout[r][c];
+      cells.push({html:formatCount(birthCounts[d],d)});
+    }
+    for(let c=0;c<3;c++){
+      const d=loShuLayout[r][c];
+      cells.push({html:formatCount(loShuCounts[d],d)});
+    }
+  }
+  for(let r=0;r<3;r++){
+    for(let c=0;c<3;c++){
+      const d=pythLayout[r][c];
+      cells.push({html:formatCount(pythCounts[d],d)});
+    }
+    for(let c=0;c<3;c++){
+      const d=inclLayout[r][c];
+      cells.push({html:formatCount(inclCounts[d],d)});
+    }
+  }
 
   const classesFor=(r,c)=>{
     let cls='cg-cell';
@@ -371,13 +444,8 @@ function renderCombinedSquares(){
   let html='';
   for(let r=0;r<6;r++){
     for(let c=0;c<6;c++){
-      const cell=cells[r*6+c]||{t:'—'};
-      const cls=classesFor(r,c);
-      if(cell.s){
-        html+=`<div class="${cls}"><span class="st">${cell.t}</span><span class="sb">${cell.s}</span></div>`;
-      }else{
-        html+=`<div class="${cls}">${cell.t}</div>`;
-      }
+      const cell=cells[r*6+c]||{html:'—'};
+      html+=`<div class="${classesFor(r,c)}">${cell.html}</div>`;
     }
   }
   el.innerHTML=html;
