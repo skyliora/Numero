@@ -20,10 +20,11 @@ input[type=text],input[type=date],input[type=number],input[type=time],select{bac
 input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rgba(79,195,247,.45)}
 #birthTime{min-width:96px;width:96px;padding:7px 6px}
 #birthDate,#calcDate{min-width:122px;width:122px}
-.num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:12px;font-size:1rem;line-height:1.8}
-.num-lines{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
-.num-line{font-size:1.12rem;font-weight:700;letter-spacing:.4px;color:#ffd166}
-.pyth-line{font-size:1.12rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
+.num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55}
+.num-lines{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.num-line{font-size:.95rem;font-weight:700;letter-spacing:.4px;color:#ffd166}
+.num-line .lbl,.pyth-line .lbl{color:#4fc3f7}
+.pyth-line{font-size:.95rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
 
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap;color:#ffffff}
@@ -37,10 +38,10 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
 .months-table{display:inline-table;border-collapse:collapse;width:auto}
-.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:3px 14px;white-space:nowrap}
+.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 14px;height:24px;white-space:nowrap}
 .months-table td.m-name{font-size:.95rem;color:#cfe2ff}
 .months-table td.m-val{font-size:1.05rem;font-weight:700;color:#ffd166;width:34px}
-.months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ff9f43;font-weight:800;font-size:.92rem;padding:5px 14px;background:rgba(24,64,124,.85);letter-spacing:1px}
+.months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ff9f43;font-weight:800;font-size:.92rem;padding:0 14px;background:rgba(24,64,124,.85);letter-spacing:1px}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr auto;gap:14px;align-items:start}
@@ -49,12 +50,12 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0}
 .prog-years-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
-.prog-scroll{flex:1;overflow-y:auto;border-radius:8px;width:fit-content;height:192px}
+.prog-scroll{flex:1;overflow-y:auto;border-radius:8px;width:fit-content}
 .prog-scroll::-webkit-scrollbar{width:8px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .prog-table{width:auto;border-collapse:collapse;font-size:.92rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-table td{padding:5px 14px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table td{padding:0 14px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
@@ -125,22 +126,22 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 .years-card{width:fit-content}
 .years-block{display:inline-block}
-.years-scroll{max-height:192px;overflow-y:auto;border-radius:8px}
+.years-scroll{max-height:186px;overflow-y:auto;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:12px 0 10px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:192px;overflow-y:auto;border-radius:8px}
+.months-scroll{max-height:144px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#ffffff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:12px}
-.years-table td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.years-table td{padding:5px 6px;height:24px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
 .years-table th:first-child,.years-table td:first-child{padding-left:0}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px;text-align:center;display:block;padding-left:10px}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
-.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000,.5px .5px 0 #000}
+.personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
 </style>
 </head>
@@ -438,16 +439,16 @@ function updateNumerology(){
   if(birth){
     const res=calcArcansSudby(birth);
     if(res){
-      lines+=`<div class="pyth-line"><span>${res.pyth1}</span><span>${res.pyth2}</span></div>`;
-      lines+=`<div class="num-line">АС ${res.firstAS}/${res.secondAS}</div>`;
-      lines+=`<div class="num-line">1 КУ ${res.ku1}</div>`;
-      lines+=`<div class="num-line">2 КУ ${res.ku2}</div>`;
-      lines+=`<div class="num-line">МК ${res.mk}</div>`;
+      lines+=`<div class="pyth-line"><span class="lbl">Пифагор</span> <span>${res.pyth1}</span><span>${res.pyth2}</span></div>`;
+      lines+=`<div class="num-line"><span class="lbl">АС</span> <span>${res.firstAS}/${res.secondAS}</span></div>`;
+      lines+=`<div class="num-line"><span class="lbl">1 КУ</span> <span>${res.ku1}</span></div>`;
+      lines+=`<div class="num-line"><span class="lbl">2 КУ</span> <span>${res.ku2}</span></div>`;
+      lines+=`<div class="num-line"><span class="lbl">МК</span> <span>${res.mk}</span></div>`;
     }
   }
   if(fio){
     const re=calcRodEgregor(fio);
-    if(re!==null)lines+=`<div class="num-line">РЭ = ${re}</div>`;
+    if(re!==null)lines+=`<div class="num-line"><span class="lbl">РЭ =</span> <span>${re}</span></div>`;
   }
   let html=`<div class="num-lines">${lines}</div>`;
   if(birth){
