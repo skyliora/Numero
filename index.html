@@ -32,10 +32,11 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .solar-table-v tr.active .planet-svg{color:#ffd166;filter:drop-shadow(0 0 3px rgba(255,209,102,.5))}
 
-.months-table{display:inline-table;border-collapse:collapse;margin-top:12px}
-.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:3px 12px;white-space:nowrap}
+.months-table{display:inline-table;border-collapse:collapse;margin-top:12px;width:auto}
+.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:3px 14px;white-space:nowrap}
 .months-table td.m-name{font-size:.95rem;color:#cfe2ff}
 .months-table td.m-val{font-size:1.05rem;font-weight:700;color:#ffd166;width:34px}
+.months-table tr.year-start td{border-top:2px solid #ff9f43}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr 1.05fr;gap:14px;align-items:start}
@@ -64,9 +65,9 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .chakra-table{width:100%;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
-.chakra-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chakra-row{display:flex;justify-content:flex-start;align-items:center;gap:14px}
 .chakra-name{text-align:left}
-.chakra-prog{text-align:right}
+.chakra-prog{text-align:left}
 .ch-7{background:rgba(123,44,191,.92)}
 .ch-6{background:rgba(29,78,216,.92)}
 .ch-5{background:rgba(14,165,233,.92)}
@@ -101,6 +102,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .cg-center-bl{box-shadow:inset 2px -2px 0 0 #22d3ee}
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #22d3ee}
 
+.years-block{display:inline-block}
 .years-scroll{max-height:250px;overflow-y:auto;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:10px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
@@ -113,7 +115,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px}
 .years-table .a-red{color:#ff5c5c;font-weight:800}
-.personal-footer{margin-top:8px;text-align:center;font-size:.82rem;color:#a9c7ee}
+.personal-footer{margin:0 0 4px 0;text-align:center;font-size:.82rem;color:#a9c7ee}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
 </style>
 </head>
@@ -142,14 +144,16 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 </div>
 <div>
 <div class="card">
+<div class="years-block">
+<div class="personal-footer" id="personalFooter"></div>
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
 <thead><tr><th colspan="2" style="text-align:center;">Личный<br>год</th><th>Аркан</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
-<div class="personal-footer" id="personalFooter"></div>
-<div class="months-scroll" id="monthsScroll"></div>
+<div class="years-scroll" id="monthsScroll" style="max-height:none;overflow:visible;margin-top:10px;"></div>
+</div>
 </div>
 </div>
 </div>
@@ -193,7 +197,7 @@ function calcArcansSudby(b){
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
 
 const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9.2" cy="16.4" r="4.4"/><line x1="12.3" y1="13.3" x2="19" y2="6.6"/><path d="M14.2 6.6 H19 V11.4"/></svg>`;
-const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9.4" r="4.3"/><line x1="12" y1="2.6" x2="12" y2="25.4"/><line x1="6" y1="17.4" x2="18" y2="17.4"/><line x1="6" y1="17.4" x2="6" y2="25.4"/><line x1="18" y1="17.4" x2="18" y2="25.4"/></svg>`;
+const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.8" r="4.3"/><line x1="12" y1="1" x2="12" y2="27"/><line x1="6" y1="15.4" x2="18" y2="15.4"/><line x1="6" y1="15.4" x2="6" y2="22"/><line x1="18" y1="15.4" x2="18" y2="22"/></svg>`;
 const SVG_PLUTO=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6.2" r="3.6"/><path d="M6 13.6 Q12 18.8 18 13.6"/><line x1="12" y1="15.4" x2="12" y2="25.4"/><line x1="6.6" y1="20.6" x2="17.4" y2="20.6"/></svg>`;
 
 function planetCell(symbol,idx){
@@ -251,19 +255,21 @@ function renderPersonalMonths(birthStr,calcStr){
   const calcYear=cp[0]||2026;
   const yCur=sumDigits(calcYear);
   const yPrev=sumDigits(calcYear-1);
+  const pyCur=reduceTo9(reduceTo9(yCur)+bDay+bMonth);
+  const pyPrev=reduceTo9(reduceTo9(yPrev)+bDay+bMonth);
   const rows=MONTH_NAMES.map((name,i)=>{
     const mNum=i+1;
-    const yearForMonth=mNum>=bMonth?calcYear:calcYear-1;
-    const ySum=mNum>=bMonth?yCur:yPrev;
-    const pm=reduceTo9(ySum+mNum);
-    const active=(mNum===(cp[1]||12));
-    return{mNum,name,pm,yearForMonth,active};
+    const afterBirth=mNum>=bMonth;
+    const pm=afterBirth?reduceTo9(pyCur+mNum):reduceTo9(yPrev+mNum);
+    return{mNum,name,pm,yearForMonth:afterBirth?calcYear:calcYear-1,active:(mNum===(cp[1]||12))};
   });
-  host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>`
-    <tr class="${r.active?'active':''}">
+  host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>{
+    const isStart=(r.mNum===bMonth);
+    return`
+    <tr class="${isStart?'year-start':''} ${r.active?'active':''}">
       <td class="m-name">${r.name}</td>
       <td class="m-val">${r.pm}</td>
-    </tr>`).join('')+`</tbody></table>`;
+    </tr>`;}).join('')+`</tbody></table>`;
 }
 
 function updateNumerology(){
