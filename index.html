@@ -69,6 +69,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table{width:auto;border-collapse:collapse;font-size:.86rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table th:nth-child(2),.prog-table td:nth-child(2){border-left:1px solid rgba(125,185,255,.55)}
 .prog-table tr.prog-active td{background:rgba(255,209,102,.15)!important;box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .prog-table tr.prog-active td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important}
 .prog-table tr.prog-active td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important}
@@ -163,9 +164,9 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .months-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .months-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .years-table{width:100%!important;min-width:0;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
-.years-table th{color:#ffffff;padding:4px 2px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table th{color:#ffffff;padding:4px 2px;text-align:center;border:1px solid rgba(125,185,255,.45);border-top:none;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.th-arc{font-size:.72rem;letter-spacing:-.2px;padding:4px 0}
-.years-table td{padding:0 2px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle;overflow:hidden}
+.years-table td{padding:0 2px;height:24px;line-height:24px;box-sizing:border-box;border:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle;overflow:hidden}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .years-table tr.active-row td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table tr.active-row td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
@@ -221,7 +222,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="years-block">
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<colgroup><col style="width:76px"><col style="width:76px"><col style="width:40px"></colgroup>
+<colgroup><col style="width:114px"><col style="width:38px"><col style="width:40px"></colgroup>
 <thead><tr><th colspan="2" style="text-align:center;">Личный<br>год</th><th class="th-arc" style="text-align:center;">Аркан</th></tr></thead>
 <tbody></tbody>
 </table>
@@ -369,7 +370,7 @@ function renderPersonalMonths(birthStr,calcStr){
   const startSolar=solarOf(calcYear,calcMonth);
   const from=bYear,to=startSolar+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
-  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:76px"><col style="width:40px"></colgroup><tbody>';
+  let html='<table class="months-table"><colgroup><col style="width:114px"><col style="width:38px"><col style="width:40px"></colgroup><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
     for(let k=0;k<12;k++){
