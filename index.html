@@ -209,23 +209,22 @@ function calcArcansSudby(b){
 
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
 
-const SVG_MERCURY=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 10.5 Q6.5 10 6 3.5"/><path d="M18 10.5 Q25.5 10 26 3.5"/><circle cx="16" cy="17" r="6"/><line x1="16" y1="23" x2="16" y2="34.5"/><line x1="10.5" y1="30" x2="21.5" y2="30"/></svg>`;
-const SVG_VENUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="12.4" r="6.2"/><line x1="16" y1="18.6" x2="16" y2="30"/><line x1="11.5" y1="26" x2="20.5" y2="26"/></svg>`;
+const SVG_MERCURY=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M13.8 10.3 Q9 9.8 8.2 5.2"/><path d="M18.2 10.3 Q23 9.8 23.8 5.2"/><circle cx="16" cy="16.8" r="6"/><line x1="16" y1="22.8" x2="16" y2="34.5"/><line x1="10.5" y1="30" x2="21.5" y2="30"/></svg>`;
+const SVG_VENUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="12.4" r="6.2"/><line x1="16" y1="18.6" x2="16" y2="30"/><line x1="10.2" y1="26" x2="21.8" y2="26"/></svg>`;
 const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="22.6" r="6.4"/><line x1="17.4" y1="18.2" x2="26.5" y2="9.1"/><path d="M20.5 9.1 H26.5 V15.1"/></svg>`;
-const SVG_JUPITER=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 9.5 Q8 3.5 14 3.5 Q20 3.5 20.5 9.5 Q21 15.5 14.5 18 Q9.5 19.8 8.5 22.5 L20.5 22.5"/><line x1="20.5" y1="3" x2="20.5" y2="34"/><line x1="12.5" y1="28.5" x2="28.5" y2="28.5"/></svg>`;
-const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 4 Q1 12.5 7 21"/><path d="M25 4 Q31 12.5 25 21"/><line x1="16" y1="2.5" x2="16" y2="22.5"/><circle cx="16" cy="27" r="4"/></svg>`;
+const SVG_JUPITER=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.5 4.5 Q5 5.5 5.8 10 Q6.8 15.5 12.5 18 Q16.5 19.7 17.8 21.5"/><line x1="20.5" y1="3.5" x2="20.5" y2="33.5"/><line x1="13.5" y1="27.5" x2="27" y2="27.5"/></svg>`;
+const SVG_SATURN=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="13" y1="3" x2="13" y2="33.5"/><line x1="4.5" y1="8" x2="21.5" y2="8"/><path d="M13 20 Q13 28 17.8 28 Q21.8 28 21.8 23"/><line x1="21.8" y1="23" x2="21.8" y2="31.5"/></svg>`;
+const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7.5 3 A13.5 13.5 0 0 0 7.5 23.5"/><path d="M24.5 3 A13.5 13.5 0 0 1 24.5 23.5"/><line x1="16" y1="2.5" x2="16" y2="22.5"/><circle cx="16" cy="27.5" r="4.5"/></svg>`;
 const SVG_NEPTUNE=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3.5 L6 12 Q6 21 16 21"/><path d="M26 3.5 L26 12 Q26 21 16 21"/><line x1="16" y1="3.5" x2="16" y2="35"/><line x1="9.5" y1="31.5" x2="22.5" y2="31.5"/></svg>`;
-const SVG_PLUTO=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6.2" r="3.6"/><path d="M6 13.6 Q12 18.8 18 13.6"/><line x1="12" y1="15.4" x2="12" y2="25.4"/><line x1="6.6" y1="20.6" x2="17.4" y2="20.6"/></svg>`;
 
 function planetCell(symbol,idx){
   if(symbol==='☿')return `<span class="planet-svg-wrap">${SVG_MERCURY}</span>`;
   if(symbol==='♀')return `<span class="planet-svg-wrap">${SVG_VENUS}</span>`;
   if(symbol==='♂')return `<span class="planet-svg-wrap">${SVG_MARS}</span>`;
   if(symbol==='♃')return `<span class="planet-svg-wrap">${SVG_JUPITER}</span>`;
-  if(symbol==='♄')return `<span class="tall-sym">♄</span>`;
+  if(symbol==='♄')return `<span class="planet-svg-wrap">${SVG_SATURN}</span>`;
   if(symbol==='♅')return `<span class="planet-svg-wrap">${SVG_URANUS}</span>`;
   if(symbol==='♆')return `<span class="planet-svg-wrap">${SVG_NEPTUNE}</span>`;
-  if(symbol==='♇')return `<span class="planet-svg-wrap">${SVG_PLUTO}</span>`;
   return idx>=3?`<span class="tall-sym">${symbol}</span>`:symbol;
 }
 
