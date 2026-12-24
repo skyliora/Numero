@@ -39,10 +39,10 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ff9f43;font-weight:800;font-size:.92rem;padding:5px 14px;background:rgba(24,64,124,.85);letter-spacing:1px}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
-.dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr 1.05fr;gap:14px;align-items:start}
+.dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr auto;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
-.age-card{padding:14px 16px;overflow-x:auto}
+.age-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .age-layout{display:flex;justify-content:center}
 .age-grid{display:inline-grid;grid-template-columns:repeat(5,88px);margin:0 auto}
 .age-top-cell,.age-bot-cell{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);font-weight:700;font-size:1.08rem;background:rgba(22,64,128,.55);box-sizing:border-box}
@@ -52,7 +52,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0;margin-top:-1px}
 .age-diag-svg{display:block;width:440px;height:82px;overflow:visible;margin-top:0}
 
-.ksge-card{padding:14px 16px;overflow-x:auto}
+.ksge-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .ksge-grid{display:inline-grid;grid-template-columns:34px repeat(7,34px);gap:4px;align-items:center;margin:0 auto}
 .ksge-label{color:#7fd3ff;font-weight:700;font-size:1rem;text-align:right;padding-right:4px}
 .ksge-cell{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);background:rgba(22,64,128,.55);color:#ffd166;font-weight:700;font-size:.95rem;border-radius:4px;box-sizing:border-box;position:relative}
@@ -62,7 +62,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ksge-split .bot-num{position:absolute;bottom:1px;left:3px;font-size:.78rem;color:#cfe2ff;line-height:1}
 .ksge-age{width:34px;height:28px;display:flex;align-items:center;justify-content:center;color:#dbeafe;font-size:.8rem;font-weight:600;border-bottom:1px solid rgba(145,200,255,.15)}
 
-.chakra-card{padding:14px 16px;overflow-x:auto}
+.chakra-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .chakra-table{width:auto;min-width:250px;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
@@ -103,6 +103,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .cg-center-bl{box-shadow:inset 2px -2px 0 0 #22d3ee}
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #22d3ee}
 
+.years-card{width:fit-content}
 .years-block{display:inline-block}
 .years-scroll{max-height:250px;overflow-y:auto;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:10px}
@@ -145,7 +146,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="card"><div class="combined-wrap"><div class="combined-grid" id="combinedGrid"></div></div></div>
 </div>
 <div>
-<div class="card">
+<div class="card years-card">
 <div class="years-block">
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
@@ -310,7 +311,17 @@ function updateNumerology(){
 function renderAgeLayout(){
   const el=document.getElementById('ageLayout');
   if(!el)return;
-  const top=[11,7,18,8,22],bot=[1,3,2,4,10],labels=['до 28','28–36','37–45','46+'];
+  const birthEl=document.getElementById('birthDate');
+  const birth=birthEl&&birthEl.value?birthEl.value:'1986-06-05';
+  const [by,bm,bd]=birth.split('-').map(Number);
+  const gArc=reduceArc(sumDigits(by)),gDig=reduceTo9(sumDigits(by));
+
+  const arcTop=[bd+bm,bd+gArc,(bd+bm)+(bd+gArc),bm+gArc,(bd+bm)+(bd+gArc)+(bm+gArc)].map(reduceArc);
+  const arcBot=[Math.abs(bd-bm),Math.abs(bd-gArc),Math.abs(Math.abs(bd-gArc)-Math.abs(bd-bm)),Math.abs(bm-gArc),[Math.abs(bd-bm),Math.abs(bd-gArc),Math.abs(Math.abs(bd-gArc)-Math.abs(bd-bm)),Math.abs(bm-gArc)].reduce((a,b)=>a+b,0)].map(v=>v>22?v-22:v);
+  const digTop=[reduceTo9(bd+bm),reduceTo9(bd+gDig),reduceTo9((bd+bm)+(bd+gDig)),reduceTo9(bm+gDig),reduceTo9((bd+bm)+(bd+gDig)+(bm+gDig))];
+  const digBot=[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig),[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig)].reduce((a,b)=>a+b,0)].map(v=>v>9?reduceTo9(v):v);
+
+  const labels=['до 28','28–36','37–45','46+'];
   let svgLines='';
   labels.forEach((l,i)=>{
     const x=(i+1)*88;
@@ -319,8 +330,10 @@ function renderAgeLayout(){
   });
   svgLines+=`<text x="396" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
   let html='<div class="age-grid">';
-  top.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
-  bot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
+  digTop.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
+  digBot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
+  arcTop.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
+  arcBot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
   html+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 440 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
   html+='</div>';
   el.innerHTML=html;
