@@ -16,13 +16,14 @@ html,body{margin:0;padding:0;min-height:100%;color:#eaf2ff;font-family:'Segoe UI
 .num-inputs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:12px}
 .num-field{display:flex;flex-direction:column;align-items:center;gap:4px}
 .num-field label{font-size:1.05rem;color:#ffffff;font-weight:600;text-align:center}
-input[type=text],input[type=date],input[type=number],input[type=time],select{background:rgba(11,32,68,.88);color:#f0f6ff;border:1px solid rgba(110,180,255,.5);border-radius:8px;padding:7px 10px;font-size:.95rem;min-width:165px;box-sizing:border-box}
+input[type=text],input[type=date],input[type=number],input[type=time],select{background:rgba(11,32,68,.88);color:#f0f6ff;border:1px solid rgba(110,180,255,.5);border-radius:8px;padding:7px 10px;font-size:.95rem;min-width:165px;box-sizing:border-box;max-width:100%}
 input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rgba(79,195,247,.45)}
-#birthTime,#birthDate,#calcDate,#fioInput{color-scheme:light}
+#birthTime,#birthDate,#calcDate,#fioInput,#natalInput,#eclInput{color-scheme:light}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
 input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
 #birthTime{min-width:96px;width:96px;padding:7px 6px}
 #birthDate,#calcDate{min-width:122px;width:122px}
+#natalInput,#eclInput{min-width:430px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .num-left{flex:0 1 300px}
 .header-blocks{display:flex;flex-direction:column;gap:0;align-items:flex-start}
@@ -50,14 +51,21 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ffffff;font-weight:800;font-size:.78rem;padding:0 14px;background:rgba(24,64,124,.85);letter-spacing:1px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
+.ecl-table{display:inline-table;border-collapse:collapse;width:auto}
+.ecl-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 10px;height:24px;box-sizing:border-box;white-space:nowrap}
+.ecl-table td.e-date{font-size:.95rem;color:#ffffff}
+.ecl-table td.e-info{font-size:1rem;font-weight:700;color:#ffffff}
+.ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff;font-weight:400}
+.ecl-empty{color:#cfe2ff;font-weight:400}
+
 .dashboard-grid{display:grid;grid-template-columns:1fr 1.25fr auto;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
 .prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-.prog-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;border-radius:8px;width:fit-content}
+.prog-card .card-title,.eclipse-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;border-radius:8px;width:fit-content;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .prog-scroll::-webkit-scrollbar{width:8px}
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -66,6 +74,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table td{padding:0 14px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
+
+.eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content}
+.ecl-scroll{min-height:0;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.ecl-scroll::-webkit-scrollbar{width:8px}
+.ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
+.ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 
 .age-card{padding:14px 16px;width:fit-content;margin-bottom:0;display:flex;flex-direction:column;align-items:flex-start}
 .age-grid-wrap{border:3px solid rgba(145,200,255,.9);border-radius:8px;overflow:hidden;display:block;width:fit-content;margin:0 0 8px 0}
@@ -134,12 +148,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 
 .years-card{width:fit-content;height:fit-content;overflow:hidden}
 .years-block{display:inline-block}
-.years-scroll{max-height:162px;overflow-y:auto;border-radius:8px}
+.years-scroll{max-height:166px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:120px;overflow-y:auto;border-radius:8px}
+.months-scroll{max-height:124px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#ffffff;padding:4px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:12px}
@@ -163,6 +177,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="num-field"><label for="birthDate">Дата рождения</label><input type="date" id="birthDate" value="1986-06-05"></div>
 <div class="num-field"><label for="calcDate">День расчёта</label><input type="date" id="calcDate" value="2026-12-23"></div>
 <div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder="" style="min-width:260px"></div>
+<div class="num-field"><label for="natalInput">Натальная карта</label><input type="text" id="natalInput" placeholder="Солнце 14°25' Близнецы; Луна 8° Овен; ..." style="min-width:430px"></div>
+<div class="num-field"><label for="eclInput">Затмения (дата, тип, градус, знак)</label><input type="text" id="eclInput" value="26.02.2017 солн 8° Водолей; 5.06.2020 лун 14° Близнецы" style="min-width:430px"></div>
 </div>
 <div class="num-result" id="extraBlock">
 <div class="num-left"><div id="extraInfo"></div></div>
@@ -204,6 +220,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="tables-divider"></div>
 <div class="years-scroll months-scroll" id="monthsScroll"></div>
 <div class="personal-footer" id="personalFooter"></div>
+</div>
+</div>
+<div class="card eclipse-card">
+<div class="card-title">Затмения</div>
+<div class="ecl-scroll" id="eclScroll">
+<table class="ecl-table" id="eclTable"><tbody></tbody></table>
 </div>
 </div>
 </div>
@@ -461,16 +483,20 @@ function renderPrognostika(){
 }
 
 function syncProgHeight(){
-  const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card');
+  const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card');
   if(!pc||!yc)return;
-  const scroll=pc.querySelector('.prog-scroll');
-  if(window.innerWidth<960||pc.offsetTop!==yc.offsetTop){pc.style.height='';if(scroll)scroll.style.maxHeight='';return}
+  const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
+  if(!sameRow){pc.style.height='';if(ec)ec.style.height='';return}
   pc.style.height=yc.offsetHeight+'px';
-  if(scroll){
-    const title=pc.querySelector('.card-title');
-    const titleH=title?title.offsetHeight+10:0;
-    scroll.style.maxHeight=Math.max(60,yc.offsetHeight-28-titleH-2)+'px';
-  }
+  if(ec)ec.style.height=yc.offsetHeight+'px';
+  const fit=(scroll,card,extra)=>{
+    if(!scroll||!card)return;
+    const t=card.querySelector('.card-title');
+    const tH=t?t.offsetHeight+10:0;
+    scroll.style.maxHeight=Math.max(60,yc.offsetHeight-extra-tH)+'px';
+  };
+  fit(pc.querySelector('.prog-scroll'),pc,46);
+  if(ec)fit(ec.querySelector('.ecl-scroll'),ec,46);
 }
 
 function updateNumerology(){
@@ -834,6 +860,114 @@ function renderYearsTable(calcStr){
   }
 }
 
+const SIGNS=[
+ {base:'овен',sym:'♈',base0:0,alt:['овен','овна','овце','овном','овцах']},
+ {base:'телец',sym:'♉',base0:30,alt:['телец','тельца','тельцу','тельцом']},
+ {base:'близнецы',sym:'♊',base0:60,alt:['близнецы','близнецов','близнецам']},
+ {base:'рак',sym:'♋',base0:90,alt:['рак','рака','раку','раком']},
+ {base:'лев',sym:'♌',base0:120,alt:['лев','льва','льву','львом']},
+ {base:'дева',sym:'♍',base0:150,alt:['дева','девы','деве','девой']},
+ {base:'весы',sym:'♎',base0:180,alt:['весы','весов','весам']},
+ {base:'скорпион',sym:'♏',base0:210,alt:['скорпион','скорпиона','скорпиону','скорпионом']},
+ {base:'стрелец',sym:'♐',base0:240,alt:['стрелец','стрельца','стрельцу','стрельцом']},
+ {base:'козерог',sym:'♑',base0:270,alt:['козерог','козерога','козерогу','козерогом']},
+ {base:'водолей',sym:'♒',base0:300,alt:['водолей','водолея','водолею','водолеем']},
+ {base:'рыбы',sym:'♓',base0:330,alt:['рыбы','рыб','рыбам']}
+];
+const ZODIAC_SYMS='♈♉♊♋♌♍♎♏♐♑♒♓';
+
+const PLANET_SYMS={
+ 'солнце':'☉','луна':'☽','меркурий':'☿','венера':'♀','марс':'♂','юпитер':'♃','сатурн':'♄','уран':'♅','нептун':'♆','плутон':'♇','лилит':'⚸','селена':'❨',
+ '☉':'☉','☾':'☽','☽':'☽','☿':'☿','♀':'♀','♂':'♂','♃':'♃','♄':'♄','♅':'♅','♆':'♆','♇':'♇'
+};
+
+function findSign(text){
+  const t=text.toLowerCase();
+  const symIdx=ZODIAC_SYMS.indexOf(t.trim());
+  if(symIdx>=0&&t.trim().length===1)return SIGNS[symIdx];
+  for(const s of SIGNS){
+    if(s.alt.some(a=>t.includes(a)))return s;
+  }
+  return null;
+}
+
+function parseNatal(text){
+  if(!text||!text.trim())return[];
+  const out=[];
+  const parts=text.split(/[;\n]+/);
+  for(const part of parts){
+    const p=part.trim();
+    if(!p)continue;
+    let sym=null;
+    for(const name of Object.keys(PLANET_SYMS)){
+      if(p.toLowerCase().includes(name)){sym=PLANET_SYMS[name];break}
+    }
+    if(!sym)continue;
+    const mDeg=p.match(/(\d{1,2})(?:[°:\s']+(\d{1,2}))?/);
+    if(!mDeg)continue;
+    const deg=Number(mDeg[1]),min=mDeg[2]?Number(mDeg[2])/60:0;
+    const sign=findSign(p);
+    if(!sign)continue;
+    out.push({sym,sign,deg:deg+min});
+  }
+  return out;
+}
+
+function parseEclipses(text){
+  if(!text||!text.trim())return[];
+  const out=[];
+  const parts=text.split(/[;\n]+/);
+  for(const part of parts){
+    const p=part.trim();
+    if(!p)continue;
+    const mDate=p.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);
+    if(!mDate)continue;
+    const solar=/сол/i.test(p);
+    const lunar=/лун/i.test(p);
+    if(!solar&&!lunar)continue;
+    const mDeg=p.match(/(\d{1,2})(?:[°:\s']+(\d{1,2}))?/);
+    if(!mDeg)continue;
+    const deg=Number(mDeg[1])+(mDeg[2]?Number(mDeg[2])/60:0);
+    const sign=findSign(p);
+    if(!sign)continue;
+    out.push({d:Number(mDate[1]),m:Number(mDate[2]),y:Number(mDate[3]),solar,deg,sign});
+  }
+  out.sort((a,b)=>(a.y-a.m/12-a.d/365)-(b.y-b.m/12-b.d/365));
+  return out;
+}
+
+const ECL_ORB=3;
+
+function renderEclipses(){
+  const tbody=document.querySelector('#eclTable tbody');
+  const host=document.getElementById('eclScroll');
+  if(!tbody||!host)return;
+  const natalInput=document.getElementById('natalInput');
+  const eclInput=document.getElementById('eclInput');
+  const natal=natalInput?parseNatal(natalInput.value):[];
+  const list=eclInput?parseEclipses(eclInput.value):[];
+  if(!list.length){
+    tbody.innerHTML=`<tr><td class="e-date ecl-empty">Вставьте список затмений</td><td class="e-info ecl-empty">—</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=list.map(e=>{
+    const typeSym=`<span class="ecl-sym">${e.solar?'☉':'☾'}</span>`;
+    const candidates=natal.filter(n=>n.sign.base===e.sign.base);
+    let best=null;
+    for(const n of candidates){
+      const diff=Math.abs(n.deg-e.deg);
+      if(diff<=ECL_ORB&&(!best||diff<best.diff))best={n,diff};
+    }
+    const planetHtml=best
+      ?`<span class="ecl-sym">${best.n.sym}</span> ${best.n.deg.toFixed(0)}°`
+      :`<span class="ecl-empty">—</span>`;
+    return `<tr>
+      <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
+      <td class="e-info">${typeSym} ${planetHtml} ${e.deg.toFixed(0)}° <span class="ecl-sym">${e.sign.sym}</span></td>
+    </tr>`;
+  }).join('');
+}
+
 function renderMatrixSvg(){
   const box=document.getElementById('matrixSvgBox');
   if(!box)return;
@@ -850,12 +984,13 @@ function updateLowerBlocks(){
   renderYearsTable(calc);
   renderPrognostika();
   renderPersonalMonths(birth,calc);
+  renderEclipses();
   renderMatrixSvg();
   requestAnimationFrame(syncProgHeight);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  ['birthDate','calcDate','fioInput','birthTime'].forEach(id=>{
+  ['birthDate','calcDate','fioInput','birthTime','natalInput','eclInput'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el)return;
     el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks()});
