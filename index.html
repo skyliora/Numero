@@ -107,6 +107,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-scroll::-webkit-scrollbar{width:10px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
+.months-scroll{margin-top:10px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#7fd3ff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15}
 .years-table td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
@@ -152,7 +153,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <tbody></tbody>
 </table>
 </div>
-<div class="years-scroll" id="monthsScroll" style="max-height:none;overflow:visible;margin-top:10px;"></div>
+<div class="years-scroll months-scroll" id="monthsScroll"></div>
 </div>
 </div>
 </div>
@@ -197,7 +198,7 @@ function calcArcansSudby(b){
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
 
 const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9.2" cy="16.4" r="4.4"/><line x1="12.3" y1="13.3" x2="19" y2="6.6"/><path d="M14.2 6.6 H19 V11.4"/></svg>`;
-const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7.8" r="4.3"/><line x1="12" y1="1" x2="12" y2="27"/><line x1="6" y1="15.4" x2="18" y2="15.4"/><line x1="6" y1="15.4" x2="6" y2="22"/><line x1="18" y1="15.4" x2="18" y2="22"/></svg>`;
+const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><g transform="translate(0,28) scale(1,-1)"><circle cx="12" cy="7.8" r="4.3"/><line x1="12" y1="1" x2="12" y2="27"/><line x1="6" y1="15.4" x2="18" y2="15.4"/><line x1="6" y1="15.4" x2="6" y2="22"/><line x1="18" y1="15.4" x2="18" y2="22"/></g></svg>`;
 const SVG_PLUTO=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6.2" r="3.6"/><path d="M6 13.6 Q12 18.8 18 13.6"/><line x1="12" y1="15.4" x2="12" y2="25.4"/><line x1="6.6" y1="20.6" x2="17.4" y2="20.6"/></svg>`;
 
 function planetCell(symbol,idx){
@@ -252,22 +253,25 @@ function renderPersonalMonths(birthStr,calcStr){
   const bp=(birthStr||'1986-06-05').split('-').map(Number);
   const bMonth=bp[1]||6,bDay=bp[2]||5;
   const cp=(calcStr||'2026-12-23').split('-').map(Number);
-  const calcYear=cp[0]||2026;
-  const pyForYear=(y)=>reduceTo9(bDay+bMonth+sumDigits(y));
-  const rows=MONTH_NAMES.map((name,i)=>{
-    const mNum=i+1;
-    const afterBirth=mNum>=bMonth;
-    const solarYear=afterBirth?calcYear:calcYear-1;
-    const pm=reduceTo9(pyForYear(solarYear)+mNum);
-    return{mNum,name,pm,active:(mNum===(cp[1]||12))};
-  });
-  host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>{
-    const isStart=(r.mNum===bMonth);
-    return`
-    <tr class="${isStart?'year-start':''} ${r.active?'active':''}">
+  const calcYear=cp[0]||2026,calcMonth=cp[1]||12;
+  const solarOf=(y,m)=>m>=bMonth?y:y-1;
+  const startSolar=solarOf(calcYear,calcMonth);
+  const from=startSolar-5,to=startSolar+5;
+  const rows=[];
+  for(let sy=from;sy<=to;sy++){
+    for(let k=0;k<12;k++){
+      const mNum=((bMonth-1+k)%12)+1;
+      const pm=reduceTo9(reduceTo9(bDay+bMonth+sumDigits(sy))+mNum);
+      rows.push({sy,mNum,name:MONTH_NAMES[mNum-1],pm,active:(sy===startSolar&&mNum===calcMonth),isStart:(mNum===bMonth)});
+    }
+  }
+  host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>`
+    <tr class="${r.isStart?'year-start':''} ${r.active?'active':''}">
       <td class="m-name">${r.name}</td>
       <td class="m-val">${r.pm}</td>
-    </tr>`;}).join('')+`</tbody></table>`;
+    </tr>`).join('')+`</tbody></table>`;
+  const activeRow=host.querySelector('tr.active');
+  if(activeRow)host.scrollTop=activeRow.offsetTop-host.clientHeight/2+activeRow.clientHeight/2;
 }
 
 function updateNumerology(){
