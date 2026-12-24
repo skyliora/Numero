@@ -16,7 +16,7 @@ html,body{margin:0;padding:0;min-height:100%;color:#eaf2ff;font-family:'Segoe UI
 .num-inputs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:12px}
 .num-field{display:flex;flex-direction:column;align-items:center;gap:4px}
 .num-field label{font-size:1.05rem;color:#ffffff;font-weight:600;text-align:center}
-input[type=text],input[type=date],input[type=number],select{background:rgba(11,32,68,.88);color:#f0f6ff;border:1px solid rgba(110,180,255,.5);border-radius:8px;padding:7px 10px;font-size:.95rem;min-width:165px;box-sizing:border-box}
+input[type=text],input[type=date],input[type=number],input[type=time],select{background:rgba(11,32,68,.88);color:#f0f6ff;border:1px solid rgba(110,180,255,.5);border-radius:8px;padding:7px 10px;font-size:.95rem;min-width:165px;box-sizing:border-box}
 input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rgba(79,195,247,.45)}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:12px;font-size:1rem;line-height:1.8}
 .num-lines{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
@@ -44,6 +44,16 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr auto;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
+
+.prog-card{padding:14px 16px}
+.prog-scroll{max-height:420px;overflow-y:auto;border-radius:8px}
+.prog-scroll::-webkit-scrollbar{width:10px}
+.prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
+.prog-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 8px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);z-index:1}
+.prog-table td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
+.prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal}
 
 .age-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .age-grid-wrap{border:3px solid rgba(145,200,255,.9);border-radius:8px;overflow:hidden;display:inline-block;margin:0 0 8px 0}
@@ -127,7 +137,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px;text-align:center;display:block;padding-left:10px}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
-.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
 </style>
 </head>
@@ -137,11 +147,23 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 <div class="card numerology-top" id="numerologyTop">
 <div class="num-inputs">
+<div class="num-field"><label for="birthTime">Время рождения</label><input type="time" id="birthTime" value="12:23"></div>
 <div class="num-field"><label for="birthDate">Дата рождения</label><input type="date" id="birthDate" value="1986-06-05"></div>
 <div class="num-field"><label for="calcDate">День расчёта</label><input type="date" id="calcDate" value="2026-12-23"></div>
 <div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder="" style="min-width:260px"></div>
 </div>
 <div class="num-result" id="extraBlock"><div id="extraInfo"></div></div>
+</div>
+
+<div class="card prog-card">
+<div class="card-title">Прогностика по тайм-кодам судьбы</div>
+<div class="prog-scroll">
+<table class="prog-table" id="progTable">
+<thead><tr><th>Год</th><th>Возраст</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="prog-tip" id="progTip"></div>
 </div>
 
 <div class="dashboard-grid">
@@ -291,6 +313,65 @@ function renderPersonalMonths(birthStr,calcStr){
   host.innerHTML=html;
   const activeRow=host.querySelector('tr.active');
   if(activeRow)host.scrollTop=activeRow.offsetTop-host.clientHeight/2+activeRow.clientHeight/2;
+}
+
+const PROG_POINTS=[
+ {t:'13:00',desc:'Час Марса — завоевательный поход: активность, напор, борьба и победы.'},
+ {t:'13:01',desc:'Перед врагами: противостояние, проверка позиций.'},
+ {t:'13:03',desc:'Враги атакуют: открытый конфликт, нужен отпор и собранность.'},
+ {t:'13:28',desc:'Разрушают личностные связи.'},
+ {t:'13:41',desc:'Враги атакуют.'},
+ {t:'13:51',desc:'Удар Сатурна: тяжёлое испытание.'},
+ {t:'18:00',desc:'Час Юпитера — мотивы и трамплины: планирование, рост, большая удача.'},
+ {t:'18:06',desc:'Начало пути, новая ступень (уточнить формулировку).'},
+ {t:'18:12',desc:'Принятие достигнутого: подводятся итоги, приходит понимание полученного.'},
+ {t:'18:18',desc:'Разочарование в достигнутом: переоценка того, что казалось важным.'},
+ {t:'18:21',desc:'Вершина (уточнить формулировку).'},
+ {t:'18:44',desc:'Большая удача и вера.'},
+ {t:'19:00',desc:'Час Солнца: энергия, ясность целей, признание, лидерство.'},
+ {t:'19:31',desc:'Врата в новое (уточнить формулировку).'},
+ {t:'20:00',desc:'Час Венеры — переоценки: влюблённость, подарки, сведение конкретных целей.'},
+ {t:'20:02',desc:'Необходимость терпеть неприятных людей.'},
+ {t:'20:05',desc:'Час Венеры.'},
+ {t:'20:08',desc:'Создание шедевров.'},
+ {t:'20:20',desc:'Сведение конкретных целей или разочарования.'},
+ {t:'20:23',desc:'Окончание контакта: завершение отношений или сотрудничества.'},
+ {t:'12:50',desc:'Час Юпитера — мотивы и трамплины: планирование, рост.'},
+ {t:'12:51',desc:'Час Юпитера.'}
+];
+
+function renderPrognostika(){
+  const tbody=document.querySelector('#progTable tbody'),tip=document.getElementById('progTip');
+  if(!tbody||!tip)return;
+  const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime');
+  const birth=(bEl&&bEl.value)||'1986-06-05';
+  const [by,bm,bd]=birth.split('-').map(Number);
+  const tm=(tEl&&tEl.value?tEl.value:'12:23').split(':').map(Number);
+  const c1b=tm[0]*60+(tm[1]||0);
+  const c2b=(bm+(c1b>=720?12:0))*60+bd;
+  const ym=by%100;
+  const c3b=Math.floor(by/100)*60+(ym>60?ym-60:ym);
+  const byAge={};
+  for(let age=0;age<=80;age++){
+    [c1b+age,c2b+age,c3b+age].forEach(c=>{
+      const key=String(Math.floor(c/60)).padStart(2,'0')+':'+String(c%60).padStart(2,'0');
+      const hit=PROG_POINTS.find(p=>p.t===key);
+      if(hit){
+        if(!byAge[age])byAge[age]=[];
+        if(!byAge[age].includes(hit.desc))byAge[age].push(hit.desc);
+      }
+    });
+  }
+  tbody.innerHTML=Object.keys(byAge).map(a=>{
+    const age=Number(a);
+    return `<tr data-desc="${byAge[age].join(' • ').replace(/"/g,'&quot;')}"><td>${by+age}</td><td>${age}</td></tr>`;
+  }).join('');
+  tbody.onmousemove=e=>{
+    const tr=e.target.closest('tr');if(!tr){tip.style.display='none';return}
+    tip.textContent=tr.dataset.desc||'';tip.style.display='block';
+    tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';
+  };
+  tbody.onmouseleave=()=>{tip.style.display='none'};
 }
 
 function updateNumerology(){
@@ -664,12 +745,13 @@ function updateLowerBlocks(){
   renderChakraTable(birth);
   renderCombinedSquares();
   renderYearsTable(calc);
+  renderPrognostika();
   renderPersonalMonths(birth,calc);
   renderMatrixSvg();
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-  ['birthDate','calcDate','fioInput'].forEach(id=>{
+  ['birthDate','calcDate','fioInput','birthTime'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el)return;
     el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks()});
