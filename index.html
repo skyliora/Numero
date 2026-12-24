@@ -44,9 +44,9 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .solar-table-v tr.active td.solar-date-cell{color:#ffffff!important}
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
-.months-table{display:inline-table;border-collapse:collapse;width:auto}
+.months-table{display:table;width:100%;border-collapse:collapse}
 .months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 14px;height:24px;box-sizing:border-box;white-space:nowrap}
-.months-table td.m-name{font-size:.86rem;color:#cfe2ff}
+.months-table td.m-name{font-size:.86rem;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table td.m-val{font-size:.86rem;font-weight:700;color:#ffffff;width:34px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ffffff;font-weight:800;font-size:.78rem;padding:0 14px;background:rgba(24,64,124,.85);letter-spacing:1px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
@@ -62,9 +62,9 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-scroll::-webkit-scrollbar{width:8px;height:0}
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.prog-table{width:auto;border-collapse:collapse;font-size:.86rem}
-.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 10px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table td{padding:0 10px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
@@ -73,8 +73,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .ecl-scroll::-webkit-scrollbar{width:8px;height:0}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.ecl-table{border-collapse:collapse;font-size:.86rem}
-.ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
+.ecl-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
 .ecl-table td.e-date{min-width:96px}
 .ecl-table td.e-info{min-width:170px;font-weight:700}
 .ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff;font-weight:400}
@@ -153,10 +153,10 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
 .months-scroll{max-height:124px;overflow-y:auto;border-radius:8px}
-.years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
+.years-table{width:100%!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:14px}
-.years-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center;vertical-align:middle}
+.years-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle}
 .years-table th:first-child,.years-table td:first-child{padding-left:14px}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
