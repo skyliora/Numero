@@ -25,7 +25,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 #birthDate,#calcDate{min-width:122px;width:122px}
 #natalInput{min-width:360px;max-width:560px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.num-left{flex:0 1 300px}
+.num-left{flex:0 1 300px;display:flex;flex-direction:column;align-items:flex-start}
 .header-blocks{display:flex;flex-direction:column;gap:0;align-items:flex-start}
 .num-lines{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .num-line{font-size:.95rem;font-weight:700;letter-spacing:.4px;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
@@ -51,15 +51,15 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ffffff;font-weight:800;font-size:.78rem;padding:0 14px;background:rgba(24,64,124,.85);letter-spacing:1px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
-.dashboard-grid{display:grid;grid-template-columns:1fr 1.25fr auto;gap:14px;align-items:start}
+.dashboard-grid{display:grid;grid-template-columns:minmax(280px,340px) auto;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
 .prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .prog-card .card-title,.eclipse-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
-.prog-scroll::-webkit-scrollbar{width:8px}
+.prog-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.prog-scroll::-webkit-scrollbar{width:8px;height:0}
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .prog-table{width:auto;border-collapse:collapse;font-size:.92rem}
@@ -69,8 +69,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
 .eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content}
-.ecl-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
-.ecl-scroll::-webkit-scrollbar{width:8px}
+.ecl-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.ecl-scroll::-webkit-scrollbar{width:8px;height:0}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .ecl-table{border-collapse:collapse;font-size:.92rem}
@@ -100,7 +100,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .ksge-split .bot-num{position:absolute;bottom:1px;left:3px;font-size:.78rem;color:#cfe2ff;line-height:1}
 .ksge-age{width:34px;height:28px;display:flex;align-items:center;justify-content:center;color:#dbeafe;font-size:.8rem;font-weight:600;border-bottom:1px solid rgba(145,200,255,.15)}
 
-.chakra-card{padding:14px 16px;overflow-x:auto;width:fit-content}
+.chakra-card{padding:14px 16px;overflow-x:auto;width:fit-content;margin-top:10px}
 .chakra-table{width:auto;min-width:250px;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
@@ -156,8 +156,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:14px}
-.years-table td{padding:0 8px 0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center;vertical-align:middle}
-.years-table th:first-child,.years-table td:first-child{padding-left:6px}
+.years-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center;vertical-align:middle}
+.years-table th:first-child,.years-table td:first-child{padding-left:14px}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;line-height:24px;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
@@ -176,10 +176,13 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="num-field"><label for="birthDate">Дата рождения</label><input type="date" id="birthDate" value="1986-06-05"></div>
 <div class="num-field"><label for="calcDate">День расчёта</label><input type="date" id="calcDate" value="2026-12-23"></div>
 <div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder="" style="min-width:220px"></div>
-<div class="num-field"><label for="natalInput">Натальная карта</label><input type="text" id="natalInput" placeholder="Солнце 14°25' Близнецы; Луна 8° Овен; ..." style="min-width:360px;max-width:560px"></div>
+<div class="num-field"><label for="natalInput">Натальная карта</label><input type="text" id="natalInput" placeholder="" style="min-width:360px;max-width:560px"></div>
 </div>
 <div class="num-result" id="extraBlock">
-<div class="num-left"><div id="extraInfo"></div></div>
+<div class="num-left">
+<div id="extraInfo"></div>
+<div class="card chakra-card"><table class="chakra-table" id="chakraTable"><tbody></tbody></table></div>
+</div>
 <div class="header-blocks">
 <div class="card age-card"><div id="ageGrid"></div></div>
 <div class="card ksge-card"><div class="ksge-grid" id="ksGeGrid"></div></div>
@@ -191,9 +194,6 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="dashboard-grid">
 <div>
 <div class="card"><div class="card-title">Матрица Судьбы</div><div class="matrix-box" id="matrixSvgBox"></div></div>
-</div>
-<div>
-<div class="card chakra-card"><table class="chakra-table" id="chakraTable"><tbody></tbody></table></div>
 </div>
 <div>
 <div class="prog-years-row">
@@ -485,8 +485,8 @@ function syncProgHeight(){
   if(!pc||!yc)return;
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';return}
-  pc.style.height=yc.offsetHeight+'px';
-  if(ec)ec.style.height=yc.offsetHeight+'px';
+  pc.style.height=Math.max(160,yc.offsetHeight-24)+'px';
+  if(ec)ec.style.height=Math.max(160,yc.offsetHeight-24)+'px';
 }
 
 function updateNumerology(){
