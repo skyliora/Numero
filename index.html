@@ -24,13 +24,14 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .pyth-line{font-size:1.12rem;font-weight:700;color:#ffd166;display:flex;gap:10px}
 
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
-.solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
+.solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap;color:#ffffff}
 .solar-table-v td.solar-planet-cell{width:38px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#0b0b0b;line-height:1.25;padding:2px 4px;overflow:visible;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
 .solar-table-v .planet-svg-wrap{display:block;margin:0 auto;width:24px;height:26px;filter:drop-shadow(-.5px 0 0 #fff) drop-shadow(.5px 0 0 #fff) drop-shadow(0 -.5px 0 #fff) drop-shadow(0 .5px 0 #fff)}
 .solar-table-v .planet-svg{display:block;margin:0 auto;width:24px;height:26px;color:#0b0b0b}
 .solar-table-v td.solar-date-cell{font-size:.96rem;color:#ffffff;padding:2px 10px}
 .solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166}
+.solar-table-v tr.active td.solar-date-cell{color:#ffffff!important}
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
 .months-table{display:inline-table;border-collapse:collapse;width:auto}
@@ -56,7 +57,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 .ksge-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .ksge-grid{display:inline-grid;grid-template-columns:34px repeat(7,34px);gap:4px;align-items:center;margin:0 auto}
-.ksge-label{color:#7fd3ff;font-weight:700;font-size:1rem;text-align:right;padding-right:4px}
+.ksge-label{color:#ffffff;font-weight:700;font-size:1rem;text-align:right;padding-right:4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .ksge-cell{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);background:rgba(22,64,128,.55);color:#ffd166;font-weight:700;font-size:.95rem;border-radius:4px;box-sizing:border-box;position:relative}
 .ksge-split{position:relative;overflow:hidden;padding:0}
 .ksge-split::after{content:'';position:absolute;inset:0;background:linear-gradient(to top right,transparent 48%,rgba(145,200,255,.85) 48%,rgba(145,200,255,.85) 52%,transparent 52%);pointer-events:none}
@@ -68,6 +69,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .chakra-table{width:auto;min-width:250px;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
+.chakra-name,.chakra-prog{text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .chakra-row{display:flex;justify-content:space-between;align-items:center;gap:18px}
 .chakra-name{text-align:left;white-space:nowrap}
 .chakra-prog{text-align:right;white-space:nowrap}
@@ -117,14 +119,14 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .tables-divider{height:2px;margin:12px 0 10px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
 .months-scroll{max-height:250px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#7fd3ff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15}
+.years-table th{color:#ffffff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
 .years-table th:first-child,.years-table td:first-child{padding-left:0}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px}
 .years-table .a-red{color:#ff5c5c;font-weight:800}
-.personal-footer{margin-top:8px;text-align:center;font-size:1.1rem;font-weight:700;color:#ffd166;letter-spacing:.4px;text-shadow:0 0 8px rgba(255,209,102,.35)}
+.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
 </style>
 </head>
