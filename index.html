@@ -26,7 +26,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap;color:#ffffff}
 .solar-table-v td.solar-planet-cell{width:46px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#0b0b0b;line-height:1.25;padding:2px 4px;overflow:visible;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
-.solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
+.solar-table-v .tall-sym{display:inline-block;transform:translateY(5px) scaleY(1.22);transform-origin:center center}
 .solar-table-v .planet-svg-wrap{display:block;margin:0 auto;width:32px;height:36px;filter:drop-shadow(-.5px 0 0 #fff) drop-shadow(.5px 0 0 #fff) drop-shadow(0 -.5px 0 #fff) drop-shadow(0 .5px 0 #fff)}
 .solar-table-v .planet-svg{display:block;margin:0 auto;width:32px;height:36px;color:#0b0b0b}
 .solar-table-v td.solar-date-cell{font-size:.96rem;color:#ffffff;padding:2px 10px}
@@ -50,7 +50,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .age-grid{display:inline-grid;grid-template-columns:repeat(5,52px)}
 .age-top-cell,.age-bot-cell{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.22);font-weight:800;font-size:1.14rem;background:rgba(22,64,128,.55);box-sizing:border-box}
 .age-top-cell{color:#4fc3f7;border-bottom:1px solid rgba(145,200,255,.2)}
-.age-bot-cell{color:#c0392b;border-top:none;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
+.age-bot-cell{color:#ff1a1a;border-top:none;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .age-top-cell:not(:first-child),.age-bot-cell:not(:first-child){border-left:none}
 .age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0}
 .age-diag-svg{display:block;width:260px;height:82px;overflow:visible}
@@ -209,20 +209,19 @@ function calcArcansSudby(b){
 
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
 
-const SVG_MERCURY=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 10 Q9.5 4 16 4 Q22.5 4 22.5 10"/><circle cx="16" cy="15.5" r="5.6"/><line x1="16" y1="21.1" x2="16" y2="33.5"/><line x1="10.8" y1="29" x2="21.2" y2="29"/></svg>`;
+const SVG_MERCURY=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7.5 11 Q7.5 4 13 5.5 Q16 6.5 16 9"/><path d="M24.5 11 Q24.5 4 19 5.5 Q16 6.5 16 9"/><circle cx="16" cy="16.5" r="6"/><line x1="16" y1="22.5" x2="16" y2="34.5"/><line x1="10.5" y1="30" x2="21.5" y2="30"/></svg>`;
 const SVG_VENUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="16" cy="12.4" r="6.2"/><line x1="16" y1="18.6" x2="16" y2="30"/><line x1="11.5" y1="26" x2="20.5" y2="26"/></svg>`;
 const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="22.6" r="6.4"/><line x1="17.4" y1="18.2" x2="26.5" y2="9.1"/><path d="M20.5 9.1 H26.5 V15.1"/></svg>`;
-const SVG_JUPITER=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4.5 Q3.5 10 7.5 14.5 Q11.5 19 19.5 19.5"/><line x1="19.5" y1="3.5" x2="19.5" y2="33"/><line x1="12.5" y1="27.5" x2="27.5" y2="27.5"/></svg>`;
-const SVG_SATURN=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11.5 10.5 Q11.5 5 17 5 Q22.5 5 22.5 10.5 L22.5 14.5"/><line x1="11.5" y1="4" x2="11.5" y2="31"/><line x1="7" y1="19.5" x2="26" y2="19.5"/></svg>`;
+const SVG_JUPITER=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4.5 Q4.5 6.5 7 11.5 Q9.5 16.5 17 18.5 Q20 19.3 20 20"/><line x1="20" y1="3.5" x2="20" y2="33.5"/><line x1="13" y1="26.5" x2="27.5" y2="26.5"/></svg>`;
 const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><g transform="translate(0,36) scale(1,-1)"><circle cx="16" cy="10.8" r="5.2"/><line x1="16" y1="1.5" x2="16" y2="32.5"/><line x1="8" y1="19.4" x2="24" y2="19.4"/><line x1="8" y1="19.4" x2="8" y2="27"/><line x1="24" y1="19.4" x2="24" y2="27"/></g></svg>`;
-const SVG_NEPTUNE=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 4 L8 13 Q8 20 16 20 Q24 20 24 13 L24 4"/><line x1="16" y1="20" x2="16" y2="34.5"/><line x1="9.5" y1="30.5" x2="22.5" y2="30.5"/></svg>`;
+const SVG_NEPTUNE=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 3.5 L6.5 13 Q6.5 20.5 16 20.5 Q25.5 20.5 25.5 13 L25.5 3.5"/><line x1="16" y1="20.5" x2="16" y2="35.5"/><line x1="9.5" y1="31.5" x2="22.5" y2="31.5"/></svg>`;
 
 function planetCell(symbol,idx){
   if(symbol==='☿')return `<span class="planet-svg-wrap">${SVG_MERCURY}</span>`;
   if(symbol==='♀')return `<span class="planet-svg-wrap">${SVG_VENUS}</span>`;
   if(symbol==='♂')return `<span class="planet-svg-wrap">${SVG_MARS}</span>`;
   if(symbol==='♃')return `<span class="planet-svg-wrap">${SVG_JUPITER}</span>`;
-  if(symbol==='♄')return `<span class="planet-svg-wrap">${SVG_SATURN}</span>`;
+  if(symbol==='♄')return `<span class="tall-sym">♄</span>`;
   if(symbol==='♅')return `<span class="planet-svg-wrap">${SVG_URANUS}</span>`;
   if(symbol==='♆')return `<span class="planet-svg-wrap">${SVG_NEPTUNE}</span>`;
   return idx>=3?`<span class="tall-sym">${symbol}</span>`:symbol;
@@ -349,8 +348,8 @@ function renderAgeLayout(){
   let svgLines='';
   labels.forEach((l,i)=>{
     const x=(i+1)*52;
-    svgLines+=`<line x1="${x}" y1="0" x2="${x-32}" y2="54" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
-    svgLines+=`<text x="${x-24}" y="40" dy="-5" fill="#eaf2ff" font-size="12.5" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-24} 40)">${l}</text>`;
+    svgLines+=`<line x1="${x}" y1="0" x2="${x-46}" y2="46" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
+    svgLines+=`<text x="${x-32}" y="34" fill="#eaf2ff" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-32} 34)">${l}</text>`;
   });
   svgLines+=`<text x="234" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
 
@@ -680,3 +679,4 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </body>
+</html>
