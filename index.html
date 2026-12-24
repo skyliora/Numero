@@ -67,7 +67,6 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table{width:auto;border-collapse:collapse;font-size:.86rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-table tr.active td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .prog-table tr.active td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .prog-table tr.active td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
@@ -575,9 +574,9 @@ function renderAgeLayout(){
   labels.forEach((l,i)=>{
     const x=(i+1)*52;
     svgLines+=`<line x1="${x}" y1="0" x2="${x-46}" y2="46" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
-    svgLines+=`<text x="${x-37}" y="31" fill="#eaf2ff" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-37} 31)">${l}</text>`;
+    svgLines+=`<text x="${x-39}" y="32" fill="#eaf2ff" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-39} 32)">${l}</text>`;
   });
-  svgLines+=`<text x="234" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
+  svgLines+=`<path d="M 221 34 C 221 23 233 23 241 34 C 249 45 261 45 261 34 C 261 23 249 23 241 34 C 233 45 221 45 221 34 Z" fill="none" stroke="#eaf2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   const cellsFor=(top,bot,extraLabel)=>{
     let h='<div class="age-grid-wrap"><div class="age-grid">';
