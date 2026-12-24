@@ -23,8 +23,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
 #birthTime{min-width:80px;width:80px;padding:7px 2px}
 #birthDate,#calcDate{min-width:116px;width:116px;padding:7px 3px}
-#fioInput{min-width:220px;width:220px}
-#natalInput{min-width:380px;width:380px}
+#fioInput,#natalInput{min-width:260px;width:260px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .num-left{flex:0 1 300px;display:flex;flex-direction:column;align-items:flex-start}
 .header-blocks{display:flex;flex-direction:column;gap:0;align-items:flex-start}
@@ -45,11 +44,11 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .solar-table-v tr.active td.solar-date-cell{color:#ffffff!important}
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
-.months-table{display:inline-table;border-collapse:collapse;width:auto}
-.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 14px;height:24px;box-sizing:border-box;white-space:nowrap}
+.months-table{display:table;width:100%;border-collapse:collapse;table-layout:fixed}
+.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;white-space:nowrap}
 .months-table td.m-name{font-size:.86rem;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.months-table td.m-val{font-size:.86rem;font-weight:700;color:#ffffff;width:34px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ffffff;font-weight:800;font-size:.78rem;padding:0 14px;background:rgba(24,64,124,.85);letter-spacing:1px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.months-table td.m-val{font-size:.86rem;font-weight:700;color:#ffffff;width:40px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.months-table tr.year-sep td{border-top:2px solid #ff9f43;color:#ffffff;font-weight:800;font-size:.78rem;padding:0 6px;background:rgba(24,64,124,.85);letter-spacing:1px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table tr.active td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .months-table tr.active td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .months-table tr.active td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
@@ -67,7 +66,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .prog-table{width:auto;border-collapse:collapse;font-size:.86rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-table tr.active td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .prog-table tr.active td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
@@ -153,25 +152,25 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 
 .years-card{width:fit-content;height:fit-content;overflow:hidden}
 .years-block{display:inline-block;margin-left:16px}
-.years-scroll{max-height:166px;width:fit-content;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.years-scroll{max-height:166px;width:192px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:124px;width:fit-content;overflow-y:auto;overflow-x:hidden;border-radius:8px}
+.months-scroll{max-height:124px;width:192px;overflow-y:auto;overflow-x:hidden;border-radius:8px}
 .months-scroll::-webkit-scrollbar{width:8px}
 .months-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .months-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.years-table th.arc-col{padding-left:14px}
-.years-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle}
-.years-table th:first-child,.years-table td:first-child{padding-left:14px}
+.years-table{width:100%!important;min-width:0;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+.years-table th{color:#ffffff;padding:4px 6px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table th.arc-col{padding-left:6px}
+.years-table td{padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle;overflow:hidden}
+.years-table th:first-child,.years-table td:first-child{padding-left:10px}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .years-table tr.active-row td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table tr.active-row td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;line-height:24px;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
