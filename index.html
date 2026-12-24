@@ -227,15 +227,15 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 </div>
 <div class="card years-card">
 <div class="years-block">
-<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:80px"></colgroup><tr><th colspan="2">Личный год</th><th class="th-arc">Аркан</th></tr></table>
+<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:48px"><col style="width:70px"></colgroup><tr><th colspan="2">Личный год</th><th class="th-arc">Аркан</th></tr></table>
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<colgroup><col style="width:76px"><col style="width:38px"><col style="width:80px"></colgroup>
+<colgroup><col style="width:76px"><col style="width:48px"><col style="width:70px"></colgroup>
 <tbody></tbody>
 </table>
 </div>
 <div class="tables-divider"></div>
-<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:80px"></colgroup><tr><th colspan="2">Личный месяц</th><th class="th-arc">Аркан</th></tr></table>
+<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:48px"><col style="width:70px"></colgroup><tr><th colspan="2">Личный месяц</th><th class="th-arc">Аркан</th></tr></table>
 <div class="years-scroll months-scroll" id="monthsScroll"></div>
 <div class="personal-footer" id="personalFooter"></div>
 </div>
@@ -378,7 +378,7 @@ function renderPersonalMonths(birthStr,calcStr){
   const startSolar=solarOf(calcYear,calcMonth);
   const from=bYear,to=startSolar+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
-  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:80px"></colgroup><tbody>';
+  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
     for(let k=0;k<12;k++){
