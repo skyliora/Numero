@@ -25,12 +25,12 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
-.solar-table-v td.solar-planet-cell{width:38px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#0b0b0b;line-height:1.25;padding:2px 4px;overflow:visible;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 -1px 0 #fff,0 1px 0 #fff,-1px 0 0 #fff,1px 0 0 #fff}
+.solar-table-v td.solar-planet-cell{width:38px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#0b0b0b;line-height:1.25;padding:2px 4px;overflow:visible;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
-.solar-table-v .planet-svg-wrap{display:block;margin:0 auto;width:24px;height:26px;filter:drop-shadow(-1px 0 0 #fff) drop-shadow(1px 0 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 1px 0 #fff)}
+.solar-table-v .planet-svg-wrap{display:block;margin:0 auto;width:24px;height:26px;filter:drop-shadow(-.5px 0 0 #fff) drop-shadow(.5px 0 0 #fff) drop-shadow(0 -.5px 0 #fff) drop-shadow(0 .5px 0 #fff)}
 .solar-table-v .planet-svg{display:block;margin:0 auto;width:24px;height:26px;color:#0b0b0b}
-.solar-table-v td.solar-date-cell{font-size:.96rem;color:#cfe2ff;padding:2px 10px}
-.solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#0b0b0b!important}
+.solar-table-v td.solar-date-cell{font-size:.96rem;color:#ffffff;padding:2px 10px}
+.solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166}
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
 .months-table{display:inline-table;border-collapse:collapse;width:auto}
@@ -323,10 +323,16 @@ function renderAgeLayout(){
   const [by,bm,bd]=birth.split('-').map(Number);
   const gArc=reduceArc(sumDigits(by)),gDig=reduceTo9(sumDigits(by));
 
-  const arcTop=[bd+bm,bd+gArc,(bd+bm)+(bd+gArc),bm+gArc,(bd+bm)+(bd+gArc)+(bm+gArc)].map(reduceArc);
-  const arcBot=[Math.abs(bd-bm),Math.abs(bd-gArc),Math.abs(Math.abs(bd-gArc)-Math.abs(bd-bm)),Math.abs(bm-gArc),[Math.abs(bd-bm),Math.abs(bd-gArc),Math.abs(Math.abs(bd-gArc)-Math.abs(bd-bm)),Math.abs(bm-gArc)].reduce((a,b)=>a+b,0)].map(v=>v>22?v-22:v);
-  const digTop=[reduceTo9(bd+bm),reduceTo9(bd+gDig),reduceTo9((bd+bm)+(bd+gDig)),reduceTo9(bm+gDig),reduceTo9((bd+bm)+(bd+gDig)+(bm+gDig))];
-  const digBot=[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig),[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig)].reduce((a,b)=>a+b,0)].map(v=>v>9?reduceTo9(v):v);
+  const arcTop=[bd+bm,bd+gArc,(bd+bm)+(bd+gArc),bm+gArc].map(reduceArc);
+  arcTop.push(reduceArc(arcTop[0]+arcTop[1]+arcTop[2]+arcTop[3]));
+  const arcBot=[Math.abs(bd-bm),Math.abs(bd-gArc),Math.abs(Math.abs(bd-gArc)-Math.abs(bd-bm)),Math.abs(bm-gArc)];
+  const arcBotRest=arcBot[0]+arcBot[1]+arcBot[2]+arcBot[3];
+  arcBot.push(arcBotRest>22?arcBotRest-22:arcBotRest);
+  const digTop=[reduceTo9(bd+bm),reduceTo9(bd+gDig),reduceTo9((bd+bm)+(bd+gDig)),reduceTo9(bm+gDig)];
+  digTop.push(reduceTo9(digTop[0]+digTop[1]+digTop[2]+digTop[3]));
+  const digBot=[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig)];
+  const digBotRest=digBot[0]+digBot[1]+digBot[2]+digBot[3];
+  digBot.push(digBotRest>9?reduceTo9(digBotRest):digBotRest);
 
   const labels=['до 28','28–36','37–45','46+'];
   let svgLines='';
