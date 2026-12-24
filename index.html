@@ -151,12 +151,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 
 .years-card{width:fit-content;height:fit-content;overflow:hidden}
 .years-block{display:inline-block;margin-left:16px}
-.years-scroll{max-height:166px;width:192px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.years-scroll{max-height:166px;width:200px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:124px;width:192px;overflow-y:auto;overflow-x:hidden;border-radius:8px}
+.months-scroll{max-height:124px;width:200px;overflow-y:auto;overflow-x:hidden;border-radius:8px}
 .months-scroll::-webkit-scrollbar{width:8px}
 .months-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .months-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -575,7 +575,7 @@ function renderAgeLayout(){
     svgLines+=`<line x1="${x}" y1="0" x2="${x-46}" y2="46" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
     svgLines+=`<text x="${x-39}" y="32" fill="#eaf2ff" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-39} 32)">${l}</text>`;
   });
-  svgLines+=`<path d="M 234 34 C 228 27.8 221 27.8 221 34 C 221 40.2 228 40.2 234 34 C 240 27.8 247 27.8 247 34 C 247 40.2 240 40.2 234 34 Z" fill="none" stroke="#eaf2ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svgLines+=`<path d="M 234 30 C 228.6 24.4 222.3 24.4 222.3 30 C 222.3 35.6 228.6 35.6 234 30 C 239.4 24.4 245.7 24.4 245.7 30 C 245.7 35.6 239.4 35.6 234 30 Z" fill="none" stroke="#eaf2ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   const cellsFor=(top,bot,extraLabel)=>{
     let h='<div class="age-grid-wrap"><div class="age-grid">';
