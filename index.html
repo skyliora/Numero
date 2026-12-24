@@ -83,10 +83,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .ecl-table{width:auto;border-collapse:collapse;font-size:.86rem}
-.ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
-.ecl-table td.e-date{min-width:96px}
-.ecl-table td.e-info{min-width:170px;font-weight:700}
-.ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff;font-weight:400}
+.ecl-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
+.ecl-table td.e-date{min-width:64px}
+.ecl-table td.e-info{min-width:113px;font-weight:700;border-left:1px solid rgba(125,185,255,.55)}
+.ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.03rem;font-weight:400}
+.ecl-sym.ecl-planet{color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
+.ecl-sym.ecl-white{color:#ffffff;text-shadow:none}
 .ecl-empty{color:#cfe2ff;font-weight:400;white-space:normal}
 .ecl-table tr.ecl-hit td{background:rgba(255,209,102,.28);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166;font-weight:700}
 .ecl-bday{color:#ffd166;font-weight:700;font-size:.78rem;white-space:nowrap}
@@ -1048,8 +1050,8 @@ function renderEclipses(){
     if(!matchedPlanet&&!bdayHit)continue;
     const esign=SIGNS[e.s];
     const eclSym=e.t==='S'?'☉':'☾';
-    const bdayCell=bdayHit?`<div class="ecl-bday">${eclSym} День рождения</div>`:'';
-    const infoHtml=(matchedPlanet?`<span class="ecl-sym">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym">${esign.sym}</span> `:'')+`<span class="ecl-sym">${eclSym}</span>${bdayCell}`;
+    const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:'';
+    const infoHtml=(matchedPlanet?`<span class="ecl-sym ecl-planet">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym ecl-white">${esign.sym}</span> `:'')+`<span class="ecl-sym ecl-white">${eclSym}</span>${bdayCell}`;
     rows.push(`<tr class="${matchedPlanet?'ecl-hit':''}">
       <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
       <td class="e-info">${infoHtml}</td>
