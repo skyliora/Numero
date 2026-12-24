@@ -63,22 +63,20 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .prog-table{width:auto;border-collapse:collapse;font-size:.92rem}
-.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-table td{padding:0 14px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
-.eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content;min-width:300px}
+.eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content;min-width:230px}
 .ecl-scroll{min-height:0;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .ecl-scroll::-webkit-scrollbar{width:8px}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.ecl-table{border-collapse:collapse;font-size:.88rem;min-width:260px}
-.ecl-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;white-space:nowrap;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.ecl-table td{padding:2px 8px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
-.ecl-table .e-pcol{width:44px}
-.ecl-table .e-ncol{width:64px}
-.ecl-table .e-scol,.ecl-table .e-lcol{min-width:86px}
+.ecl-table{border-collapse:collapse;font-size:.92rem}
+.ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
+.ecl-table td.e-date{min-width:96px}
+.ecl-table td.e-info{min-width:150px;font-weight:700}
 .ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff;font-weight:400}
 .ecl-empty{color:#cfe2ff;font-weight:400;white-space:normal}
 
@@ -156,13 +154,13 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
 .months-scroll{max-height:124px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#ffffff;padding:4px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table th{color:#ffffff;padding:4px 6px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:12px}
-.years-table td{padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.years-table td{padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center}
 .years-table th:first-child,.years-table td:first-child{padding-left:0}
-.years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166}
+.years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;text-align:center;display:block;padding-left:10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
@@ -225,10 +223,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="card eclipse-card">
 <div class="card-title">Затмения</div>
 <div class="ecl-scroll" id="eclScroll">
-<table class="ecl-table" id="eclTable">
-<thead><tr><th>Планета</th><th>Градус</th><th>Солн.</th><th>Лун.</th></tr></thead>
-<tbody></tbody>
-</table>
+<table class="ecl-table" id="eclTable"><tbody></tbody></table>
 </div>
 </div>
 </div>
@@ -498,7 +493,7 @@ function syncProgHeight(){
     const tH=t?t.offsetHeight+10:0;
     scroll.style.maxHeight=Math.max(60,yc.offsetHeight-extra-tH)+'px';
   };
-  fit(pc.querySelector('.prog-scroll'),pc,64);
+  fit(pc.querySelector('.prog-scroll'),pc,80);
   if(ec)fit(ec.querySelector('.ecl-scroll'),ec,46);
 }
 
@@ -878,10 +873,9 @@ const SIGNS=[
  {base:'рыбы',sym:'♓',alt:['рыбы','рыб','рыбам']}
 ];
 const ZODIAC_SYMS='♈♉♊♋♌♍♎♏♐♑♒♓';
-const SIGN_NAMES=['Овен','Телец','Близнецы','Рак','Лев','Дева','Весы','Скорпион','Стрелец','Козерог','Водолей','Рыбы'];
 
 const PLANET_SYMS={
- 'солнце':'☉','луна':'☽','меркурий':'☿','венера':'♀','марс':'♂','юпитер':'♃','сатурн':'♄','уран':'♅','нептун':'♆','плутон':'♇','лилит':'⚸','селена':'❨',
+ 'солнце':'☉','луна':'☽','меркурий':'☿','венера':'♀','марс':'♂','юпитер':'♃','сатурн':'♄','уран':'♅','нептун':'♆','плутон':'♇','лилит':'⚸',
  '☉':'☉','☾':'☽','☽':'☽','☿':'☿','♀':'♀','♂':'♂','♃':'♃','♄':'♄','♅':'♅','♆':'♆','♇':'♇'
 };
 
@@ -960,7 +954,10 @@ const ECLIPSE_DB=[
  {d:31,m:12,y:2028,t:'L',deg:11,s:3},
  {d:14,m:1,y:2029,t:'S',deg:25,s:9},
  {d:12,m:6,y:2029,t:'S',deg:21,s:2},
- {d:26,m:6,y:2029,t:'L',deg:5,s:9}
+ {d:26,m:6,y:2029,t:'L',deg:5,s:9},
+ {d:21,m:6,y:2020,t:'S',deg:0,s:3},
+ {d:5,m:6,y:2020,t:'L',deg:15,s:2},
+ {d:26,m:2,y:2017,t:'S',deg:8,s:10}
 ];
 
 function eclLong(e){return e.s*30+e.deg}
@@ -972,21 +969,24 @@ function renderEclipses(){
   const natalInput=document.getElementById('natalInput');
   const natal=natalInput?parseNatal(natalInput.value):[];
   if(!natal.length){
-    tbody.innerHTML=`<tr><td colspan="4" class="ecl-empty">Введите натальную карту сверху — таблица заполнится</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="2" class="ecl-empty">Введите натальную карту сверху — таблица заполнится</td></tr>`;
     return;
   }
-  tbody.innerHTML=natal.map(n=>{
-    const nLong=n.signIdx*30+n.deg;
-    const solar=ECLIPSE_DB.filter(e=>e.t==='S'&&angDiff(eclLong(e),nLong)<=ECL_ORB);
-    const lunar=ECLIPSE_DB.filter(e=>e.t==='L'&&angDiff(eclLong(e),nLong)<=ECL_ORB);
-    const fmt=e=>`${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}`;
-    return `<tr>
-      <td class="e-pcol"><span class="ecl-sym">${n.sym}</span></td>
-      <td class="e-ncol">${Math.floor(n.deg)}° <span class="ecl-sym">${n.sign.sym}</span></td>
-      <td class="e-scol">${solar.length?solar.map(fmt).join('<br>'):'—'}</td>
-      <td class="e-lcol">${lunar.length?lunar.map(fmt).join('<br>'):'—'}</td>
-    </tr>`;
-  }).join('');
+  const rows=[];
+  for(const e of ECLIPSE_DB){
+    const eL=eclLong(e);
+    for(const n of natal){
+      const nLong=n.signIdx*30+n.deg;
+      if(angDiff(eL,nLong)<=ECL_ORB){
+        rows.push(`<tr>
+          <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
+          <td class="e-info"><span class="ecl-sym">${n.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym">${e.sign.sym}</span> <span class="ecl-sym">${e.solar?'☉':'☾'}</span></td>
+        </tr>`);
+        break;
+      }
+    }
+  }
+  tbody.innerHTML=rows.length?rows.join(''):`<tr><td colspan="2" class="ecl-empty">Пересечений в орбисе 3° не найдено</td></tr>`;
 }
 
 function renderMatrixSvg(){
