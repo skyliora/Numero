@@ -49,7 +49,8 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .prog-scroll{max-height:420px;overflow-y:auto;border-radius:8px}
 .prog-scroll::-webkit-scrollbar{width:10px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.prog-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.prog-card{width:fit-content}
+.prog-table{width:auto;border-collapse:collapse;font-size:.92rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 8px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);z-index:1}
 .prog-table td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
@@ -143,7 +144,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 </head>
 <body>
 <div class="container">
-<div class="page-title">Комплексный анализ и прогностика</div>
+<div class="card-title">Тайм-коды судьбы</div>
 
 <div class="card numerology-top" id="numerologyTop">
 <div class="num-inputs">
@@ -656,8 +657,10 @@ function renderCombinedSquares(){
     let y=tr.top-wr.top-tip.offsetHeight-6;
     if(y<0)y=tr.top-wr.top+tr.height+6;
     x=Math.max(0,Math.min(x,wr.clientWidth-tip.offsetWidth));
-    tip.style.left=x+'px';
-    tip.style.top=y+'px';
+     let x=e.clientX+10,y=e.clientY+12;
+    if(x+tip.offsetWidth>window.innerWidth-8)x=e.clientX-tip.offsetWidth-10;
+    if(y+tip.offsetHeight>window.innerHeight-8)y=e.clientY-tip.offsetHeight-10;
+    tip.style.left=x+'px';tip.style.top=y+'px';
   }
   function hideTip(){
     cellEls.forEach(x=>x.classList.remove('hi-strong','hi-weak'));
