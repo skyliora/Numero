@@ -27,8 +27,16 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
 .solar-table-v td.solar-planet-cell{width:38px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px;overflow:visible}
 .solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
+.solar-table-v .planet-svg{display:block;margin:0 auto;width:24px;height:26px;color:#7fe6ff;filter:drop-shadow(0 0 3px rgba(108,227,255,.55))}
 .solar-table-v td.solar-date-cell{font-size:.96rem;color:#cfe2ff;padding:2px 10px}
 .solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
+.solar-table-v tr.active .planet-svg{color:#ffd166;filter:drop-shadow(0 0 3px rgba(255,209,102,.5))}
+
+.months-table{display:inline-table;border-collapse:collapse;margin-top:12px}
+.months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:3px 12px;white-space:nowrap}
+.months-table td.m-name{font-size:.95rem;color:#cfe2ff}
+.months-table td.m-val{font-size:1.05rem;font-weight:700;color:#ffd166;width:34px}
+.months-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr 1.05fr;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
@@ -93,7 +101,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .cg-center-bl{box-shadow:inset 2px -2px 0 0 #22d3ee}
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #22d3ee}
 
-.years-scroll{max-height:250px;overflow-y:auto;padding-right:6px;border-radius:8px}
+.years-scroll{max-height:250px;overflow-y:auto;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:10px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -141,6 +149,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 </table>
 </div>
 <div class="personal-footer" id="personalFooter"></div>
+<div class="months-scroll" id="monthsScroll"></div>
 </div>
 </div>
 </div>
@@ -182,6 +191,18 @@ function calcArcansSudby(b){
 }
 
 const SOLAR_PLANETS=['☿','♀','♂','♃','♄','♅','♆'];
+
+const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9.2" cy="16.4" r="4.4"/><line x1="12.3" y1="13.3" x2="19" y2="6.6"/><path d="M14.2 6.6 H19 V11.4"/></svg>`;
+const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="9.4" r="4.3"/><line x1="12" y1="2.6" x2="12" y2="25.4"/><line x1="6" y1="17.4" x2="18" y2="17.4"/><line x1="6" y1="17.4" x2="6" y2="25.4"/><line x1="18" y1="17.4" x2="18" y2="25.4"/></svg>`;
+const SVG_PLUTO=`<svg class="planet-svg" viewBox="0 0 24 28" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="6.2" r="3.6"/><path d="M6 13.6 Q12 18.8 18 13.6"/><line x1="12" y1="15.4" x2="12" y2="25.4"/><line x1="6.6" y1="20.6" x2="17.4" y2="20.6"/></svg>`;
+
+function planetCell(symbol,idx){
+  if(symbol==='♂')return SVG_MARS;
+  if(symbol==='♅')return SVG_URANUS;
+  if(symbol==='♇')return SVG_PLUTO;
+  return idx>=3?`<span class="tall-sym">${symbol}</span>`:symbol;
+}
+
 function addDays(d,n){const r=new Date(d.getTime());r.setDate(r.getDate()+n);return r}
 function fmtDDMM(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')}
 function hasFeb29(s,e){for(let y=s.getFullYear();y<=e.getFullYear();y++){const f=new Date(y,1,29);if(f.getMonth()===1&&f>=s&&f<=e)return true}return false}
@@ -212,11 +233,37 @@ function renderSolarVertical(day,month,targetDate){
   if(targetDate)activeIdx=periods.findIndex(p=>now>=p.start&&now<=p.end);
   const rows=periods.map((p,idx)=>`
     <tr class="${idx===activeIdx?'active':''}">
-      <td class="solar-planet-cell">${idx>=3?`<span class="tall-sym">${p.symbol}</span>`:p.symbol}</td>
+      <td class="solar-planet-cell">${planetCell(p.symbol,idx)}</td>
       <td class="solar-date-cell">${fmtDDMM(p.start)}–${fmtDDMM(p.end)}</td>
     </tr>
   `).join('');
   return `<table class="solar-table-v"><tbody>${rows}</tbody></table>`;
+}
+
+const MONTH_NAMES=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+
+function renderPersonalMonths(birthStr,calcStr){
+  const host=document.getElementById('monthsScroll');
+  if(!host)return;
+  const bp=(birthStr||'1986-06-05').split('-').map(Number);
+  const bMonth=bp[1]||6,bDay=bp[2]||5;
+  const cp=(calcStr||'2026-12-23').split('-').map(Number);
+  const calcYear=cp[0]||2026;
+  const yCur=sumDigits(calcYear);
+  const yPrev=sumDigits(calcYear-1);
+  const rows=MONTH_NAMES.map((name,i)=>{
+    const mNum=i+1;
+    const yearForMonth=mNum>=bMonth?calcYear:calcYear-1;
+    const ySum=mNum>=bMonth?yCur:yPrev;
+    const pm=reduceTo9(ySum+mNum);
+    const active=(mNum===(cp[1]||12));
+    return{mNum,name,pm,yearForMonth,active};
+  });
+  host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>`
+    <tr class="${r.active?'active':''}">
+      <td class="m-name">${r.name}</td>
+      <td class="m-val">${r.pm}</td>
+    </tr>`).join('')+`</tbody></table>`;
 }
 
 function updateNumerology(){
@@ -506,12 +553,10 @@ function renderYearsTable(calcStr){
 
   const calcDateStr=calcStr||'2026-12-23';
   const cParts=calcDateStr.split('-').map(Number);
-  const cMonth=cParts[1]||12,cDay=cParts[2]||23;
-  const calcYearNum=cParts[0]||2026;
-  const pyCalc=reduceTo9(sumDigits(calcYearNum)+bDay+bMonth);
-  const personalMonth=reduceTo9(pyCalc+cMonth);
-  const personalDay=reduceTo9(personalMonth+cDay);
-  if(footer)footer.textContent=`Личный месяц ${personalMonth} · Личный день ${personalDay}`;
+  const cDay=cParts[2]||23;
+  const pyCalc=reduceTo9(sumDigits(cParts[0]||2026)+bDay+bMonth);
+  const personalDay=reduceTo9(pyCalc+cDay);
+  if(footer)footer.textContent=`Личный день ${personalDay}`;
 
   if(scrollBox){
     const activeRow=tbody.querySelector('.active-row');
@@ -533,6 +578,7 @@ function updateLowerBlocks(){
   renderChakraTable(birth);
   renderCombinedSquares();
   renderYearsTable(calc);
+  renderPersonalMonths(birth,calc);
   renderMatrixSvg();
 }
 
