@@ -42,15 +42,17 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .dashboard-grid{display:grid;grid-template-columns:1.1fr 1.25fr auto;gap:14px;align-items:start}
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
+
 .age-card{padding:14px 16px;overflow-x:auto;width:fit-content}
-.age-layout{display:flex;justify-content:center}
-.age-grid{display:inline-grid;grid-template-columns:repeat(5,88px);margin:0 auto}
+.age-grid-wrap{border:3px solid rgba(145,200,255,.9);border-radius:8px;overflow:hidden;display:inline-block}
+.age-grid{display:inline-grid;grid-template-columns:repeat(5,88px)}
 .age-top-cell,.age-bot-cell{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.55);font-weight:700;font-size:1.08rem;background:rgba(22,64,128,.55);box-sizing:border-box}
 .age-top-cell{color:#4fc3f7;border-bottom:1px solid rgba(145,200,255,.35)}
 .age-bot-cell{color:#ff6b6b;border-top:none}
 .age-top-cell:not(:first-child),.age-bot-cell:not(:first-child){border-left:none}
-.age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0;margin-top:-1px}
-.age-diag-svg{display:block;width:440px;height:82px;overflow:visible;margin-top:0}
+.age-sep{height:0;border:none;border-top:3px solid rgba(145,200,255,.9);grid-column:1 / -1;margin:0;padding:0}
+.age-label-row{grid-column:1 / -1;height:82px;position:relative;overflow:visible;line-height:0}
+.age-diag-svg{display:block;width:440px;height:82px;overflow:visible}
 
 .ksge-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .ksge-grid{display:inline-grid;grid-template-columns:34px repeat(7,34px);gap:4px;align-items:center;margin:0 auto}
@@ -77,11 +79,13 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
 
-.combined-wrap{display:flex;justify-content:center;padding:6px 0}
+.combined-wrap{display:flex;justify-content:center;padding:6px 0;position:relative}
 .combined-grid{display:grid;grid-template-columns:repeat(6,44px);grid-template-rows:repeat(6,44px);background:rgba(10,32,70,.45);border-radius:8px;overflow:hidden}
-.cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:1px;box-sizing:border-box;background:rgba(18,52,104,.45);overflow:hidden}
+.cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:1px;box-sizing:border-box;background:rgba(18,52,104,.45);overflow:hidden;position:relative;transition:box-shadow .15s}
 .cg-cell .st{font-size:.66rem;color:#cfe2ff;line-height:1}
 .cg-cell .sb{font-size:.78rem;color:#eaf2ff;line-height:1}
+.cg-cell.hi-strong{box-shadow:inset 0 0 0 3px #ffd166;z-index:2}
+.cg-cell.hi-weak{box-shadow:inset 0 0 0 2px rgba(255,209,102,.45);z-index:1}
 .cg-tl-top{border-top:2px solid #ff9f43}
 .cg-tl-left{border-left:2px solid #ff9f43}
 .cg-tl-bottom{border-bottom:2px solid #ff9f43}
@@ -102,6 +106,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .cg-center-tr{box-shadow:inset -2px 2px 0 0 #22d3ee}
 .cg-center-bl{box-shadow:inset 2px -2px 0 0 #22d3ee}
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #22d3ee}
+.vector-tip{position:absolute;pointer-events:none;background:rgba(12,36,80,.96);border:1px solid #ffd166;color:#ffd166;font-weight:700;font-size:.85rem;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:50;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 
 .years-card{width:fit-content}
 .years-block{display:inline-block}
@@ -137,13 +142,13 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 <div class="dashboard-grid">
 <div>
-<div class="card age-card"><div class="age-layout" id="ageLayout"></div></div>
+<div class="card age-card"><div class="age-grid-wrap"><div class="age-grid" id="ageGrid"></div></div></div>
 <div class="card ksge-card"><div class="ksge-grid" id="ksGeGrid"></div></div>
 <div class="card"><div class="card-title">Матрица Судьбы</div><div class="matrix-box" id="matrixSvgBox"></div></div>
 </div>
 <div>
 <div class="card chakra-card"><table class="chakra-table" id="chakraTable"><tbody></tbody></table></div>
-<div class="card"><div class="combined-wrap"><div class="combined-grid" id="combinedGrid"></div></div></div>
+<div class="card"><div class="combined-wrap" id="combinedWrap"><div class="combined-grid" id="combinedGrid"></div><div class="vector-tip" id="vectorTip"></div></div></div>
 </div>
 <div>
 <div class="card years-card">
@@ -309,7 +314,7 @@ function updateNumerology(){
 }
 
 function renderAgeLayout(){
-  const el=document.getElementById('ageLayout');
+  const el=document.getElementById('ageGrid');
   if(!el)return;
   const birthEl=document.getElementById('birthDate');
   const birth=birthEl&&birthEl.value?birthEl.value:'1986-06-05';
@@ -331,8 +336,11 @@ function renderAgeLayout(){
   svgLines+=`<text x="396" y="44" fill="#eaf2ff" font-size="30" font-weight="700" text-anchor="middle">∞</text>`;
   let html='<div class="age-grid">';
   digTop.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
+  html+=`<div class="age-sep"></div>`;
   digBot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
+  html+=`<div class="age-sep"></div>`;
   arcTop.forEach(v=>html+=`<div class="age-top-cell">${v}</div>`);
+  html+=`<div class="age-sep"></div>`;
   arcBot.forEach(v=>html+=`<div class="age-bot-cell">${v}</div>`);
   html+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 440 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
   html+='</div>';
@@ -400,6 +408,36 @@ function countDigits(digitsArr){
   return counts;
 }
 
+const VECTOR_NAMES={
+  rows:['Вектор Озарения','Вектор Духовности','Вектор Стратега','Вектор Наставника','Вектор Спокойствия','Вектор Верховного жреца'],
+  cols:['Вектор Аналитики','Вектор Семьи','Вектор Гармонии','Вектор Вождя','Вектор Адаптивности','Вектор Взаимодействия'],
+  diagAnti:['Вектор Защитника','Вектор Возможности','Вектор Новатора','Вектор Профессионала','Вектор Внимания'],
+  diagMain:['Вектор Отваги','Вектор Мира','Вектор Заботливости','Вектор Ответственности','Вектор Опыта']
+};
+
+function buildVectorLines(){
+  const lines=[];
+  for(let r=0;r<6;r++)lines.push({name:VECTOR_NAMES.rows[r],cells:Array.from({length:6},(_,c)=>[r,c]),big:true});
+  for(let c=0;c<6;c++)lines.push({name:VECTOR_NAMES.cols[c],cells:Array.from({length:6},(_,r)=>[r,c]),big:true});
+  for(let k=0;k<11;k++){
+    if(k===5)continue;
+    const cells=[];
+    for(let r=0;r<6;r++){const c=5-(k-r);if(c>=0&&c<6)cells.push([r,c])}
+    if(cells.length<2)continue;
+    const idx=k<5?k-5+1:k-5;
+    lines.push({name:VECTOR_NAMES.diagAnti[idx]||('Вектор '+(idx+1)),cells,big:cells.length>=5});
+  }
+  for(let d=-5;d<=5;d++){
+    if(d===0)continue;
+    const cells=[];
+    for(let r=0;r<6;r++){const c=r+d;if(c>=0&&c<6)cells.push([r,c])}
+    if(cells.length<2)continue;
+    const idx=d<0?-d:d;
+    lines.push({name:VECTOR_NAMES.diagMain[idx]||('Вектор '+(idx+1)),cells,big:cells.length>=5});
+  }
+  return lines;
+}
+
 function renderCombinedSquares(){
   const el=document.getElementById('combinedGrid');
   const birthEl=document.getElementById('birthDate');
@@ -414,11 +452,8 @@ function renderCombinedSquares(){
 
   const fullDateStr=dd+mm+yyyy;
   const dateDigitsNonZero=fullDateStr.split('').filter(ch=>ch!=='0');
-
   const birthCounts=countDigits(dateDigitsNonZero);
-
   const loShuCounts=birthCounts;
-
   const n1=sumDigits(fullDateStr);
   const n2=sumDigits(String(n1));
   const firstDayDigit=bd<10?bd:Math.floor(bd/10);
@@ -426,7 +461,6 @@ function renderCombinedSquares(){
   const n4=sumDigits(String(n3));
   const pythAllDigits=[...dateDigitsNonZero, ...String(n1).split(''), ...String(n2).split(''), ...String(n3).split(''), ...String(n4).split('')].filter(ch=>ch!=='0');
   const pythCounts=countDigits(pythAllDigits);
-
   let fioDigits=[];
   const fio=(fioEl?fioEl.value:'').toLowerCase().replace(/[^а-яё]/g,'');
   for(const ch of fio){
@@ -435,48 +469,16 @@ function renderCombinedSquares(){
   }
   const inclCounts=countDigits(fioDigits);
 
-  const birthLayout=[
-    [3,6,9],
-    [2,5,8],
-    [1,4,7]
-  ];
-  const loShuLayout=[
-    [4,9,2],
-    [3,5,7],
-    [8,1,6]
-  ];
-  const pythLayout=[
-    [1,4,7],
-    [2,5,8],
-    [3,6,9]
-  ];
-  const inclLayout=[
-    [1,2,3],
-    [4,5,6],
-    [7,8,9]
-  ];
+  const birthLayout=[[3,6,9],[2,5,8],[1,4,7]];
+  const loShuLayout=[[4,9,2],[3,5,7],[8,1,6]];
+  const pythLayout=[[1,4,7],[2,5,8],[3,6,9]];
+  const inclLayout=[[1,2,3],[4,5,6],[7,8,9]];
 
   const cells=[];
-  for(let r=0;r<3;r++){
-    for(let c=0;c<3;c++){
-      const d=birthLayout[r][c];
-      cells.push({html:formatCount(birthCounts[d],d)});
-    }
-    for(let c=0;c<3;c++){
-      const d=loShuLayout[r][c];
-      cells.push({html:formatCount(loShuCounts[d],d)});
-    }
-  }
-  for(let r=0;r<3;r++){
-    for(let c=0;c<3;c++){
-      const d=pythLayout[r][c];
-      cells.push({html:formatCount(pythCounts[d],d)});
-    }
-    for(let c=0;c<3;c++){
-      const d=inclLayout[r][c];
-      cells.push({html:formatCount(inclCounts[d],d)});
-    }
-  }
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push({html:formatCount(birthCounts[birthLayout[r][c]],birthLayout[r][c])});
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push({html:formatCount(loShuCounts[loShuLayout[r][c]],loShuLayout[r][c])});
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push({html:formatCount(pythCounts[pythLayout[r][c]],pythLayout[r][c])});
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++)cells.push({html:formatCount(inclCounts[inclLayout[r][c]],inclLayout[r][c])});
 
   const classesFor=(r,c)=>{
     let cls='cg-cell';
@@ -511,14 +513,57 @@ function renderCombinedSquares(){
     return cls;
   };
 
+  const vectorLines=buildVectorLines();
   let html='';
-  for(let r=0;r<6;r++){
-    for(let c=0;c<6;c++){
-      const cell=cells[r*6+c]||{html:'—'};
-      html+=`<div class="${classesFor(r,c)}">${cell.html}</div>`;
-    }
+  for(let r=0;r<6;r++)for(let c=0;c<6;c++){
+    const cell=cells[r*6+c]||{html:'—'};
+    html+=`<div class="${classesFor(r,c)}" data-r="${r}" data-c="${c}">${cell.html}</div>`;
   }
   el.innerHTML=html;
+
+  const wrap=document.getElementById('combinedWrap');
+  const tip=document.getElementById('vectorTip');
+  if(!wrap||!tip)return;
+
+  const cellEls=Array.from(el.children);
+  const filled=vectorLines.map(L=>L.cells.filter(([r,c])=>{
+    const txt=cellEls[r*6+c].textContent.trim();
+    return txt&&txt!=='—';
+  }).length);
+
+  function showTip(e){
+    const tgt=e.target.closest('.cg-cell');
+    if(!tgt)return;
+    const r=+tgt.dataset.r,c=+tgt.dataset.c;
+    cellEls.forEach(x=>x.classList.remove('hi-strong','hi-weak'));
+    const hits=[];
+    vectorLines.forEach((L,i)=>{
+      if(L.cells.some(([rr,cc])=>rr===r&&cc===c)){
+        const need=L.big?2:1;
+        if(filled[i]>=L.cells.length){hits.push({name:L.name,strong:true,cells:L.cells})}
+        else if(L.cells.length-filled[i]<=need&&filled[i]>0){hits.push({name:L.name,strong:false,cells:L.cells})}
+      }
+    });
+    if(!hits.length){tip.style.display='none';return}
+    hits.forEach(h=>h.cells.forEach(([rr,cc])=>{
+      cellEls[rr*6+cc].classList.add(h.strong?'hi-strong':'hi-weak');
+    }));
+    tip.textContent=hits.map(h=>h.name).join(' + ');
+    tip.style.display='block';
+    const wr=wrap.getBoundingClientRect(),tr=tgt.getBoundingClientRect();
+    let x=tr.left-wr.left+tr.width/2-tip.offsetWidth/2;
+    let y=tr.top-wr.top-tip.offsetHeight-6;
+    if(y<0)y=tr.top-wr.top+tr.height+6;
+    x=Math.max(0,Math.min(x,wr.clientWidth-tip.offsetWidth));
+    tip.style.left=x+'px';
+    tip.style.top=y+'px';
+  }
+  function hideTip(){
+    cellEls.forEach(x=>x.classList.remove('hi-strong','hi-weak'));
+    tip.style.display='none';
+  }
+  el.addEventListener('mousemove',showTip);
+  el.addEventListener('mouseleave',hideTip);
 }
 
 function renderChakraTable(birthStr){
