@@ -70,6 +70,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table td{padding:0 14px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table th:nth-child(2),.prog-table td:nth-child(2){border-left:1px solid rgba(125,185,255,.55)}
+.prog-table th:nth-child(2){padding:4px 9px}
+.prog-table td:nth-child(2){padding:0 9px}
 .prog-table tr.prog-active td{background:rgba(255,209,102,.15)!important;box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .prog-table tr.prog-active td:first-child{box-shadow:inset 2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important}
 .prog-table tr.prog-active td:last-child{box-shadow:inset -2px 0 0 #ffd166,inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166!important}
@@ -152,17 +154,17 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #ffd166}
 .vector-tip{position:absolute;pointer-events:none;background:rgba(12,36,80,.96);border:1px solid #ffd166;color:#ffd166;font-weight:700;font-size:.85rem;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:50;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 
-.years-card{width:fit-content;height:fit-content;overflow:hidden}
+.years-card{width:fit-content;height:fit-content;overflow:hidden;padding:8px 10px}
 .years-block{display:inline-block;margin-left:16px}
-.tbl-header{display:table;width:154px;border-collapse:collapse;table-layout:fixed;background:rgba(20,60,120,.96);border:1px solid rgba(125,185,255,.45);border-radius:6px 6px 0 0;margin:0 0 -1px 0}
+.tbl-header{display:table;width:168px;border-collapse:collapse;table-layout:fixed;background:rgba(20,60,120,.96);border:1px solid rgba(125,185,255,.45);border-radius:6px 6px 0 0;margin:0 0 -1px 0}
 .tbl-header th{color:#ffffff;font-size:.82rem;font-weight:700;padding:4px 6px;text-align:left;white-space:nowrap;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .tbl-header th.th-arc{text-align:center;font-size:.78rem;letter-spacing:-.2px;padding:4px 0;border-left:1px solid rgba(125,185,255,.55)}
-.years-scroll{max-height:166px;width:162px;overflow-y:auto;overflow-x:hidden;border-radius:0 0 8px 8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.years-scroll{max-height:166px;width:176px;overflow-y:auto;overflow-x:hidden;border-radius:0 0 8px 8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:124px;width:162px;overflow-y:auto;overflow-x:hidden;border-radius:0 0 8px 8px}
+.tables-divider{height:2px;margin:8px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
+.months-scroll{max-height:124px;width:176px;overflow-y:auto;overflow-x:hidden;border-radius:0 0 8px 8px}
 .months-scroll::-webkit-scrollbar{width:8px}
 .months-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .months-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -221,15 +223,15 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 </div>
 <div class="card years-card">
 <div class="years-block">
-<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:40px"></colgroup><tr><th colspan="2">Личный год</th><th class="th-arc">Аркан</th></tr></table>
+<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:54px"></colgroup><tr><th colspan="2">Личный год</th><th class="th-arc">Аркан</th></tr></table>
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<colgroup><col style="width:76px"><col style="width:38px"><col style="width:40px"></colgroup>
+<colgroup><col style="width:76px"><col style="width:38px"><col style="width:54px"></colgroup>
 <tbody></tbody>
 </table>
 </div>
 <div class="tables-divider"></div>
-<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:40px"></colgroup><tr><th colspan="2">Личный месяц</th><th class="th-arc">Аркан</th></tr></table>
+<table class="tbl-header"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:54px"></colgroup><tr><th colspan="2">Личный месяц</th><th class="th-arc">Аркан</th></tr></table>
 <div class="years-scroll months-scroll" id="monthsScroll"></div>
 <div class="personal-footer" id="personalFooter"></div>
 </div>
@@ -372,7 +374,7 @@ function renderPersonalMonths(birthStr,calcStr){
   const startSolar=solarOf(calcYear,calcMonth);
   const from=bYear,to=startSolar+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
-  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:40px"></colgroup><tbody>';
+  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:38px"><col style="width:54px"></colgroup><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
     for(let k=0;k<12;k++){
