@@ -127,7 +127,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-table .y-val{color:#ffd166;font-weight:700}
 .years-table .a-val{color:#4fc3f7;font-weight:700;letter-spacing:-.2px;text-align:center;display:block;padding-left:10px}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
-.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.personal-footer{margin-top:8px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
 </style>
 </head>
@@ -214,7 +214,7 @@ const SVG_VENUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w
 const SVG_MARS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="13" cy="22.6" r="6.4"/><line x1="17.4" y1="18.2" x2="26.5" y2="9.1"/><path d="M20.5 9.1 H26.5 V15.1"/></svg>`;
 const SVG_JUPITER=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6.2 Q14.6 6.6 14.4 11.6 Q14.2 16.8 9.8 20.2 Q7.8 21.9 8.4 23.6 L21 23.6"/><line x1="20.5" y1="3.5" x2="20.5" y2="33.5"/><line x1="16.6" y1="23.6" x2="24.6" y2="23.6"/></svg>`;
 const SVG_SATURN=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12.5" y1="2.5" x2="12.5" y2="32"/><line x1="7" y1="8" x2="19" y2="8"/><path d="M12.5 21.5 Q12.5 16.8 16.6 16.8 Q20.8 16.8 20.8 21.5 L20.8 30.5 Q20.8 34.3 24 34.3"/></svg>`;
-const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14.8 3.9 C9.2 6.5 9.2 16.9 14.8 19.5"/><path d="M17.2 3.9 C22.8 6.5 22.8 16.9 17.2 19.5"/><line x1="10.5" y1="11.7" x2="21.5" y2="11.7"/><line x1="16" y1="2.5" x2="16" y2="24"/><circle cx="16" cy="28.5" r="4.3"/></svg>`;
+const SVG_URANUS=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9.5 3.4 C14.4 5.8 14.4 17.6 9.5 20"/><path d="M22.5 3.4 C17.6 5.8 17.6 17.6 22.5 20"/><line x1="10.5" y1="11.7" x2="21.5" y2="11.7"/><line x1="16" y1="2.5" x2="16" y2="24"/><circle cx="16" cy="28.5" r="4.3"/></svg>`;
 const SVG_NEPTUNE=`<svg class="planet-svg" viewBox="0 0 32 36" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3.5 L6 12 Q6 21 16 21"/><path d="M26 3.5 L26 12 Q26 21 16 21"/><line x1="16" y1="3.5" x2="16" y2="35"/><line x1="11.4" y1="29.5" x2="20.6" y2="29.5"/></svg>`;
 
 function planetCell(symbol,idx){
