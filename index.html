@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <title>Комплексный анализ и прогностика</title>
 <style>
 html,body{margin:0;padding:0;min-height:100%;color:#eaf2ff;font-family:'Segoe UI',Tahoma,sans-serif;background-color:#020612;background-image:radial-gradient(ellipse at 20% 15%,rgba(24,72,148,.35) 0,transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(15,52,115,.45) 0,transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(10,30,70,.55) 0,transparent 70%),radial-gradient(1px 1px at 15px 20px,rgba(255,255,255,.85) 99%,transparent 100%),radial-gradient(1px 1px at 55px 70px,rgba(220,240,255,.75) 99%,transparent 100%),radial-gradient(1px 1px at 95px 25px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1px 1px at 35px 105px,rgba(200,230,255,.7) 99%,transparent 100%),radial-gradient(1px 1px at 125px 85px,rgba(255,255,255,.8) 99%,transparent 100%),radial-gradient(1px 1px at 75px 135px,rgba(210,235,255,.75) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 40px 50px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 110px 110px,#e2f3ff 99%,transparent 100%),radial-gradient(1.5px 1.5px at 160px 40px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 80px 160px,rgba(190,225,255,.95) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 140px 175px,#fff 99%,transparent 100%),radial-gradient(1.2px 1.2px at 190px 120px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1.8px 1.8px at 70px 90px,#fff 99%,transparent 100%),radial-gradient(2px 2px at 180px 60px,rgba(210,235,255,.95) 99%,transparent 100%),radial-gradient(1.7px 1.7px at 120px 200px,#fff 99%,transparent 100%),radial-gradient(2.1px 2.1px at 210px 170px,rgba(255,255,255,.95) 99%,transparent 100%),radial-gradient(1px 1px at 20px 180px,rgba(255,255,255,.65) 99%,transparent 100%),radial-gradient(1px 1px at 150px 15px,rgba(200,230,255,.6) 99%,transparent 100%),radial-gradient(1px 1px at 200px 95px,rgba(255,255,255,.7) 99%,transparent 100%);background-size:100% 100%,100% 100%,100% 100%,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,220px 220px,220px 220px,220px 220px,220px 220px,180px 180px,180px 180px,180px 180px;background-attachment:fixed;background-repeat:repeat}
@@ -22,7 +25,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 
 .solar-table-v{display:inline-table;border-collapse:collapse;width:auto;margin-top:10px}
 .solar-table-v td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:2px 6px;white-space:nowrap}
-.solar-table-v td.solar-planet-cell{width:38px;font-family:'Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px;overflow:visible}
+.solar-table-v td.solar-planet-cell{width:38px;font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;font-size:1.52rem;font-weight:400;color:#7fe6ff;text-shadow:0 0 7px rgba(108,227,255,.55);line-height:1.25;padding:2px 4px;overflow:visible}
 .solar-table-v .tall-sym{display:inline-block;transform:scaleY(1.22);transform-origin:center center}
 .solar-table-v td.solar-date-cell{font-size:.96rem;color:#cfe2ff;padding:2px 10px}
 .solar-table-v tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;color:#ffd166!important;text-shadow:0 0 6px rgba(255,209,102,.45)}
@@ -53,15 +56,14 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .chakra-table{width:100%;border-collapse:collapse;font-size:1rem;overflow:hidden;border-radius:10px}
 .chakra-table td{padding:9px 12px;font-weight:700;color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .chakra-table tr:last-child td{border-bottom:none}
-.chakra-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chakra-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .chakra-name{text-align:left}
 .chakra-prog{text-align:right}
 .ch-7{background:rgba(123,44,191,.92)}
 .ch-6{background:rgba(29,78,216,.92)}
 .ch-5{background:rgba(14,165,233,.92)}
 .ch-4{background:rgba(22,163,74,.92)}
-.ch-3{background:rgba(234,179,8,.95);color:#111}
-.ch-3 td{color:#111!important}
+.ch-3{background:rgba(234,179,8,.95)}
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
 
@@ -134,7 +136,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="card">
 <div class="years-scroll" id="yearsScroll">
 <table class="years-table" id="yearsTable">
-<thead><tr><th colspan="2" style="text-align:left;">Личный<br>год</th><th>Аркан</th></tr></thead>
+<thead><tr><th colspan="2" style="text-align:center;">Личный<br>год</th><th>Аркан</th></tr></thead>
 <tbody></tbody>
 </table>
 </div>
@@ -363,7 +365,7 @@ function renderCombinedSquares(){
     const val=LETTER_MAP[ch];
     if(val)fioDigits.push(String(val));
   }
-  const inclCounts=countDigits([...dateDigitsNonZero, ...fioDigits]);
+  const inclCounts=countDigits(fioDigits);
 
   const birthLayout=[
     [3,6,9],
