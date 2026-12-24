@@ -9,7 +9,7 @@
 <title>Комплексный анализ и прогностика</title>
 <style>
 html,body{margin:0;padding:0;min-height:100%;color:#eaf2ff;font-family:'Segoe UI',Tahoma,sans-serif;background-color:#020612;background-image:radial-gradient(ellipse at 20% 15%,rgba(24,72,148,.35) 0,transparent 55%),radial-gradient(ellipse at 80% 75%,rgba(15,52,115,.45) 0,transparent 60%),radial-gradient(ellipse at 50% 50%,rgba(10,30,70,.55) 0,transparent 70%),radial-gradient(1px 1px at 15px 20px,rgba(255,255,255,.85) 99%,transparent 100%),radial-gradient(1px 1px at 55px 70px,rgba(220,240,255,.75) 99%,transparent 100%),radial-gradient(1px 1px at 95px 25px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1px 1px at 35px 105px,rgba(200,230,255,.7) 99%,transparent 100%),radial-gradient(1px 1px at 125px 85px,rgba(255,255,255,.8) 99%,transparent 100%),radial-gradient(1px 1px at 75px 135px,rgba(210,235,255,.75) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 40px 50px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 110px 110px,#e2f3ff 99%,transparent 100%),radial-gradient(1.5px 1.5px at 160px 40px,#fff 99%,transparent 100%),radial-gradient(1.3px 1.3px at 80px 160px,rgba(190,225,255,.95) 99%,transparent 100%),radial-gradient(1.4px 1.4px at 140px 175px,#fff 99%,transparent 100%),radial-gradient(1.2px 1.2px at 190px 120px,rgba(255,255,255,.9) 99%,transparent 100%),radial-gradient(1.8px 1.8px at 70px 90px,#fff 99%,transparent 100%),radial-gradient(2px 2px at 180px 60px,rgba(210,235,255,.95) 99%,transparent 100%),radial-gradient(1.7px 1.7px at 120px 200px,#fff 99%,transparent 100%),radial-gradient(2.1px 2.1px at 210px 170px,rgba(255,255,255,.95) 99%,transparent 100%),radial-gradient(1px 1px at 20px 180px,rgba(255,255,255,.65) 99%,transparent 100%),radial-gradient(1px 1px at 150px 15px,rgba(200,230,255,.6) 99%,transparent 100%),radial-gradient(1px 1px at 200px 95px,rgba(255,255,255,.7) 99%,transparent 100%);background-size:100% 100%,100% 100%,100% 100%,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,100px 100px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,150px 150px,220px 220px,220px 220px,220px 220px,220px 220px,180px 180px,180px 180px,180px 180px;background-attachment:fixed;background-repeat:repeat}
-.container{max-width:1180px;margin:0 auto;padding:18px 14px 40px}
+.container{max-width:1400px;margin:0 auto;padding:18px 14px 40px}
 .page-title{text-align:center;font-size:1.48rem;line-height:1.35;letter-spacing:1.2px;font-weight:800;color:#ff1a1a;font-family:'Comic Sans MS','Comic Neue','Segoe UI',sans-serif;-webkit-text-stroke:3.5px #ffffff;paint-order:stroke fill;text-shadow:0 0 3px #ffffff,0 2px 10px rgba(0,0,0,.85);margin:8px 0 20px;transform:scaleY(1.14);transform-origin:center center}
 .card{background:linear-gradient(180deg,rgba(27,70,132,.78) 0,rgba(15,45,92,.86) 100%);border:1px solid rgba(105,175,255,.38);border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.5),inset 0 0 18px rgba(80,150,255,.12);backdrop-filter:blur(4px);color:#eaf2ff;padding:14px 16px;margin-bottom:16px}
 .numerology-top{background:linear-gradient(180deg,rgba(29,74,140,.84) 0,rgba(16,48,98,.9) 100%);border:1px solid rgba(120,190,255,.45)}
@@ -23,7 +23,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
 #birthTime{min-width:96px;width:96px;padding:7px 6px}
 #birthDate,#calcDate{min-width:122px;width:122px}
-#natalInput{min-width:520px}
+#natalInput{min-width:360px;max-width:560px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .num-left{flex:0 1 300px}
 .header-blocks{display:flex;flex-direction:column;gap:0;align-items:flex-start}
@@ -58,7 +58,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
 .prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .prog-card .card-title,.eclipse-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.prog-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;border-radius:8px;width:fit-content;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.prog-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .prog-scroll::-webkit-scrollbar{width:8px}
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -68,15 +68,15 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
-.eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content;min-width:230px}
-.ecl-scroll{min-height:0;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content}
+.ecl-scroll{flex:1 1 auto;min-height:60px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .ecl-scroll::-webkit-scrollbar{width:8px}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .ecl-table{border-collapse:collapse;font-size:.92rem}
 .ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
 .ecl-table td.e-date{min-width:96px}
-.ecl-table td.e-info{min-width:150px;font-weight:700}
+.ecl-table td.e-info{min-width:170px;font-weight:700}
 .ecl-sym{font-family:'Noto Sans Symbols 2','Segoe UI Symbol','Arial Unicode MS','DejaVu Sans',sans-serif;color:#0b0b0b;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff;font-weight:400}
 .ecl-empty{color:#cfe2ff;font-weight:400;white-space:normal}
 
@@ -154,13 +154,13 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
 .months-scroll{max-height:124px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#ffffff;padding:4px 6px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.years-table th.arc-col{padding-left:12px}
-.years-table td{padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center}
-.years-table th:first-child,.years-table td:first-child{padding-left:0}
+.years-table th{color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table th.arc-col{padding-left:14px}
+.years-table td{padding:0 8px 0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap;text-align:center;vertical-align:middle}
+.years-table th:first-child,.years-table td:first-child{padding-left:6px}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
-.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;line-height:24px;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}
@@ -175,8 +175,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="num-field"><label for="birthTime">Время рождения</label><input type="time" id="birthTime" value="12:23"></div>
 <div class="num-field"><label for="birthDate">Дата рождения</label><input type="date" id="birthDate" value="1986-06-05"></div>
 <div class="num-field"><label for="calcDate">День расчёта</label><input type="date" id="calcDate" value="2026-12-23"></div>
-<div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder="" style="min-width:260px"></div>
-<div class="num-field"><label for="natalInput">Натальная карта</label><input type="text" id="natalInput" placeholder="Солнце 14°25' Близнецы; Луна 8° Овен; ..." style="min-width:520px"></div>
+<div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder="" style="min-width:220px"></div>
+<div class="num-field"><label for="natalInput">Натальная карта</label><input type="text" id="natalInput" placeholder="Солнце 14°25' Близнецы; Луна 8° Овен; ..." style="min-width:360px;max-width:560px"></div>
 </div>
 <div class="num-result" id="extraBlock">
 <div class="num-left"><div id="extraInfo"></div></div>
@@ -487,14 +487,6 @@ function syncProgHeight(){
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';return}
   pc.style.height=yc.offsetHeight+'px';
   if(ec)ec.style.height=yc.offsetHeight+'px';
-  const fit=(scroll,card,extra)=>{
-    if(!scroll||!card)return;
-    const t=card.querySelector('.card-title');
-    const tH=t?t.offsetHeight+10:0;
-    scroll.style.maxHeight=Math.max(60,yc.offsetHeight-extra-tH)+'px';
-  };
-  fit(pc.querySelector('.prog-scroll'),pc,80);
-  if(ec)fit(ec.querySelector('.ecl-scroll'),ec,46);
 }
 
 function updateNumerology(){
