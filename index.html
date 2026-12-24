@@ -47,15 +47,16 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
-.prog-card{padding:14px 16px;width:fit-content}
-.prog-scroll{max-height:420px;overflow-y:auto;border-radius:8px}
-.prog-scroll::-webkit-scrollbar{width:10px}
+.prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0}
+.prog-years-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.prog-scroll{flex:1;overflow-y:auto;border-radius:8px;width:fit-content;min-height:250px}
+.prog-scroll::-webkit-scrollbar{width:8px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .prog-table{width:auto;border-collapse:collapse;font-size:.92rem}
-.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 8px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);z-index:1}
-.prog-table td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:6px 14px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.prog-table td{padding:5px 14px;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
-.prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal}
+.prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
 .age-card{padding:14px 16px;overflow-x:auto;width:fit-content}
 .age-grid-wrap{border:3px solid rgba(145,200,255,.9);border-radius:8px;overflow:hidden;display:inline-block;margin:0 0 8px 0}
@@ -125,7 +126,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 .years-card{width:fit-content}
 .years-block{display:inline-block}
 .years-scroll{max-height:250px;overflow-y:auto;border-radius:8px}
-.years-scroll::-webkit-scrollbar{width:10px}
+.years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:12px 0 10px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
@@ -157,17 +158,6 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="num-result" id="extraBlock"><div id="extraInfo"></div></div>
 </div>
 
-<div class="card prog-card">
-<div class="card-title">Тайм-коды судьбы</div>
-<div class="prog-scroll">
-<table class="prog-table" id="progTable">
-<thead><tr><th>Год</th><th>Возраст</th></tr></thead>
-<tbody></tbody>
-</table>
-</div>
-<div class="prog-tip" id="progTip"></div>
-</div>
-
 <div class="dashboard-grid">
 <div>
 <div class="card age-card"><div id="ageGrid"></div></div>
@@ -179,6 +169,17 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="card"><div class="combined-wrap" id="combinedWrap"><div class="combined-grid" id="combinedGrid"></div><div class="vector-tip" id="vectorTip"></div></div></div>
 </div>
 <div>
+<div class="prog-years-row">
+<div class="card prog-card">
+<div class="card-title">Тайм-коды</div>
+<div class="prog-scroll">
+<table class="prog-table" id="progTable">
+<thead><tr><th>Год</th><th>Возраст</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<div class="prog-tip" id="progTip"></div>
+</div>
 <div class="card years-card">
 <div class="years-block">
 <div class="years-scroll" id="yearsScroll">
@@ -190,6 +191,7 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 <div class="tables-divider"></div>
 <div class="years-scroll months-scroll" id="monthsScroll"></div>
 <div class="personal-footer" id="personalFooter"></div>
+</div>
 </div>
 </div>
 </div>
