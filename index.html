@@ -569,14 +569,14 @@ function renderAgeLayout(){
   const digBotRest=digBot[0]+digBot[1]+digBot[2]+digBot[3];
   digBot.push(digBotRest>9?reduceTo9(digBotRest):digBotRest);
 
-  const labels=['до 28','28–36','37–45','46+'];
+  const labels=['<28','28–36','37–45','≥46'];
   let svgLines='';
   labels.forEach((l,i)=>{
     const x=(i+1)*52;
     svgLines+=`<line x1="${x}" y1="0" x2="${x-46}" y2="46" stroke="#9fc5f8" stroke-width="2" stroke-linecap="round"/>`;
     svgLines+=`<text x="${x-39}" y="32" fill="#eaf2ff" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-45 ${x-39} 32)">${l}</text>`;
   });
-  svgLines+=`<path d="M 221 34 C 221 23 233 23 241 34 C 249 45 261 45 261 34 C 261 23 249 23 241 34 C 233 45 221 45 221 34 Z" fill="none" stroke="#eaf2ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svgLines+=`<path d="M 230.6 34 C 230.6 26.6 240.7 26.6 234 34 C 247.3 41.4 255.4 41.4 255.4 34 C 255.4 26.6 247.3 26.6 234 34 C 240.7 41.4 230.6 41.4 230.6 34 Z" fill="none" stroke="#eaf2ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 
   const cellsFor=(top,bot,extraLabel)=>{
     let h='<div class="age-grid-wrap"><div class="age-grid">';
