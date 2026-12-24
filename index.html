@@ -21,8 +21,8 @@ input:focus,select:focus{outline:none;border-color:#4fc3f7;box-shadow:0 0 8px rg
 #birthTime,#birthDate,#calcDate,#fioInput,#natalInput{color-scheme:light}
 input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
 input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(2)!important;opacity:1}
-#birthTime{min-width:96px;width:96px;padding:7px 6px}
-#birthDate,#calcDate{min-width:122px;width:122px}
+#birthTime{min-width:80px;width:80px;padding:7px 2px}
+#birthDate,#calcDate{min-width:152px;width:152px;padding:7px 4px}
 #natalInput{min-width:360px;max-width:560px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
 .num-left{flex:0 1 300px;display:flex;flex-direction:column;align-items:flex-start}
@@ -44,7 +44,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .solar-table-v tr.active td.solar-date-cell{color:#ffffff!important}
 .solar-table-v tr.active .planet-svg{color:#0b0b0b}
 
-.months-table{display:table;width:100%;border-collapse:collapse}
+.months-table{display:table;width:calc(100% + 8px);border-collapse:collapse}
 .months-table td{border:1px solid rgba(125,185,255,.45);background:rgba(24,64,124,.62);text-align:center;vertical-align:middle;padding:0 14px;height:24px;box-sizing:border-box;white-space:nowrap}
 .months-table td.m-name{font-size:.86rem;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .months-table td.m-val{font-size:.86rem;font-weight:700;color:#ffffff;width:34px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
@@ -62,10 +62,11 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-scroll::-webkit-scrollbar{width:8px;height:0}
 .prog-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .prog-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.prog-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.prog-table{width:calc(100% + 8px);border-collapse:collapse;font-size:.86rem}
 .prog-table th{position:sticky;top:0;background:rgba(20,60,120,.96);color:#ffffff;padding:4px 10px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);z-index:1;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table td{padding:0 10px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
+.prog-table tr.active td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
 .eclipse-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden;width:fit-content}
@@ -73,7 +74,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .ecl-scroll::-webkit-scrollbar{width:8px;height:0}
 .ecl-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .ecl-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.ecl-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.ecl-table{width:calc(100% + 8px);border-collapse:collapse;font-size:.86rem}
 .ecl-table td{padding:0 12px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000;vertical-align:middle}
 .ecl-table td.e-date{min-width:96px}
 .ecl-table td.e-info{min-width:170px;font-weight:700}
@@ -147,18 +148,21 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 
 .years-card{width:fit-content;height:fit-content;overflow:hidden}
 .years-block{display:inline-block;margin-left:16px}
-.years-scroll{max-height:166px;overflow-y:auto;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
+.years-scroll{max-height:166px;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
 .tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:124px;overflow-y:auto;border-radius:8px}
-.years-table{width:100%!important;min-width:0;border-collapse:collapse;font-size:.86rem}
+.months-scroll{max-height:124px;overflow-y:auto;overflow-x:hidden;border-radius:8px}
+.months-scroll::-webkit-scrollbar{width:8px}
+.months-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
+.months-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
+.years-table{width:calc(100% + 8px)!important;min-width:0;border-collapse:collapse;font-size:.86rem}
 .years-table th{color:#ffffff;padding:4px 8px;text-align:center;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:14px}
 .years-table td{padding:0 8px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(125,185,255,.45);white-space:nowrap;text-align:center;vertical-align:middle}
 .years-table th:first-child,.years-table td:first-child{padding-left:14px}
-.years-table tr.active-row td{background:rgba(255,209,102,.15);box-shadow:inset 0 1px 0 #ffd166,inset 0 -1px 0 #ffd166}
+.years-table tr.active-row td{background:rgba(24,64,124,.62);box-shadow:inset 0 0 0 2px #ffd166;text-shadow:0 0 6px rgba(255,209,102,.45)}
 .years-table .y-val{color:#ffffff;font-weight:700;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-val{color:#ffffff;font-weight:700;letter-spacing:-.2px;display:inline-block;line-height:24px;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
@@ -451,6 +455,16 @@ function bindProgTip(){
   });
 }
 
+function currentAge(){
+  const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
+  if(!bEl||!bEl.value)return null;
+  const b=bEl.value.split('-').map(Number);
+  const c=cEl&&cEl.value?cEl.value.split('-').map(Number):[new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate()];
+  let age=c[0]-b[0];
+  if(c[1]<b[1]||(c[1]===b[1]&&c[2]<b[2]))age--;
+  return age;
+}
+
 function renderPrognostika(){
   const tbody=document.querySelector('#progTable tbody');
   if(!tbody)return;
@@ -463,6 +477,7 @@ function renderPrognostika(){
   const c2b=(bm+(c1b>=720?12:0))*60+bd;
   const ym=by%100;
   const c3b=Math.floor(by/100)*60+(ym>60?ym-60:ym);
+  const curAge=currentAge();
   const byAge={};
   for(let age=0;age<=80;age++){
     [c1b+age,c2b+age,c3b+age].forEach(c=>{
@@ -476,8 +491,16 @@ function renderPrognostika(){
   }
   tbody.innerHTML=Object.keys(byAge).map(a=>{
     const age=Number(a);
-    return `<tr data-desc="${byAge[age].join(' • ').replace(/"/g,'&quot;')}"><td>${by+age}</td><td>${age}</td></tr>`;
+    const active=(curAge!==null&&age===curAge)?' active':'';
+    return `<tr class="${active}" data-desc="${byAge[age].join(' • ').replace(/"/g,'&quot;')}"><td>${by+age}</td><td>${age}</td></tr>`;
   }).join('');
+  if(curAge!==null){
+    const act=tbody.querySelector('tr.active');
+    if(act){
+      const sc=document.querySelector('.prog-scroll');
+      if(sc)sc.scrollTop=act.offsetTop-sc.clientHeight/2+act.clientHeight/2;
+    }
+  }
 }
 
 function syncProgHeight(){
