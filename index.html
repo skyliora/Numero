@@ -55,7 +55,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
-.prog-years-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .prog-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-scroll{flex:0 1 auto;min-height:0;overflow-y:auto;border-radius:8px;width:fit-content}
 .prog-scroll::-webkit-scrollbar{width:8px}
@@ -132,7 +132,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .cg-center-br{box-shadow:inset -2px -2px 0 0 #ffd166}
 .vector-tip{position:absolute;pointer-events:none;background:rgba(12,36,80,.96);border:1px solid #ffd166;color:#ffd166;font-weight:700;font-size:.85rem;padding:6px 10px;border-radius:8px;white-space:nowrap;z-index:50;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6)}
 
-.years-card{width:fit-content}
+.years-card{width:fit-content;height:fit-content;overflow:hidden}
 .years-block{display:inline-block}
 .years-scroll{max-height:162px;overflow-y:auto;border-radius:8px}
 .years-scroll::-webkit-scrollbar{width:8px}
@@ -524,8 +524,6 @@ function renderAgeLayout(){
   const digBot=[Math.abs(bd-bm),Math.abs(bd-gDig),Math.abs(Math.abs(bd-gDig)-Math.abs(bd-bm)),Math.abs(bm-gDig)];
   const digBotRest=digBot[0]+digBot[1]+digBot[2]+digBot[3];
   digBot.push(digBotRest>9?reduceTo9(digBotRest):digBotRest);
-
-  window._karmicSet=[...new Set(arcBot.filter(v=>v>0))];
 
   const labels=['до 28','28–36','37–45','46+'];
   let svgLines='';
