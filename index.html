@@ -975,8 +975,8 @@ const ECLIPSE_DB=[
  {d:12,m:6,y:2029,t:'S',deg:21,s:2},
  {d:26,m:6,y:2029,t:'L',deg:5,s:9},
  {d:21,m:6,y:2020,t:'S',deg:0,s:3},
- {d:5,m:6,y:2020,t:'L',deg:15,s:2},
- {d:26,m:2,y:2017,t:'S',deg:8,s:10}
+ {d:5,m:6,y:2020,t:'L',deg:15,s:8},
+ {d:26,m:2,y:2017,t:'S',deg:8,s:11}
 ];
 
 function eclLong(e){return e.s*30+e.deg}
@@ -999,7 +999,7 @@ function renderEclipses(){
       if(angDiff(eL,nLong)<=ECL_ORB){
         rows.push(`<tr>
           <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
-          <td class="e-info"><span class="ecl-sym">${n.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym">${e.sign.sym}</span> <span class="ecl-sym">${e.solar?'☉':'☾'}</span></td>
+          <td class="e-info"><span class="ecl-sym">${n.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym">${e.sign.sym}</span> <span class="ecl-sym">${e.t==='S'?'☉':'☾'}</span></td>
         </tr>`);
         break;
       }
