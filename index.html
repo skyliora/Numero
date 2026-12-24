@@ -24,8 +24,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 #birthTime{min-width:96px;width:96px;padding:7px 6px}
 #birthDate,#calcDate{min-width:122px;width:122px}
 .num-result{border-top:1px solid rgba(105,175,255,.3);padding-top:10px;font-size:.9rem;line-height:1.55;display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
-.num-left{flex:0 1 320px}
-.header-blocks{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.num-left{flex:0 1 300px}
+.header-blocks{display:flex;flex-direction:column;gap:0;align-items:flex-start}
 .num-lines{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
 .num-line{font-size:.95rem;font-weight:700;letter-spacing:.4px;color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .num-line .lbl{font-size:1.05rem}
@@ -54,8 +54,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 @media(max-width:960px){.dashboard-grid{grid-template-columns:1fr}}
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
-.prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0}
-.prog-years-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
+.prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .prog-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-scroll{flex:1;min-height:0;overflow-y:auto;border-radius:8px;width:fit-content}
 .prog-scroll::-webkit-scrollbar{width:8px}
@@ -67,7 +67,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .prog-table tr:hover td{background:rgba(255,209,102,.15);cursor:default}
 .prog-tip{position:fixed;pointer-events:none;background:rgba(12,36,80,.97);border:1px solid #ffd166;color:#ffd166;font-weight:600;font-size:.85rem;padding:7px 11px;border-radius:8px;z-index:60;display:none;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:340px;white-space:normal;text-align:center}
 
-.age-card{padding:14px 16px;overflow-x:auto;width:fit-content;margin-bottom:0}
+.age-card{padding:14px 16px;width:fit-content;margin-bottom:0;display:flex;flex-direction:column;align-items:center}
 .age-grid-wrap{border:3px solid rgba(145,200,255,.9);border-radius:8px;overflow:hidden;display:inline-block;margin:0 0 8px 0}
 .age-grid{display:inline-grid;grid-template-columns:repeat(5,52px)}
 .age-top-cell,.age-bot-cell{width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(145,200,255,.22);font-weight:800;font-size:1.14rem;background:rgba(22,64,128,.55);box-sizing:border-box}
@@ -103,7 +103,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .ch-2{background:rgba(234,88,12,.92)}
 .ch-1{background:rgba(220,38,38,.92)}
 
-.combined-wrap{display:flex;justify-content:center;padding:6px 0;position:relative}
+.combined-wrap{display:flex;justify-content:center;padding:2px 0;position:relative;width:fit-content}
 .combined-grid{display:grid;grid-template-columns:repeat(6,44px);grid-template-rows:repeat(6,44px);background:rgba(10,32,70,.45);border-radius:8px;overflow:hidden}
 .cg-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(125,185,255,.25);color:#eaf2ff;font-weight:700;font-size:.86rem;line-height:1.05;text-align:center;padding:1px;box-sizing:border-box;background:rgba(18,52,104,.45);overflow:hidden;position:relative;transition:box-shadow .15s,background .15s}
 .cg-cell .st{font-size:.66rem;color:#cfe2ff;line-height:1}
@@ -138,12 +138,12 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
-.tables-divider{height:2px;margin:12px 0 10px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
-.months-scroll{max-height:122px;overflow-y:auto;border-radius:8px}
+.tables-divider{height:2px;margin:10px 0 8px;background:linear-gradient(90deg,transparent,rgba(120,190,255,.65),transparent);border-radius:2px}
+.months-scroll{max-height:120px;overflow-y:auto;border-radius:8px}
 .years-table{width:auto!important;min-width:0;border-collapse:collapse;font-size:.86rem}
-.years-table th{color:#ffffff;padding:5px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.15;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
+.years-table th{color:#ffffff;padding:4px 6px;text-align:left;border-bottom:1px solid rgba(120,180,255,.3);position:sticky;top:0;background:rgba(20,60,120,.96);z-index:1;white-space:nowrap;line-height:1.1;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .years-table th.arc-col{padding-left:12px}
-.years-table td{padding:5px 6px;height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+.years-table td{padding:0 6px;height:24px;line-height:24px;box-sizing:border-box;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
 .years-table th:first-child,.years-table td:first-child{padding-left:0}
 .years-table tr.active-row td{background:rgba(255,209,102,.15);border-top:1px solid #ffd166;border-bottom:1px solid #ffd166;color:#ffd166;font-weight:700}
 .years-table .y-val{color:#ffd166;font-weight:700}
@@ -169,6 +169,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="header-blocks">
 <div class="card age-card"><div id="ageGrid"></div></div>
 <div class="card ksge-card"><div class="ksge-grid" id="ksGeGrid"></div></div>
+<div class="card"><div class="combined-wrap" id="combinedWrap"><div class="combined-grid" id="combinedGrid"></div><div class="vector-tip" id="vectorTip"></div></div></div>
 </div>
 </div>
 </div>
@@ -179,7 +180,6 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 </div>
 <div>
 <div class="card chakra-card"><table class="chakra-table" id="chakraTable"><tbody></tbody></table></div>
-<div class="card"><div class="combined-wrap" id="combinedWrap"><div class="combined-grid" id="combinedGrid"></div><div class="vector-tip" id="vectorTip"></div></div></div>
 </div>
 <div>
 <div class="prog-years-row">
@@ -463,7 +463,7 @@ function renderPrognostika(){
 function syncProgHeight(){
   const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card');
   if(!pc||!yc)return;
-  if(window.innerWidth<960||pc.offsetTop!==yc.offsetTop){pc.style.height='';return}
+  if(window.innerWidth<960){pc.style.height='';return}
   pc.style.height=yc.offsetHeight+'px';
 }
 
@@ -841,7 +841,7 @@ function updateLowerBlocks(){
   renderPrognostika();
   renderPersonalMonths(birth,calc);
   renderMatrixSvg();
-  syncProgHeight();
+  requestAnimationFrame(syncProgHeight);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
