@@ -253,15 +253,13 @@ function renderPersonalMonths(birthStr,calcStr){
   const bMonth=bp[1]||6,bDay=bp[2]||5;
   const cp=(calcStr||'2026-12-23').split('-').map(Number);
   const calcYear=cp[0]||2026;
-  const yCur=sumDigits(calcYear);
-  const yPrev=sumDigits(calcYear-1);
-  const pyCur=reduceTo9(reduceTo9(yCur)+bDay+bMonth);
-  const pyPrev=reduceTo9(reduceTo9(yPrev)+bDay+bMonth);
+  const pyForYear=(y)=>reduceTo9(bDay+bMonth+sumDigits(y));
   const rows=MONTH_NAMES.map((name,i)=>{
     const mNum=i+1;
     const afterBirth=mNum>=bMonth;
-    const pm=afterBirth?reduceTo9(pyCur+mNum):reduceTo9(yPrev+mNum);
-    return{mNum,name,pm,yearForMonth:afterBirth?calcYear:calcYear-1,active:(mNum===(cp[1]||12))};
+    const solarYear=afterBirth?calcYear:calcYear-1;
+    const pm=reduceTo9(pyForYear(solarYear)+mNum);
+    return{mNum,name,pm,active:(mNum===(cp[1]||12))};
   });
   host.innerHTML=`<table class="months-table"><tbody>`+rows.map(r=>{
     const isStart=(r.mNum===bMonth);
