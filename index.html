@@ -60,7 +60,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .card-title{color:#ff9f43;margin:0 0 10px 0;font-size:1.02rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.65);text-align:center}
 
 .prog-card{padding:14px 16px;display:flex;flex-direction:column;margin-bottom:0;overflow:hidden}
-.prog-years-row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.prog-years-row{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
 .prog-card .card-title,.eclipse-card .card-title{color:#ffffff;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .prog-scroll{flex:1 1 auto;min-height:60px;width:fit-content;overflow-y:auto;overflow-x:hidden;border-radius:8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .prog-scroll::-webkit-scrollbar{width:8px;height:0}
@@ -378,7 +378,7 @@ function renderPersonalMonths(birthStr,calcStr){
   const startSolar=solarOf(calcYear,calcMonth);
   const from=bYear,to=startSolar+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
-  let html='<table class="years-table"><tbody>';
+  let html='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
     for(let k=0;k<12;k++){
