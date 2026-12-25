@@ -182,7 +182,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}.pyth-line span{color:#ffd700!important;font-size:1.3rem!important;font-weight:800}.num-line span:not(.lbl){font-size:1.3rem!important;font-weight:800}.pyth-line span{color:#ffd700!important;font-size:1.3rem!important;font-weight:800}.num-line span:not(.lbl){font-size:1.3rem!important;font-weight:800}
-</style>
+.years-table .year-sep td{font-weight:700;color:#ffd656;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(125,185,255,.15)} </style>
 </head>
 <body>
 <div class="container">
@@ -378,21 +378,21 @@ function renderPersonalMonths(birthStr,calcStr){
   const startSolar=solarOf(calcYear,calcMonth);
   const from=bYear,to=startSolar+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
-  let html='<table class="months-table"><colgroup><col style="width:76px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';
+  let html='<table class="years-table"><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
     for(let k=0;k<12;k++){
       const mNum=((bMonth-1+k)%12)+1;
       const pm=reduceTo9(reduceTo9(bDay+bMonth+sumDigits(sy))+mNum);
       const mArcans=[...new Set(yearArcans(bDay,bMonth,sy).map(a=>reduceArc(a+mNum)))];
-      const mArcHtml=mArcans.map(n=>redSet.has(n)?`<span class="m-red">${n}</span>`:`<span>${n}</span>`).join('/');
+      const mArcHtml=mArcans.map(n=>redSet.has(n)?`<span class="a-red">${n}</span>`:`<span>${n}</span>`).join('/');
       const active=(sy===startSolar&&mNum===calcMonth);
-      html+=`<tr class="${active?'active':''}"><td class="m-name">${MONTH_NAMES[mNum-1]}</td><td class="m-val">${pm}</td><td class="m-ark">${mArcHtml}</td></tr>`;
+      html+=`<tr class="${active?'active-row':''}"><td class="y-val">${MONTH_NAMES[mNum-1]}</td><td class="y-val">${pm}</td><td class="a-val">${mArcHtml}</td></tr>`;
     }
   }
   html+='</tbody></table>';
   host.innerHTML=html;
-  const activeRow=host.querySelector('tr.active');
+  const activeRow=host.querySelector('tr.active-row');
   if(activeRow)host.scrollTop=activeRow.offsetTop-host.clientHeight/2+activeRow.clientHeight/2;
 }
 
