@@ -628,7 +628,7 @@ function renderKsGe(){
   const el=document.getElementById('ksGeGrid');
   const birthEl=document.getElementById('birthDate');
   const calcEl=document.getElementById('calcDate');
-  if(!el||!birthEl||!birthEl.value)return;
+  if(!el||!birthEl||!birthEl.value){if(el){let e='<div class="ksge-label">КС</div>'+'<div class="ksge-cell">—</div>'.repeat(7);e+='<div class="ksge-label">ГЭ</div>'+'<div class="ksge-cell">—</div>'.repeat(7);for(let i=0;i<3;i++){e+='<div class="ksge-label"></div>';e+='<div class="ksge-age">—</div>'.repeat(7);}el.innerHTML=e;}return;}
   const b=birthEl.value.split('-').map(Number);
   const [by,bm,bd]=b;
   const dd=String(bd).padStart(2,'0'), mm=String(bm).padStart(2,'0');
@@ -719,7 +719,7 @@ function renderCombinedSquares(){
   const el=document.getElementById('combinedGrid');
   const birthEl=document.getElementById('birthDate');
   const fioEl=document.getElementById('fioInput');
-  if(!el||!birthEl||!birthEl.value)return;
+  if(!el||!birthEl||!birthEl.value){if(el)el.innerHTML='<div style="opacity:.55;text-align:center;">—</div>';return;}
 
   const parts=birthEl.value.split('-').map(Number);
   const [by,bm,bd]=parts;
