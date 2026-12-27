@@ -163,6 +163,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .tbl-header{display:table;width:194px;border-collapse:collapse;table-layout:fixed;background:rgba(20,60,120,.96);border:1px solid rgba(125,185,255,.45);border-radius:6px 6px 0 0;margin:0 0 -1px 0}
 .tbl-header th{color:#ffffff;font-size:.82rem;font-weight:700;padding:4px 6px;text-align:left;white-space:nowrap;vertical-align:middle;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .tbl-header th.th-arc{text-align:center;font-size:.78rem;letter-spacing:-.2px;padding:4px 0;border-left:1px solid rgba(125,185,255,.55)}
+   
+.tbl-header th:not(:last-child),.years-table td:not(:last-child){border-right:1px solid rgba(125,185,255,.4)}
 .years-scroll{max-height:300px;width:192px;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;border-radius:0 0 8px 8px;border:2px solid rgba(145,200,255,.85);background:rgba(24,64,124,.45)}
 .years-scroll tr{scroll-snap-align:start}.years-scroll::-webkit-scrollbar{width:8px}
 .years-scroll::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}
@@ -1258,11 +1260,11 @@ function renderEclipses(){
     return false;
   }
   if(!natal.length&&bDay===null){
-    tbody.innerHTML=`<tr><td colspan="2" class="ecl-empty">Введите натальную карту сверху — таблица заполнится</td></tr>`;
+    tbody.innerHTML=ECLIPSE_DB.map(e=>`<tr><td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td><td class="e-info">—</td></tr>`).join('');
     if(scrollBox)scrollBox.scrollTop=0;
     return;
   }
-  const cEl=document.getElementById('calcDate');if(!cEl.value){tbody.innerHTML='';if(scrollBox)scrollBox.style.opacity=0;return;}
+  const cEl=document.getElementById('calcDate');if(!cEl.value){tbody.innerHTML=ECLIPSE_DB.map(e=>`<tr><td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td><td class="e-info">—</td></tr>`).join('');if(scrollBox)scrollBox.style.opacity=1;return;}
   const calcYear=cEl&&cEl.value?Number(cEl.value.split('-')[0]):new Date().getFullYear();
   const rowsHtml=[];
   const targets=[];
