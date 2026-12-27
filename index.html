@@ -555,7 +555,7 @@ function syncProgHeight(){
 function updateNumerology(){
   const birthEl=document.getElementById('birthDate'),calcEl=document.getElementById('calcDate'),fioEl=document.getElementById('fioInput'),block=document.getElementById('extraBlock'),info=document.getElementById('extraInfo');
   const birth=birthEl?birthEl.value:'',fio=fioEl?fioEl.value.trim():'';
-  if(!birth&&!fio){block.style.display='none';info.innerHTML='';return}
+  const dashAC='<div class="num-line"><span class="lbl">АС</span> <span>—</span></div><div class="num-line"><span class="lbl">1 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">2 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">МК</span> <span>—</span></div>';if(!birth&&!fio){block.style.display='flex';info.innerHTML='<div class="num-lines">'+dashAC+'<div class="num-line"><span class="lbl">РЭ =</span> <span>—</span></div></div>';return}
   block.style.display='flex';
   let lines='';
   if(birth){
@@ -569,10 +569,10 @@ function updateNumerology(){
     }
   }
   if(fio){
-    const re=calcRodEgregor(fio);
-    if(re!==null)lines+=`<div class="num-line"><span class="lbl">РЭ =</span> <span>${re}</span></div>`;
+    const re=fio?calcRodEgregor(fio):null;
+    lines+=`<div class="num-line"><span class="lbl">РЭ =</span> <span>${re!==null?re:'—'}</span></div>`;
   }
-  let html=`<div class="num-lines">${lines}</div>`;
+  if(!birth)lines=dashAC+lines;let html=`<div class="num-lines">${lines}</div>`;
   if(birth){
     const[,m,d]=birth.split('-').map(Number);
     let target=null;
