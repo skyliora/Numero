@@ -367,7 +367,7 @@ function renderSolarVertical(day,month,targetDate){
 
 const MONTH_NAMES=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
-function renderPersonalMonths(birthStr,calcStr){   if(!birthStr){let e='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';for(let i=0;i<6;i++)e+='<tr><td class="y-val">—</td><td class="y-val">—</td><td class="a-val">—</td></tr>';e+='</tbody></table>';document.getElementById('monthsScroll').innerHTML=e;return;}
+function renderPersonalMonths(birthStr,calcStr){   if(!birthStr){let e='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';const cs=calcStr||'';const cm=cs?parseInt(cs.slice(5,7),10):12;for(let i=0;i<6;i++){const m=((cm-1-2+i)%12+12)%12;e+='<tr><td class="y-val">'+MONTH_NAMES[m]+'</td><td class="y-val">—</td><td class="a-val">—</td></tr>';}e+='</tbody></table>';document.getElementById('monthsScroll').innerHTML=e;return;}
   const host=document.getElementById('monthsScroll');
   if(!host)return;
   const bp=(birthStr||'1986-06-05').split('-').map(Number);
@@ -859,7 +859,7 @@ function renderYearsTable(calcStr){
   const tbody=document.querySelector('#yearsTable tbody'),footer=document.getElementById('personalFooter'),scrollBox=document.getElementById('yearsScroll');
   if(!tbody)return;
   const birthEl=document.getElementById('birthDate');
-  const birth=birthEl?birthEl.value:null;if(!birth){const rows=[];for(let i=0;i<6;i++)rows.push('<tr><td class="y-val">—</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
+  const birth=birthEl?birthEl.value:null;if(!birth){const cy=calcStr?parseInt(calcStr.slice(0,4),10):2026;const rows=[];for(let i=0;i<6;i++)rows.push('<tr><td class="y-val">'+(cy+i)+'</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
   const bParts=birth.split('-').map(Number);
   const bDay=bParts[2]||5,bMonth=bParts[1]||6,bYear=bParts[0]||1986;
   const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
