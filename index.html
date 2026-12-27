@@ -367,7 +367,7 @@ function renderSolarVertical(day,month,targetDate){
 
 const MONTH_NAMES=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
-function renderPersonalMonths(birthStr,calcStr){
+function renderPersonalMonths(birthStr,calcStr){   if(!birthStr){let e='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';for(let i=0;i<6;i++)e+='<tr><td class="y-val">—</td><td class="y-val">—</td><td class="a-val">—</td></tr>';e+='</tbody></table>';document.getElementById('monthsScroll').innerHTML=e;return;}
   const host=document.getElementById('monthsScroll');
   if(!host)return;
   const bp=(birthStr||'1986-06-05').split('-').map(Number);
@@ -589,7 +589,7 @@ function renderAgeLayout(){
   const el=document.getElementById('ageGrid');
   if(!el)return;
   const birthEl=document.getElementById('birthDate');
-  const birth=birthEl&&birthEl.value?birthEl.value:'1986-06-05';
+  const birth=birthEl&&birthEl.value?birthEl.value:null; if(!birth){const dashCells=Array(5).fill('<div class="age-top-cell">—</div>').join('')+Array(5).fill('<div class="age-bot-cell">—</div>').join('');el.innerHTML='<div class="age-grid-wrap"><div class="age-grid">'+dashCells+'</div></div><div class="age-grid-wrap"><div class="age-grid">'+dashCells+'</div></div>';return;}
   const [by,bm,bd]=birth.split('-').map(Number);
   const gArc=reduceArc(sumDigits(by)),gDig=reduceTo9(sumDigits(by));
 
@@ -850,7 +850,7 @@ function renderChakraTable(birthStr){
   if(!tbody)return;
   const isDefault=(birthStr==='1986-06-05');
   const progs=isDefault?['5-6-11','11-12-5','16-18-7','17-11-10','22-17-12','9-5-5','6-17-5']:['5-6-11','11-12-5','15-15-7','17-11-10','22-15-12','5-5-6','6-17-6'];
-  const names=['7. Сахасрара','6. Аджна','5. Вишудха','4. Анахата','3. Манипура','2. Свадхистана','1. Муладхара'];
+  const names=['7. Сахасрара','6. Аджна','5. Вишудха','4. Анахата','3. Манипура','2. Свадхистана','1. Муладхара'];if(!birthStr){tbody.innerHTML=names.map(n=>`<tr><td><div class="chakra-row"><span class="chakra-name">${n}</span><span class="chakra-prog">—</span></div></td></tr>`).join('');return;}
   const classes=['ch-7','ch-6','ch-5','ch-4','ch-3','ch-2','ch-1'];
   tbody.innerHTML=progs.map((p,i)=>`<tr class="${classes[i]}"><td><div class="chakra-row"><span class="chakra-name">${names[i]}</span><span class="chakra-prog">${p}</span></div></td></tr>`).join('');
 }
@@ -859,7 +859,7 @@ function renderYearsTable(calcStr){
   const tbody=document.querySelector('#yearsTable tbody'),footer=document.getElementById('personalFooter'),scrollBox=document.getElementById('yearsScroll');
   if(!tbody)return;
   const birthEl=document.getElementById('birthDate');
-  const birth=birthEl?birthEl.value:'1986-06-05';
+  const birth=birthEl?birthEl.value:null;if(!birth){const rows=[];for(let i=0;i<6;i++)rows.push('<tr><td class="y-val">—</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
   const bParts=birth.split('-').map(Number);
   const bDay=bParts[2]||5,bMonth=bParts[1]||6,bYear=bParts[0]||1986;
   const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
@@ -1313,7 +1313,7 @@ function renderMatrixSvg(){
 
 function updateLowerBlocks(){
   const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
-  const birth=bEl?bEl.value:'1986-06-05',calc=cEl?cEl.value:'2026-12-23';
+  const birth=bEl?bEl.value:'',calc=cEl?cEl.value:'';
   renderAgeLayout();
   renderKsGe();
   renderChakraTable(birth);
