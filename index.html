@@ -220,7 +220,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <div class="prog-scroll">
 <table class="prog-table" id="progTable">
 <thead><tr><th>Год</th><th>Возраст</th></tr></thead>
-<tbody></tbody>
+<tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody>
 </table>
 </div>
 <div class="prog-tip" id="progTip"></div>
@@ -719,7 +719,7 @@ function renderCombinedSquares(){
   const el=document.getElementById('combinedGrid');
   const birthEl=document.getElementById('birthDate');
   const fioEl=document.getElementById('fioInput');
-  if(!el||!birthEl||!birthEl.value){if(el)el.innerHTML='<div style="opacity:.55;text-align:center;">—</div>';return;}
+  if(!el||!birthEl||!birthEl.value){if(el)el.innerHTML=(function(){var cf=function(r,c){var cls='cg-cell';if(r<=2&&c<=2){if(r===0)cls+=' cg-tl-top';if(c===0)cls+=' cg-tl-left';if(r===2)cls+=' cg-tl-bottom';if(c===2)cls+=' cg-tl-right';}if(r<=2&&c>=3){if(r===0)cls+=' cg-tr-top';if(c===5)cls+=' cg-tr-right';if(r===2)cls+=' cg-tr-bottom';if(c===3)cls+=' cg-tr-left';}if(r>=3&&c<=2){if(r===5)cls+=' cg-bl-bottom';if(c===0)cls+=' cg-bl-left';if(r===3)cls+=' cg-bl-top';if(c===2)cls+=' cg-bl-right';}if(r>=3&&c>=3){if(r===5)cls+=' cg-br-bottom';if(c===5)cls+=' cg-br-right';if(r===3)cls+=' cg-br-top';if(c===3)cls+=' cg-br-left';}if(r===2&&c===2)cls+=' cg-center-tl';if(r===2&&c===3)cls+=' cg-center-tr';if(r===3&&c===2)cls+=' cg-center-bl';if(r===3&&c===3)cls+=' cg-center-br';return cls;};var dh='';for(var r=0;r<6;r++)for(var c=0;c<6;c++)dh+='<div class="'+cf(r,c)+'" data-r="'+r+'" data-c="'+c+'" style="opacity:.45">—</div>';return dh;})();return;}
 
   const parts=birthEl.value.split('-').map(Number);
   const [by,bm,bd]=parts;
