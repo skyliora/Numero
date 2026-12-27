@@ -509,7 +509,7 @@ function renderPrognostika(){
   const tbody=document.querySelector('#progTable tbody');
   if(!tbody)return;
   bindProgTip();
-  const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime');;const cChk=document.getElementById('calDate');if(!bEl.value||!cChk.value||!tEl.value){tbody.innerHTML='';return;}
+  const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime');;const cChk=document.getElementById('calDate');if(!bEl.value||!cChk.value||!tEl.value){tbody.innerHTML='<tr><td></td><td></td></tr>'.repeat(14);return;}
   const birth=(bEl&&bEl.value)||'1986-06-05';
   const [by,bm,bd]=birth.split('-').map(Number);
   const tm=(tEl&&tEl.value?tEl.value:'12:23').split(':').map(Number);
