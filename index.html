@@ -182,8 +182,8 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .years-table .a-red{color:#ff5c5c;font-weight:800;text-shadow:-.5px -.5px 0 #fff,.5px -.5px 0 #fff,-.5px .5px 0 #fff,.5px .5px 0 #fff}
 .personal-footer{margin-top:6px;text-align:center;font-size:.86rem;font-weight:700;color:#ffffff;letter-spacing:.4px;background:rgba(24,64,124,.62);border:1px solid rgba(125,185,255,.45);border-radius:8px;padding:5px 10px;text-shadow:-.5px -.5px 0 #000,.5px -.5px 0 #000,-.5px .5px 0 #000,.5px .5px 0 #000}
 .matrix-box{display:flex;justify-content:center;align-items:center;background:rgba(10,32,70,.55);border-radius:12px;padding:8px;border:1px solid rgba(110,180,255,.25)}.pyth-line span{color:#ffd700!important;font-size:1.3rem!important;font-weight:800}.num-line span:not(.lbl){font-size:1.3rem!important;font-weight:800}.pyth-line span{color:#ffd700!important;font-size:1.3rem!important;font-weight:800}.num-line span:not(.lbl){font-size:1.3rem!important;font-weight:800}
-.years-table .year-sep td{font-weight:700;color:#ffd656;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(125,185,255,.15)} #yearsScroll,#monthsScroll{height:146px!important}  .retro-card{overflow-x:auto;overflow-y:hidden}.retro-card .card-title{color:#fff!important}.retro-card::-webkit-scrollbar{width:8px}.retro-card::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}.retro-card::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px} .retro-card table{white-space:nowrap} .retro-card::-webkit-scrollbar{height:8px;width:0} .retro-card::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px} .retro-card::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px} .retro-card table{border-collapse:collapse;width:100%} .ecl-table td,.years-table td,.tbi,.retro-card table td{height:26px;line-height:1.2;padding:3px 8px;box-sizing:border-box}.retro-card table td{background:rgba(24,64,124,.45);border-bottom:1px solid rgba(125,185,255,.45);border-right:1px solid rgba(125,185,255,.45);padding:4px 10px;color:#fff} .retro-card table td:first-child{border-left:1px solid rgba(125,185,255,.45)} .retro-card table tr:first-child td{border-top:1px solid rgba(125,185,255,.45)} .retro-card::-webkit-scrollbar-track{background:rgba(120,180,255,.25);border-radius:6px} .retro-card::-webkit-scrollbar-thumb{background:#7ec8ff;border-radius:6px} 
-</style>
+.years-table .year-sep td{font-weight:700;color:#ffd656;text-align:left;padding:6px 8px;border-bottom:1px solid rgba(125,185,255,.15)} #yearsScroll,#monthsScroll{height:146px!important}  .retro-card{overflow-x:auto;overflow-y:hidden}.retro-card .card-title{color:#fff!important}.retro-card::-webkit-scrollbar{width:8px}.retro-card::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}.retro-card::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px} .retro-card table{white-space:nowrap} .retro-card::-webkit-scrollbar{height:8px;width:0} .retro-card::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px} .retro-card::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px} .retro-card table{border-collapse:collapse;width:100%} .ecl-table td,.years-table td,.tbi,.retro-card table td{height:26px;line-height:20px;padding:2px 8px;box-sizing:border-box}.retro-card table td{background:rgba(24,64,124,.45);border-bottom:1px solid rgba(125,185,255,.45);border-right:1px solid rgba(125,185,255,.45);padding:4px 10px;color:#fff} .retro-card table td:first-child{border-left:1px solid rgba(125,185,255,.45)} .retro-card table tr:first-child td{border-top:1px solid rgba(125,185,255,.45)} .retro-card::-webkit-scrollbar-track{background:rgba(120,180,255,.25);border-radius:6px} .retro-card::-webkit-scrollbar-thumb{background:#7ec8ff;border-radius:6px} 
+.card [class*="-scroll"]::-webkit-scrollbar{width:8px;height:8px}.card [class*="-scroll"]::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}.card [class*="-scroll"]::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}.card [class*="-scroll"]::-webkit-scrollbar{width:8px;height:8px}.card [class*="-scroll"]::-webkit-scrollbar-track{background:rgba(12,36,80,.6);border-radius:6px}.card [class*="-scroll"]::-webkit-scrollbar-thumb{background:#dbeafe;border-radius:6px}</style>
 </head>
 <body>
 <div class="container">
@@ -377,12 +377,12 @@ function renderPersonalMonths(birthStr,calcStr){
   const calcYear=cp[0]||2026,calcMonth=cp[1]||12;
   const solarOf=(y,m)=>m>=bMonth?y:y-1;
   const startSolar=solarOf(calcYear,calcMonth);
-  const from=bYear,to=startSolar+5;
+  const from=startSolar,to=startSolar;
   const redSet=karmicReds(bDay,bMonth,bYear);
   let html='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';
   for(let sy=from;sy<=to;sy++){
     html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;
-    for(let k=0;k<12;k++){
+    const kc=(calcMonth-bMonth+12)%12;for(let k=Math.max(0,kc-2);k<Math.min(12,kc+4);k++){
       const mNum=((bMonth-1+k)%12)+1;
       const pm=reduceTo9(reduceTo9(bDay+bMonth+sumDigits(sy))+mNum);
       const mArcans=[...new Set(yearArcans(bDay,bMonth,sy).map(a=>reduceArc(a+mNum)))];
@@ -864,7 +864,7 @@ function renderYearsTable(calcStr){
   const bParts=birth.split('-').map(Number);
   const bDay=bParts[2]||5,bMonth=bParts[1]||6,bYear=bParts[0]||1986;
   const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
-  const startYear=bYear,endYear=calcYear+8;
+  const startYear=calcYear,endYear=calcYear+5;
   const redSet=karmicReds(bDay,bMonth,bYear);
   const rowsData=[];
 
