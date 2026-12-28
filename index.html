@@ -224,7 +224,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
    <style>.retro-info{margin:0!important}</style>
    <style>.retro-scroll{height:auto!important;max-height:none!important;flex:1 1 auto!important;min-height:0!important;overflow:auto!important}</style>
    <style>.years-card{padding-bottom:14px}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
-   <script>(function(){function fit(s){var cs=getComputedStyle(s);var pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);var row=s.querySelector('tbody tr');if(!row)return;var rh=row.offsetHeight;if(!rh)return;var n=Math.floor((s.clientHeight-pad)/rh);if(n<1)return;var h=n*rh+pad;s.style.setProperty('height',h+'px','important');s.style.setProperty('flex','0 0 '+h+'px','important')}function go(){var e=document.getElementById('eclScroll');if(e)fit(e);var r=document.querySelector('.retro-scroll');if(r)fit(r)}window.addEventListener('load',go);window.addEventListener('resize',go);setTimeout(go,500)})();</script>
+   <script>(function(){function fit(s){var cs=getComputedStyle(s);var pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);var tb=s.querySelector('table');if(tb){var tcs=getComputedStyle(tb);pad+=parseFloat(tcs.paddingBottom)+Math.ceil(parseFloat(tcs.borderBottomWidth));}var row=s.querySelector('tbody tr');if(!row)return;var rh=row.offsetHeight;if(!rh)return;var n=Math.floor((s.clientHeight-pad)/rh);if(n<1)return;var h=n*rh+pad;s.style.setProperty('height',h+'px','important');s.style.setProperty('flex','0 0 '+h+'px','important')}function go(){var e=document.getElementById('eclScroll');if(e)fit(e);var r=document.querySelector('.retro-scroll');if(r)fit(r)}window.addEventListener('load',go);window.addEventListener('resize',go);setTimeout(go,500)})();</script>
 </head>
 <body>
 <div class="container">
@@ -633,7 +633,7 @@ function renderAgeLayout(){
   const el=document.getElementById('ageGrid');
   if(!el)return;
   const birthEl=document.getElementById('birthDate');
-  const birth=birthEl&&birthEl.value?birthEl.value:null; if(!birth){const dashCells=Array(5).fill('<div class="age-top-cell">—</div>').join('')+Array(5).fill('<div class="age-bot-cell">—</div>').join('');el.innerHTML='<div class="age-grid-wrap"><div class="age-grid">'+dashCells+'</div></div><div class="age-grid-wrap"><div class="age-grid">'+dashCells+'</div></div>';return;}
+  const birth=birthEl&&birthEl.value?birthEl.value:null;let emptyAge=false;if(!birth){emptyAge=true;}
   const [by,bm,bd]=birth.split('-').map(Number);
   const gArc=reduceArc(sumDigits(by)),gDig=reduceTo9(sumDigits(by));
 
@@ -661,11 +661,11 @@ function renderAgeLayout(){
     let h='<div class="age-grid-wrap"><div class="age-grid">';
     top.forEach(v=>h+=`<div class="age-top-cell">${v}</div>`);
     bot.forEach(v=>h+=`<div class="age-bot-cell">${v}</div>`);
-    if(extraLabel)h+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 260 82" xmlns="http://www.w3.org/2000/svg">${svgLines}</svg></div>`;
+    if(extraLabel)h+=`<div class="age-label-row"><svg class="age-diag-svg" viewBox="0 0 260 82" xmlns="http://www.w3.org/2000/svg" >${emptyAge?svgLines.replace(/<text[\s\S]*?<\/text>/g,''):svgLines}</svg></div>`;
     h+='</div></div>';
     return h;
   };
-  el.innerHTML=cellsFor(digTop,digBot,false)+cellsFor(arcTop,arcBot,true);
+  if(emptyAge){const dash=Array(5).fill('—');el.innerHTML=cellsFor(dash,dash,false)+cellsFor(dash,dash,true);}else{el.innerHTML=cellsFor(digTop,digBot,false)+cellsFor(arcTop,arcBot,true);}
 }
 
 function renderKsGe(){
