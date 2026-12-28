@@ -1374,7 +1374,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   ['birthDate','calcDate','fioInput','birthTime','natalInput'].forEach(id=>{
     const el=document.getElementById(id);
     if(!el)return;
-    el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks()});
+    if(id!=='birthDate'&&id!=='calcDate')el.addEventListener('input',()=>{updateNumerology();updateLowerBlocks();});
     el.addEventListener('change',()=>{updateNumerology();updateLowerBlocks()});
   });
   updateNumerology();
