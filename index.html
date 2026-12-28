@@ -552,7 +552,7 @@ function renderPrognostika(){
   if(!tbody)return;
   bindProgTip();
  
-const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),cChk=document.getElementById('calcDate');if(!bEl||!tEl||!cChk||!bEl.value||!cChk.value||!tEl.value){tbody.innerHTML='<tr><td colspan="2">—</td></tr>';return}
+const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),cChk=document.getElementById('calcDate');if(!bEl||!tEl||!cChk||!bEl.value||!cChk.value||!tEl.value){return}
 
   const birth=(bEl&&bEl.value)||'1986-06-05';
   const [by,bm,bd]=birth.split('-').map(Number);
