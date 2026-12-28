@@ -220,7 +220,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
   
 <style>.chakra-card{padding:0}.chakra-card .chakra-table{width:100%;min-width:240px}</style>
    
-<style>.ecl-scroll tbody tr{scroll-snap-align:start}</style>
+<style>.retro-card{display:flex!important;flex-direction:column!important}.retro-card .card-title{flex:0 0 auto!important}.retro-scroll{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}.retro-scroll table{flex:1 1 auto!important;height:auto!important;min-height:100%}</style>
 </head>
 <body>
 <div class="container">
@@ -1376,5 +1376,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('resize',syncProgHeight);
 });
 </script>
-</body>
+<script>
+document.querySelectorAll('#eclScroll,.retro-scroll').forEach(function(s){
+s.addEventListener('wheel',function(e){
+e.preventDefault();
+var r0=s.querySelector('tbody tr');
+if(!r0)return;
+var h=r0.offsetHeight,base=r0.offsetTop;
+var idx=Math.round((s.scrollTop-base)/h)+(e.deltaY>0?1:-1);
+if(idx<0)idx=0;
+s.scrollTop=base+idx*h;
+},{passive:false});
+});
+</script></body>
 </html>
