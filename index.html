@@ -1320,7 +1320,7 @@ function renderEclipses(){
     }
     if(aim<0)aim=targets.length-1;
     const tr=trs[aim];
-    if(tr)scrollBox.scrollTop=tr.offsetTop-scrollBox.clientHeight/2+tr.clientHeight/2;
+    if(tr){const rh=tr.clientHeight||24;const top=tr.offsetTop-scrollBox.clientHeight/2+rh/2;scrollBox.scrollTop=Math.max(0,Math.round(top/rh)*rh);}
   }
 }
 
