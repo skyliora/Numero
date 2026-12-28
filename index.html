@@ -203,7 +203,15 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .tbl-header th{vertical-align:middle!important;line-height:1.2!important;padding-top:5px!important;padding-bottom:5px!important}/* затмения: прокрутка целыми строками */
 .ecl-scroll{scroll-snap-type:y mandatory}
 .ecl-scroll tr{scroll-snap-align:start}
-.ecl-scroll thead tr{scroll-snap-align:none}</style>
+.ecl-scroll thead tr{scroll-snap-align:none}/* тайм-коды: таблица на всю высоту и ширину карточки */
+.prog-card{display:flex;flex-direction:column}
+.prog-card .card-title{flex:none}
+.prog-card #progTable{flex:1;min-height:0;width:100%;table-layout:fixed}
+.prog-card #progTip{flex:none}
+/* ретро: строки до низа карточки */
+.retro-card{display:flex;flex-direction:column}
+.retro-card .card-title{flex:none}
+.retro-card table{flex:1;min-height:0;width:100%}</style>
    
 </head>
 <body>
@@ -566,12 +574,12 @@ function renderPrognostika(){
 }
 
 function syncProgHeight(){
-  const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card');
+  const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card'),rc=document.querySelector('.retro-card');
   if(!pc||!yc)return;
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
-  if(!sameRow){pc.style.height='';if(ec)ec.style.height='';return}
-  pc.style.height=Math.max(160,yc.offsetHeight-24)+'px';
-  if(ec)ec.style.height=Math.max(160,yc.offsetHeight-24)+'px';
+  if(!sameRow){pc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';return}
+  const h=Math.max(160,yc.offsetHeight-24)+'px';pc.style.height=h;
+  if(ec)ec.style.height=h;if(rc)rc.style.height=h;
 }
 
 function updateNumerology(){
