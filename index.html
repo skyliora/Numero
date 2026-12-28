@@ -197,7 +197,10 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 #progTable th:nth-child(1),#progTable td:nth-child(1){width:50%!important}
 #progTable th:nth-child(2),#progTable td:nth-child(2){width:50%!important}
 /* ретро-планеты: не резать строки */
-.retro-card{overflow-y:auto!important}</style>
+.retro-card{overflow-y:auto!important}/* тайм-коды: черта между колонками до низа */
+#progTable th:not(:last-child),#progTable td:not(:last-child){border-right:1px solid rgba(125,185,255,.4)}
+/* заголовки — по центру высоты строки */
+.tbl-header th{vertical-align:middle!important;line-height:1.2!important;padding-top:5px!important;padding-bottom:5px!important}</style>
    
 </head>
 <body>
