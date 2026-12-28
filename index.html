@@ -200,7 +200,10 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 .retro-card{overflow-y:auto!important}/* тайм-коды: черта между колонками до низа */
 #progTable th:not(:last-child),#progTable td:not(:last-child){border-right:1px solid rgba(125,185,255,.4)}
 /* заголовки — по центру высоты строки */
-.tbl-header th{vertical-align:middle!important;line-height:1.2!important;padding-top:5px!important;padding-bottom:5px!important}</style>
+.tbl-header th{vertical-align:middle!important;line-height:1.2!important;padding-top:5px!important;padding-bottom:5px!important}/* затмения: прокрутка целыми строками */
+.ecl-scroll{scroll-snap-type:y mandatory}
+.ecl-scroll tr{scroll-snap-align:start}
+.ecl-scroll thead tr{scroll-snap-align:none}</style>
    
 </head>
 <body>
