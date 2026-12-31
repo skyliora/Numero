@@ -903,15 +903,15 @@ function renderYearsTable(calcStr){
   const tbody=document.querySelector('#yearsTable tbody'),footer=document.getElementById('personalFooter'),scrollBox=document.getElementById('yearsScroll');
   if(!tbody)return;
   const birthEl=document.getElementById('birthDate');
-  const birth=birthEl?birthEl.value:null;if(!birth){const cy=calcStr?parseInt(calcStr.slice(0,4),10):2026;const rows=[];for(let i=0;i<6;i++)rows.push('<tr><td class="y-val">'+(cy+i)+'</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
+  const birth=birthEl?birthEl.value:null;if(!birth){const cy=calcStr?parseInt(calcStr.slice(0,4),10):2026;const rows=[];for(let i=0;i<7;i++)rows.push('<tr><td class="y-val">'+(cy-i)+'</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
   const bParts=birth.split('-').map(Number);
   const bDay=bParts[2]||5,bMonth=bParts[1]||6,bYear=bParts[0]||1986;
   const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
-  const startYear=calcYear,endYear=calcYear+5;
+  const startYear=calcYear,endYear=calcYear-6;
   const redSet=karmicReds(bDay,bMonth,bYear);
   const rowsData=[];
 
-  for(let yr=startYear;yr<=endYear;yr++){
+  for(let yr=startYear;yr>=endYear;yr--){
     const ySum=sumDigits(yr);
     const personalYear=reduceTo9(reduceTo9(ySum)+bDay+bMonth);
     const arcParts=yearArcans(bDay,bMonth,yr);
