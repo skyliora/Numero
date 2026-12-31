@@ -212,7 +212,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 /* ретро: строки до низа карточки */
 .retro-card{display:flex;flex-direction:column}
 .retro-card .card-title{flex:none}
-.retro-card table{flex:1;min-height:0;}.prog-card .card-title,.retro-card .card-title,.years-card .card-title,.eclipse-card .card-title{height:30px;margin:0;display:flex;align-items:center;justify-content:center}.years-card{display:flex;flex-direction:column}.years-card::before{content:"";height:30px;flex:none}</style>
+.retro-card table{flex:1;min-height:0;}.prog-card .card-title,.retro-card .card-title,.years-card .card-title,.eclipse-card .card-title{height:30px;margin:0;display:flex;align-items:center;justify-content:center}.years-card{display:flex;flex-direction:column}</style>
   
   
 </style>
@@ -422,13 +422,13 @@ function renderPersonalMonths(birthStr,calcStr){   if(!birthStr){let e='<table c
   
   const redSet=karmicReds(bDay,bMonth,bYear);
   let html='<table class="years-table"><colgroup><col style="width:92px"><col style="width:48px"><col style="width:70px"></colgroup><tbody>';
- const startSolar=solarOf(calcYear,calcMonth);let mNum=calcMonth,cy=calcYear,sy=startSolar;
-    for(let i=0;i<7;i++){
+ const startSolar=solarOf(calcYear,calcMonth);let mNum=bMonth,cy=bYear,sy=solarOf(bYear,bMonth);const k=(calcYear-bYear)*12+(calcMonth-bMonth),endIdx=(Math.max(0,Math.ceil(k/12))||1)*12;
+    for(let i=0;i<=endIdx;i++){
       if(mNum===bMonth){html+=`<tr class="year-sep"><td colspan="3">Соляр ${sy}</td></tr>`;sy++;}
       const pm=reduceTo9(reduceTo9(bDay+bMonth+sumDigits(sy))+mNum);
       const mArcans=[...new Set(yearArcans(bDay,bMonth,sy).map(a=>reduceArc(a+mNum)))];
       const mArcHtml=mArcans.map(n=>redSet.has(n)?`<span class="a-red">${n}</span>`:`<span>${n}</span>`).join('/');
-      const active=(i===0);
+      const active=(mNum===calcMonth&&cy===calcYear);
       html+=`<tr class="${active?'active-row':''}"><td class="y-val">${MONTH_NAMES[mNum-1]}</td><td class="y-val">${pm}</td><td class="a-val">${mArcHtml}</td></tr>`;
       mNum++;if(mNum>12){mNum=1;cy++;}
     }
@@ -906,8 +906,8 @@ function renderYearsTable(calcStr){
   const birth=birthEl?birthEl.value:null;if(!birth){const cy=calcStr?parseInt(calcStr.slice(0,4),10):2026;const rows=[];for(let i=0;i<7;i++)rows.push('<tr><td class="y-val">'+(cy-i)+'</td><td class="y-val">—</td><td class="a-val">—</td></tr>');tbody.innerHTML=rows.join('');if(footer)footer.textContent='Личный день —';return;}
   const bParts=birth.split('-').map(Number);
   const bDay=bParts[2]||5,bMonth=bParts[1]||6,bYear=bParts[0]||1986;
-  const calcYear=calcStr?Number(calcStr.split('-')[0]):2026;
-  const startYear=calcYear,endYear=calcYear-6;
+  const cp=calcStr?calcStr.split('-').map(Number):[2026,12,23];const calcYear=cp[0]||2026,calcMonth=cp[1]||12,calcDay=cp[2]||23;const curSolar=(calcMonth>bMonth||(calcMonth===bMonth&&calcDay>=bDay))?calcYear:calcYear-1;
+  const startYear=curSolar+1,endYear=bYear;
   const redSet=karmicReds(bDay,bMonth,bYear);
   const rowsData=[];
 
@@ -915,7 +915,7 @@ function renderYearsTable(calcStr){
     const ySum=sumDigits(yr);
     const personalYear=reduceTo9(reduceTo9(ySum)+bDay+bMonth);
     const arcParts=yearArcans(bDay,bMonth,yr);
-    rowsData.push({yr,personalYear,arcParts,active:yr===calcYear});
+    rowsData.push({yr,personalYear,arcParts,active:yr===curSolar});
   }
 
   tbody.innerHTML=rowsData.map(r=>{
@@ -1319,10 +1319,10 @@ function renderEclipses(){
       if(angDiff(eL,nLong)<=ECL_ORB){matchedPlanet=n;break}
     }
     const bdayHit=nearBirthday(e);
-    if(!matchedPlanet&&!bdayHit)continue;
+    
     const esign=SIGNS[e.s];
     const eclSym=e.t==='S'?'☉':'☾';
-    const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:`<span class="ecl-sym ecl-white">${eclSym}</span>`;
+    const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:'';
     const infoHtml=(matchedPlanet?`<span class="ecl-sym ecl-planet">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym ecl-white">${esign.sym}</span> `:'')+bdayCell;
     const hitClass=matchedPlanet?' ecl-hit':'';
     rowsHtml.push(`<tr class="${hitClass}">
