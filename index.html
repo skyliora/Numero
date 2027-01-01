@@ -225,7 +225,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
    <style>.retro-info{margin:0!important}</style>
    <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:none!important}</style>
    <style>#yearsScroll{height:auto!important;max-height:210px;padding-bottom:14px;overflow-y:auto!important}#monthsScroll{height:auto!important;max-height:160px;overflow-y:auto!important}</style>
-   <style>.years-card{padding-bottom:14px}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
+   <style>.years-card{padding-bottom:14px;border-radius:14px;overflow:hidden}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
  
 </head>
 <body>
@@ -592,8 +592,11 @@ function syncProgHeight(){
   if(!pc||!yc)return;
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';return}
-  const h=Math.max(160,yc.offsetHeight)+'px';pc.style.height=h;
-  if(ec)ec.style.height=h;if(rc)rc.style.height=h;
+  const hs=[pc.offsetHeight,yc.offsetHeight];
+  if(ec)hs.push(ec.offsetHeight);
+  if(rc)hs.push(rc.offsetHeight);
+  const h=Math.max.apply(null,hs)+'px';
+  pc.style.height=h;if(ec)ec.style.height=h;if(rc)rc.style.height=h;
 }
 
 function updateNumerology(){
@@ -1355,18 +1358,19 @@ function renderMatrixSvg(){
   box.innerHTML=`<svg viewBox="0 0 360 360" width="100%" height="280" xmlns="http://www.w3.org/2000/svg"><polygon points="180,30 300,95 330,210 240,320 120,320 30,210 60,95" fill="rgba(20,60,120,0.25)" stroke="#4fc3f7" stroke-width="2"/><line x1="180" y1="30" x2="180" y2="320" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="300" y2="95" stroke="#3b82f6" stroke-width="1.5"/><line x1="30" y1="210" x2="330" y2="210" stroke="#3b82f6" stroke-width="1.5"/><line x1="60" y1="95" x2="240" y2="320" stroke="#e11d48" stroke-width="1.5"/><line x1="300" y1="95" x2="120" y2="320" stroke="#e11d48" stroke-width="1.5"/><circle cx="180" cy="180" r="24" fill="#1d4e89" stroke="#ffd166" stroke-width="2.5"/><text x="180" y="186" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="bold">7</text><g font-size="14" font-weight="bold" text-anchor="middle"><circle cx="180" cy="40" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="180" y="45" fill="#4fc3f7">6</text><circle cx="290" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="290" y="105" fill="#4fc3f7">12</text><circle cx="318" cy="210" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="318" y="215" fill="#ff6b6b">6</text><circle cx="232" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="232" y="313" fill="#4fc3f7">5</text><circle cx="180" cy="308" r="17" fill="#123366" stroke="#ff6b6b" stroke-width="2"/><text x="180" y="313" fill="#ff6b6b">17</text><circle cx="128" cy="308" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="128" y="313" fill="#4fc3f7">22</text><circle cx="42" cy="210" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="42" y="215" fill="#4fc3f7">6</text><circle cx="70" cy="100" r="17" fill="#123366" stroke="#4fc3f7" stroke-width="2"/><text x="70" y="105" fill="#4fc3f7">6</text></g><g font-size="11" font-weight="bold" text-anchor="middle"><circle cx="135" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="135" y="179" fill="#eaf2ff">6</text><circle cx="155" cy="175" r="12" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="155" y="179" fill="#eaf2ff">7</text><circle cx="215" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="215" y="179" fill="#ffd166">1</text><circle cx="238" cy="175" r="12" fill="#123366" stroke="#f59e0b" stroke-width="1.5"/><text x="238" y="179" fill="#ffd166">5</text><circle cx="180" cy="140" r="11" fill="#123366" stroke="#22c55e" stroke-width="1.5"/><text x="180" y="144" fill="#86efac">8</text><circle cx="180" cy="255" r="11" fill="#123366" stroke="#4fc3f7" stroke-width="1.5"/><text x="180" y="259" fill="#4fc3f7">6</text></g></svg>`;
 }
 
+function safe(label,fn){try{fn()}catch(e){console.error('Ошибка в '+label+':',e)}}
 function updateLowerBlocks(){
   const bEl=document.getElementById('birthDate'),cEl=document.getElementById('calcDate');
   const birth=bEl?bEl.value:'',calc=cEl?cEl.value:'';
-  renderAgeLayout();
-  renderKsGe();
-  renderChakraTable(birth);
-  renderCombinedSquares();
-  renderYearsTable(calc);
-  renderPrognostika();
-  renderPersonalMonths(birth,calc);
-  renderEclipses();
-  renderMatrixSvg();
+  safe('возраст',()=>renderAgeLayout());
+  safe('Ки-Гэ',()=>renderKsGe());
+  safe('чакры',()=>renderChakraTable(birth));
+  safe('квадраты',()=>renderCombinedSquares());
+  safe('тайм-коды',()=>renderYearsTable(calc));
+  safe('прогноз',()=>renderPrognostika());
+  safe('личные месяцы',()=>renderPersonalMonths(birth,calc));
+  safe('затмения',()=>renderEclipses());
+  safe('матрица',()=>renderMatrixSvg());
   requestAnimationFrame(syncProgHeight);
 }
 
