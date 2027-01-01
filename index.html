@@ -1348,7 +1348,7 @@ function renderEclipses(){
     }
     if(aim<0)aim=targets.length-1;
     const tr=trs[aim];
-    if(tr){const rh=tr.offsetHeight||24;const first=tbody.querySelector('tr');const base=first?first.offsetTop:0;const rows=tbody.querySelectorAll('tr');const pitch=rows.length>1?rows[1].offsetTop-first.offsetTop:rh;const fit=Math.max(1,Math.floor((scrollBox.clientHeight-base)/pitch));scrollBox.style.height=(base+fit*pitch)+'px';const top=tr.offsetTop-scrollBox.clientHeight/2+rh/2;scrollBox.scrollTop=base+Math.max(0,Math.round((top-base)/rh))*rh;}
+    if(tr){const rh=tr.offsetHeight||24;const first=tbody.querySelector('tr');const base=first?first.offsetTop:0;const rows=tbody.querySelectorAll('tr');const pitch=rows.length>1?rows[1].offsetTop-first.offsetTop:rh;const fit=Math.max(1,Math.floor((scrollBox.clientHeight-base)/pitch));scrollBox.style.height=Math.min(base+fit*pitch,base+10*rh)+'px'+'px';const top=tr.offsetTop-scrollBox.clientHeight/2+rh/2;scrollBox.scrollTop=base+Math.max(0,Math.round((top-base)/rh))*rh;}
   }
 }
 
