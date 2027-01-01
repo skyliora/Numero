@@ -223,7 +223,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
    
 <style>.retro-card{display:flex!important;flex-direction:column!important}.retro-card .card-title{flex:0 0 auto!important}.retro-scroll{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}.retro-scroll table{flex:1 1 auto!important;height:auto!important;min-height:100%}</style>
    <style>.retro-info{margin:0!important}</style>
-   <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:none!important}</style>
+   <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:420px!important}</style>
    <style>#yearsScroll{height:auto!important;max-height:210px;padding-bottom:14px;overflow-y:auto!important}#monthsScroll{height:auto!important;max-height:160px;overflow-y:auto!important}</style>
    <style>.years-card{padding-bottom:14px;border-radius:14px;overflow:hidden}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
  
@@ -552,7 +552,7 @@ function renderPrognostika(){
   if(!tbody)return;
   bindProgTip();
  
-const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),cChk=document.getElementById('calcDate');if(!bEl||!cChk||!bEl.value||!cChk.value){return}
+const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),cChk=document.getElementById('calcDate');if(!bEl||!cChk||!bEl.value){return}if(!cChk.value){const d=new Date();cChk.value=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
 
   const birth=(bEl&&bEl.value)||'1986-06-05';
   const [by,bm,bd]=birth.split('-').map(Number);
@@ -627,7 +627,7 @@ function updateNumerology(){
       const[cy,cm,cd]=calcEl.value.split('-').map(Number);
       target=new Date(cy,cm-1,cd);
     }
-    html+=renderSolarVertical(d,m,target);
+    html+=renderSolarVertical(d,m,target)}else{html+='<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&nbsp;</td></tr>').join('')+'</tbody></table>';
   }
   info.innerHTML=html;
 }
