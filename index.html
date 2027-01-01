@@ -589,7 +589,7 @@ const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birt
 
 function syncProgHeight(){
   const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card'),rc=document.querySelector('.retro-card');
-  if(!pc||!yc)return;pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';document.querySelectorAll('#eclScroll,.retro-scroll,#monthsScroll,#yearsScroll').forEach(function(s){s.style.height=''});
+  if(!pc||!yc)return;pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';document.querySelectorAll('#eclScroll,.retro-scroll,#monthsScroll,#yearsScroll').forEach(function(s){s.style.maxHeight='420px';s.style.overflowY='auto'});
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';return}
   const hs=[pc.offsetHeight,yc.offsetHeight];
