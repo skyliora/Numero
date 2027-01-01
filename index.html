@@ -224,7 +224,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 <style>.retro-card{display:flex!important;flex-direction:column!important}.retro-card .card-title{flex:0 0 auto!important}.retro-scroll{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}.retro-scroll table{flex:1 1 auto!important;height:auto!important;min-height:100%}</style>
    <style>.retro-info{margin:0!important}</style>
    <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:none!important}</style>
-   <style>#yearsScroll{height:auto!important;max-height:210px;overflow-y:auto!important}#monthsScroll{height:auto!important;max-height:160px;overflow-y:auto!important}</style>
+   <style>#yearsScroll{height:auto!important;max-height:210px;padding-bottom:14px;overflow-y:auto!important}#monthsScroll{height:auto!important;max-height:160px;overflow-y:auto!important}</style>
    <style>.years-card{padding-bottom:14px}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
  
 </head>
@@ -1324,7 +1324,7 @@ function renderEclipses(){
     const eclSym=e.t==='S'?'☉':'☾';
     const bdayCell=bdayHit?`<div class="ecl-bday"><span class="ecl-sym ecl-white">${eclSym}</span> День рождения</div>`:'';
     const infoHtml=(matchedPlanet?`<span class="ecl-sym ecl-planet">${matchedPlanet.sym}</span> ${Math.floor(e.deg)}°<span class="ecl-sym ecl-white">${esign.sym}</span> `:'')+bdayCell;
-    const hitClass=matchedPlanet?' ecl-hit':'';
+    const hitClass=(matchedPlanet||bdayHit)?' ecl-hit':'';
     rowsHtml.push(`<tr class="${hitClass}">
       <td class="e-date">${String(e.d).padStart(2,'0')}.${String(e.m).padStart(2,'0')}.${e.y}</td>
       <td class="e-info">${infoHtml}</td>
@@ -1336,11 +1336,11 @@ function renderEclipses(){
     const trs=tbody.querySelectorAll('tr');
     let aim=-1;
     for(let i=0;i<targets.length;i++){
-      if(targets[i].trClass){aim=i;break}
+      if(targets[i].trClass&&targets[i].year>=calcYear){aim=i;break}
     }
     if(aim<0){
       for(let i=0;i<targets.length;i++){
-        if(targets[i].year>=calcYear){aim=i;break}
+        if(targets[i].trClass){aim=i;break}
       }
     }
     if(aim<0)aim=targets.length-1;
