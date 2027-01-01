@@ -223,7 +223,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
    
 <style>.retro-card{display:flex!important;flex-direction:column!important}.retro-card .card-title{flex:0 0 auto!important}.retro-scroll{flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}.retro-scroll table{flex:1 1 auto!important;height:auto!important;min-height:100%}</style>
    <style>.retro-info{margin:0!important}</style>
-   <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:420px!important}.prog-years-row{align-items:flex-start}</style>
+   <style>.ecl-scroll,.retro-scroll{overflow-y:auto!important}.retro-scroll{max-height:420px!important}.prog-years-row{align-items:flex-start}.solar-table-v{width:100%}.solar-table-v td{height:30px}</style>
    <style>#yearsScroll{height:auto!important;max-height:210px;padding-bottom:14px;overflow-y:auto!important}#monthsScroll{height:auto!important;max-height:160px;overflow-y:auto!important}</style>
    <style>.years-card{padding-bottom:14px;border-radius:14px;overflow:hidden}#eclScroll table{border-bottom:2px solid rgb(234,242,255);padding-bottom:6px}</style>
  
@@ -234,7 +234,7 @@ input[type=time]::-webkit-calendar-picker-indicator{filter:invert(1) brightness(
 
 <div class="card numerology-top" id="numerologyTop">
 <div class="num-inputs">
-<div class="num-field"><label for="birthTime">Время рождения</label><input type="time" id="birthTime" value=""></div>
+<div class="num-field"><label for="birthTime">Время рождения</label><input type="time" id="birthTime" value=""><select id="noonSelect" style="display:none"><option value="">— не указано —</option><option value="am">до полудня</option><option value="pm">после полудня</option></select></div>
 <div class="num-field"><label for="birthDate">Дата рождения</label><input type="date" id="birthDate" value=""></div>
 <div class="num-field"><label for="calcDate">День расчёта</label><input type="date" id="calcDate" value=""></div>
 <div class="num-field"><label for="fioInput">ФИО</label><input type="text" id="fioInput" placeholder=""></div>
@@ -551,20 +551,21 @@ function renderPrognostika(){
   const tbody=document.querySelector('#progTable tbody');
   if(!tbody)return;
   bindProgTip();
- 
-const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),cChk=document.getElementById('calcDate');if(!bEl||!cChk||!bEl.value){return}if(!cChk.value){const d=new Date();cChk.value=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
-
+  const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),nSel=document.getElementById('noonSelect'),cChk=document.getElementById('calcDate');if(!bEl||!cChk||!bEl.value){return}if(!cChk.value){const d=new Date();cChk.value=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
+  if(!window._noonUIBound&&nSel){window._noonUIBound=true;tEl.addEventListener('input',function(){nSel.style.display=tEl.value?'none':'';if(tEl.value)nSel.value='';});nSel.addEventListener('change',function(){renderPrognostika();});}
+  if(nSel)nSel.style.display=(tEl&&tEl.value)?'none':'';
   const birth=(bEl&&bEl.value)||'1986-06-05';
   const [by,bm,bd]=birth.split('-').map(Number);
-  const tm=(tEl&&tEl.value?tEl.value:'12:23').split(':').map(Number);
-  const c1b=tm[0]*60+(tm[1]||0);
-  const c2b=(bm+(c1b>=720?12:0))*60+bd;
+  const flows=[];
+  if(tEl&&tEl.value){const tm=tEl.value.split(':').map(Number);flows.push(tm[0]*60+(tm[1]||0),(bm+((tm[0]>=12)?12:0))*60+bd);}
+  else if(nSel&&nSel.value){flows.push((bm+(nSel.value==='pm'?12:0))*60+bd);}
   const ym=by%100;
-  const c3b=Math.floor(by/100)*60+(ym>60?ym-60:ym);
+  flows.push(Math.floor(by/100)*60+(ym>60?ym-60:ym));
   const curAge=currentAge();
   const byAge={};
   for(let age=0;age<=80;age++){
-    [c1b+age,c2b+age,c3b+age].forEach(c=>{
+    flows.forEach(base=>{
+      const c=base+age;
       const key=String(Math.floor(c/60)).padStart(2,'0')+':'+String(c%60).padStart(2,'0');
       const hit=PROG_POINTS.find(p=>p.t===key);
       if(hit){
@@ -586,7 +587,6 @@ const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birt
     }
   }
 }
-
 function syncProgHeight(){
   const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card'),rc=document.querySelector('.retro-card');
   if(!pc||!yc)return;pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';document.querySelectorAll('#eclScroll,.retro-scroll,#monthsScroll,#yearsScroll').forEach(function(s){s.style.maxHeight='420px';s.style.overflowY='auto'});
@@ -602,7 +602,7 @@ function syncProgHeight(){
 function updateNumerology(){
   const birthEl=document.getElementById('birthDate'),calcEl=document.getElementById('calcDate'),fioEl=document.getElementById('fioInput'),block=document.getElementById('extraBlock'),info=document.getElementById('extraInfo');
   const birth=birthEl?birthEl.value:'',fio=fioEl?fioEl.value.trim():'';
-  const dashAC='<div class="num-line"><span class="lbl">АС</span> <span>—</span></div><div class="num-line"><span class="lbl">1 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">2 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">МК</span> <span>—</span></div>';if(!birth&&!fio){block.style.display='flex';info.innerHTML='<div class="num-lines">'+dashAC+'<div class="num-line"><span class="lbl">РЭ</span> <span>—</span></div></div>'+'<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&nbsp;</td></tr>').join('')+'</tbody></table>';return}
+  const dashAC='<div class="num-line"><span class="lbl">АС</span> <span>—</span></div><div class="num-line"><span class="lbl">1 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">2 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">МК</span> <span>—</span></div>';if(!birth&&!fio){block.style.display='flex';info.innerHTML='<div class="num-lines">'+dashAC+'<div class="num-line"><span class="lbl">РЭ</span> <span>—</span></div></div>'+'<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&mdash;</td></tr>').join('')+'</tbody></table>';return}
   block.style.display='flex';
   let lines='';
   if(birth){
@@ -627,7 +627,7 @@ function updateNumerology(){
       const[cy,cm,cd]=calcEl.value.split('-').map(Number);
       target=new Date(cy,cm-1,cd);
     }
-    html+=renderSolarVertical(d,m,target)}else{html+='<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&nbsp;</td></tr>').join('')+'</tbody></table>';
+    html+=renderSolarVertical(d,m,target)}else{html+='<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&mdash;</td></tr>').join('')+'</tbody></table>';
   }
   info.innerHTML=html;
 }
