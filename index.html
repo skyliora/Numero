@@ -592,7 +592,7 @@ function syncProgHeight(){
   if(!pc||!yc)return;
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';return}
-  const h=Math.max(160,yc.offsetHeight-24)+'px';pc.style.height=h;
+  const h=Math.max(160,yc.offsetHeight)+'px';pc.style.height=h;
   if(ec)ec.style.height=h;if(rc)rc.style.height=h;
 }
 
