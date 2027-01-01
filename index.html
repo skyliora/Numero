@@ -595,8 +595,8 @@ function syncProgHeight(){
   const hs=[pc.offsetHeight,yc.offsetHeight];
   if(ec)hs.push(ec.offsetHeight);
   if(rc)hs.push(rc.offsetHeight);
-  const h=Math.max.apply(null,hs)+'px';
-  pc.style.height=h;if(ec)ec.style.height=h;if(rc)rc.style.height=h;
+  pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';
+  ;
 }
 
 function updateNumerology(){
