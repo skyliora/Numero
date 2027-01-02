@@ -1429,6 +1429,7 @@ s.scrollTop=base+idx*h;
     '.per-seg{stroke:#f5a623;stroke-width:3.5}'+
     '.per-dot{fill:#f5c542}'+
     '.per-letter{fill:#0e2350;stroke:#f5a623;stroke-width:2.5}'+
+     '.periods-wrap.per-empty .per-letter{display:none}'+
     '.per-ltext{fill:#fff;font-weight:700;font-size:15px}'+
     '.per-node{fill:#123a6e;stroke:#6aa5e8;stroke-width:2.5}'+
     '.per-filled{fill:rgba(255,92,92,.16);stroke:#ff5c5c}'+
@@ -1508,7 +1509,7 @@ s.scrollTop=base+idx*h;
       vals=[row[0],row[1],row[1],row[2],row[2],row[3],row[3],row[4]];
       mArc=reduceArc(bm);
     }
-    wrap.innerHTML=buildSVG(vals);
+    wrap.innerHTML=buildSVG(vals); if(!vals)wrap.classList.add('per-empty');else wrap.classList.remove('per-empty');
    }
 
   function install(){
@@ -1521,7 +1522,7 @@ s.scrollTop=base+idx*h;
       var host=document.querySelector('.header-blocks')||document.querySelector('.container');
       var div=document.createElement('div');
       div.className='card periods-card'; div.id='periodsCard';
-       div.innerHTML='<div class="card-title">Схема</div>'+
+       div.innerHTML=''+
         '<div class="periods-wrap" id="periodsWrap"></div>';
       /* ставим схему первой — сразу под строкой ФИО */
       host.insertBefore(div, host.firstChild);
@@ -1547,8 +1548,8 @@ s.scrollTop=base+idx*h;
 
 /* правая колонка: периоды → Ки-ГЭ → возраст, равномерно без пустот */
 .header-blocks{flex:1 1 auto;justify-content:space-between;gap:14px;align-items:center}
-.header-blocks>.ksge-card{order:1}
-.header-blocks>.age-card{order:2}
+.header-blocks>.ksge-card{order:1;align-self:flex-end}
+.header-blocks>.age-card{order:2;align-self:flex-end}
 
 /* левая колонка: строки АС/КУ → соляр → чакры → квадрат, без пустот */
 .num-left{justify-content:space-between;gap:10px}
