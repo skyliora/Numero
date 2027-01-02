@@ -1484,12 +1484,12 @@ s.scrollTop=base+idx*h;
       mArc=reduceArc(bm);
     }
     wrap.innerHTML=buildSVG(vals);
-    var b=[0,36-2*W,45-2*W,54-2*W,63-2*W];
-    var cap=document.getElementById('periodsCaption');
-    if(cap){
-      cap.innerHTML='Красная строка: '+(row?row.join(', '):'—')+
-        ' &nbsp;•&nbsp; 1-й треугольник: 0 — '+(36-2*W)+' (вершина — аркан месяца'+(mArc!==null?': '+mArc:'')+')'+
-        ', далее по 9 лет: '+(36-2*W)+' — '+(45-2*W)+', '+(45-2*W)+' — '+(54-2*W)+', '+(54-2*W)+' — '+(63-2*W);
+   if(vals){
+      var b=[0,36-2*W,45-2*W,54-2*W,63-2*W];
+      DIA.forEach(function(d,i){
+        var cx=(d.x1+d.x2)/2;
+        s+='<text class="per-plabel" x="'+cx+'" y="396" text-anchor="middle">'+b[i]+' — '+b[i+1]+'</text>';
+      });
     }
   }
 
@@ -1503,9 +1503,8 @@ s.scrollTop=base+idx*h;
       var host=document.querySelector('.header-blocks')||document.querySelector('.container');
       var div=document.createElement('div');
       div.className='card periods-card'; div.id='periodsCard';
-      div.innerHTML='<div class="card-title">Схема периодов</div>'+
-        '<div class="periods-wrap" id="periodsWrap"></div>'+
-        '<div class="periods-caption" id="periodsCaption"></div>';
+       div.innerHTML='<div class="card-title">Схема</div>'+
+        '<div class="periods-wrap" id="periodsWrap"></div>';
       /* ставим схему первой — сразу под строкой ФИО */
       host.insertBefore(div, host.firstChild);
     }
@@ -1522,6 +1521,30 @@ s.scrollTop=base+idx*h;
   }
 
   if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',install)}else{install()}
+})();
+</script><!-- ===== РАСКЛАДКА ВЕРХНЕЙ ПОДЛОЖКИ ===== -->
+<style>
+/* тянем обе колонки на всю высоту подложки */
+.num-result{align-items:stretch}
+
+/* правая колонка: периоды → Ки-ГЭ → возраст, равномерно без пустот */
+.header-blocks{flex:1 1 auto;justify-content:space-between;gap:14px;align-items:center}
+.header-blocks>.ksge-card{order:1}
+.header-blocks>.age-card{order:2}
+
+/* левая колонка: строки АС/КУ → соляр → чакры → квадрат, без пустот */
+.num-left{justify-content:space-between;gap:10px}
+.num-left>.card:last-child{order:9}
+</style>
+<script>
+(function(){
+  function moveCombined(){
+    var comb=document.getElementById('combinedWrap');
+    if(!comb)return;
+    var card=comb.closest('.card'), nl=document.querySelector('.num-left');
+    if(card&&nl&&card.parentNode!==nl) nl.appendChild(card);
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',moveCombined)}else{moveCombined()}
 })();
 </script></body>
 </html>
