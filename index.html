@@ -1398,5 +1398,128 @@ if(idx<0)idx=0;
 s.scrollTop=base+idx*h;
 },{passive:false});
 });
+</script><!-- ===== СХЕМА ПЕРИОДОВ ===== -->
+<script>
+(function(){
+  var W = 0; /* подставьте своё значение W */
+
+  var TOP = ['М','Х','Г','Х'];
+  var BOT = ['М','Х','Г','Х'];
+  var NODE_LABELS = ['1','2','2','3','3','4','4','1'];
+  var NODES_X = [50,240,292,490,540,740,792,965];
+  var DIA = [{x1:50,x2:240},{x1:292,x2:490},{x1:540,x2:740},{x1:792,x2:965}];
+  var MID_Y=195, APEX_Y=66, FOOT_Y=324, SEG_UP=130, SEG_DN=260, TOP_C=30, BOT_C=360;
+
+  function reduceArc(n){var x=Math.abs(Number(n)||0);while(x>22)x-=22;return x===0?22:x}
+  function sumDigits(s){return String(s).replace(/\D/g,'').split('').reduce(function(a,b){return a+Number(b)},0)}
+
+  /* нижняя красная строка: [1, 3, 2, 4, 10] для 05.06.1986 */
+  function redRow(bd,bm,by){
+    var gArc=reduceArc(sumDigits(by));
+    var a1=Math.abs(bd-bm), a2=Math.abs(bd-gArc), a3=Math.abs(a2-a1), a4=Math.abs(bm-gArc);
+    var rest=a1+a2+a3+a4;
+    return [a1,a2,a3,a4,rest>22?rest-22:rest];
+  }
+
+  var CSS =
+    '.periods-card{overflow-x:auto}'+
+    '.per-axis{stroke:#4a90d9;stroke-width:2}'+
+    '.per-edge{stroke:#4a90d9;stroke-width:2;fill:none;stroke-linejoin:round}'+
+    '.per-seg{stroke:#f5a623;stroke-width:3.5}'+
+    '.per-dot{fill:#f5c542}'+
+    '.per-letter{fill:#0e2350;stroke:#f5a623;stroke-width:2.5}'+
+    '.per-ltext{fill:#fff;font-weight:700;font-size:15px}'+
+    '.per-node{fill:#123a6e;stroke:#6aa5e8;stroke-width:2.5}'+
+    '.per-filled{fill:rgba(255,92,92,.16);stroke:#ff5c5c}'+
+    '.per-ntext{fill:#fff;font-weight:700;font-size:14px}'+
+    '.per-red{fill:#ff5c5c}'+
+    '.per-plabel{fill:#cfe2ff;font-size:12px;font-weight:600}'+
+    '.periods-caption{margin-top:6px;font-size:.85rem;color:#cfe2ff;text-align:center}';
+
+  function buildSVG(vals){
+    var s='';
+    s+='<line class="per-axis" x1="16" y1="'+MID_Y+'" x2="994" y2="'+MID_Y+'"/>';
+    DIA.forEach(function(d,i){
+      var cx=(d.x1+d.x2)/2;
+      s+='<path class="per-edge" d="M '+d.x1+' '+MID_Y+' L '+cx+' '+APEX_Y+' L '+d.x2+' '+MID_Y+' L '+cx+' '+FOOT_Y+' Z"/>';
+      s+='<line class="per-edge" x1="'+cx+'" y1="'+APEX_Y+'" x2="'+cx+'" y2="'+(TOP_C+16)+'"/>';
+      s+='<line class="per-edge" x1="'+cx+'" y1="'+FOOT_Y+'" x2="'+cx+'" y2="'+(BOT_C-16)+'"/>';
+      s+='<circle class="per-letter" cx="'+cx+'" cy="'+TOP_C+'" r="16"/><text class="per-ltext" x="'+cx+'" y="'+(TOP_C+5)+'" text-anchor="middle">'+TOP[i]+'</text>';
+      s+='<circle class="per-letter" cx="'+cx+'" cy="'+BOT_C+'" r="16"/><text class="per-ltext" x="'+cx+'" y="'+(BOT_C+5)+'" text-anchor="middle">'+BOT[i]+'</text>';
+      var xl=d.x1+0.5*(cx-d.x1), xr=cx+0.5*(d.x2-cx);
+      s+='<line class="per-seg" x1="'+xl+'" y1="'+SEG_UP+'" x2="'+xr+'" y2="'+SEG_UP+'"/>';
+      s+='<line class="per-seg" x1="'+xl+'" y1="'+SEG_DN+'" x2="'+xr+'" y2="'+SEG_DN+'"/>';
+      [[xl,SEG_UP],[xr,SEG_UP],[xl,SEG_DN],[xr,SEG_DN]].forEach(function(p){
+        s+='<circle class="per-dot" cx="'+p[0]+'" cy="'+p[1]+'" r="6.5"/>';
+      });
+    });
+    NODES_X.forEach(function(x,i){
+      var v=vals?vals[i]:0;
+      if(v>0){
+        s+='<circle class="per-node per-filled" cx="'+x+'" cy="'+MID_Y+'" r="17"/>'+
+           '<text class="per-ntext per-red" x="'+x+'" y="'+(MID_Y+5)+'" text-anchor="middle">'+v+'</text>';
+      }else{
+        s+='<circle class="per-node" cx="'+x+'" cy="'+MID_Y+'" r="17"/>'+
+           '<text class="per-ntext" x="'+x+'" y="'+(MID_Y+5)+'" text-anchor="middle">'+NODE_LABELS[i]+'</text>';
+      }
+    });
+    var b=[0,36-2*W,45-2*W,54-2*W,63-2*W];
+    DIA.forEach(function(d,i){
+      var cx=(d.x1+d.x2)/2;
+      s+='<text class="per-plabel" x="'+cx+'" y="396" text-anchor="middle">'+b[i]+' — '+b[i+1]+'</text>';
+    });
+    return '<svg viewBox="0 0 1010 404" width="1010" height="404" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+  }
+
+  function render(){
+    var wrap=document.getElementById('periodsWrap');
+    if(!wrap)return;
+    var bEl=document.getElementById('birthDate');
+    var vals=null, mArc=null, row=null;
+    if(bEl&&bEl.value){
+      var p=bEl.value.split('-').map(Number), bd=p[2], bm=p[1], by=p[0];
+      row=redRow(bd,bm,by);
+      vals=[row[0],row[1],row[1],row[2],row[2],row[3],row[3],row[4]];
+      mArc=reduceArc(bm);
+    }
+    wrap.innerHTML=buildSVG(vals);
+    var b=[0,36-2*W,45-2*W,54-2*W,63-2*W];
+    var cap=document.getElementById('periodsCaption');
+    if(cap){
+      cap.innerHTML='Красная строка: '+(row?row.join(', '):'—')+
+        ' &nbsp;•&nbsp; 1-й треугольник: 0 — '+(36-2*W)+' (вершина — аркан месяца'+(mArc!==null?': '+mArc:'')+')'+
+        ', далее по 9 лет: '+(36-2*W)+' — '+(45-2*W)+', '+(45-2*W)+' — '+(54-2*W)+', '+(54-2*W)+' — '+(63-2*W);
+    }
+  }
+
+  function install(){
+    if(!document.getElementById('periodsStyle')){
+      var st=document.createElement('style');
+      st.id='periodsStyle'; st.textContent=CSS;
+      document.head.appendChild(st);
+    }
+    if(!document.getElementById('periodsCard')){
+      var host=document.querySelector('.header-blocks')||document.querySelector('.container');
+      var div=document.createElement('div');
+      div.className='card periods-card'; div.id='periodsCard';
+      div.innerHTML='<div class="card-title">Схема периодов</div>'+
+        '<div class="periods-wrap" id="periodsWrap"></div>'+
+        '<div class="periods-caption" id="periodsCaption"></div>';
+      host.appendChild(div);
+    }
+    render();
+    if(typeof updateLowerBlocks==='function'&&!updateLowerBlocks._perHook){
+      var orig=updateLowerBlocks;
+      window.updateLowerBlocks=function(){
+        var r=orig.apply(this,arguments);
+        try{render()}catch(e){console.error('Схема периодов:',e)}
+        return r;
+      };
+      updateLowerBlocks._perHook=true;
+    }
+  }
+
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',install)}else{install()}
+})();
 </script></body>
 </html>
