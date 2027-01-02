@@ -550,7 +550,7 @@ function currentAge(){
 function renderPrognostika(){
   const tbody=document.querySelector('#progTable tbody');
   if(!tbody)return;
-  bindProgTip();
+  bindProgTip();setTimeout(syncProgHeight,0);
   const bEl=document.getElementById('birthDate'),tEl=document.getElementById('birthTime'),nSel=document.getElementById('noonSelect'),cChk=document.getElementById('calcDate');if(!bEl||!cChk||!bEl.value){return}if(!cChk.value){const d=new Date();cChk.value=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear()}
   if(!window._noonUIBound&&nSel){window._noonUIBound=true;tEl.addEventListener('input',function(){nSel.style.display=tEl.value?'none':'';if(tEl.value)nSel.value='';});nSel.addEventListener('change',function(){renderPrognostika();});}
   if(nSel)nSel.style.display=(tEl&&tEl.value)?'none':'';
@@ -589,7 +589,7 @@ function renderPrognostika(){
 }
 function syncProgHeight(){
   const pc=document.querySelector('.prog-card'),yc=document.querySelector('.years-card'),ec=document.querySelector('.eclipse-card'),rc=document.querySelector('.retro-card');
-  if(!pc||!yc)return;pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';document.querySelectorAll('#eclScroll,.retro-scroll,#monthsScroll,#yearsScroll').forEach(function(s){s.style.maxHeight='420px';s.style.overflowY='auto'});
+  if(!pc||!yc)return;pc.style.height='';yc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';document.querySelectorAll('#eclScroll,.retro-scroll,#monthsScroll,#yearsScroll').forEach(function(s){s.style.maxHeight=(s.id==='yearsScroll'||s.id==='monthsScroll')?'205px':'420px';s.style.overflowY='auto'});
   const sameRow=!(window.innerWidth<960)&&Math.abs(pc.offsetTop-yc.offsetTop)<10;
   if(!sameRow){pc.style.height='';if(ec)ec.style.height='';if(rc)rc.style.height='';return}
   const hs=[pc.offsetHeight,yc.offsetHeight];
@@ -602,7 +602,7 @@ function syncProgHeight(){
 function updateNumerology(){
   const birthEl=document.getElementById('birthDate'),calcEl=document.getElementById('calcDate'),fioEl=document.getElementById('fioInput'),block=document.getElementById('extraBlock'),info=document.getElementById('extraInfo');
   const birth=birthEl?birthEl.value:'',fio=fioEl?fioEl.value.trim():'';
-  const dashAC='<div class="num-line"><span class="lbl">АС</span> <span>—</span></div><div class="num-line"><span class="lbl">1 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">2 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">МК</span> <span>—</span></div>';if(!birth&&!fio){block.style.display='flex';info.innerHTML='<div class="num-lines">'+dashAC+'<div class="num-line"><span class="lbl">РЭ</span> <span>—</span></div></div>'+'<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&mdash;</td></tr>').join('')+'</tbody></table>';return}
+  const dashAC='<div class="num-line"><span class="lbl">АС</span> <span>—</span></div><div class="num-line"><span class="lbl">1 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">2 КУ</span> <span>—</span></div><div class="num-line"><span class="lbl">МК</span> <span>—</span></div>';if(!birth&&!fio){block.style.display='flex';info.innerHTML='<div class="num-lines">'+dashAC+'<div class="num-line"><span class="lbl">РЭ</span> <span>—</span></div></div>'+'<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date" style="min-width:64px">&mdash;</td></tr>').join('')+'</tbody></table>';return}
   block.style.display='flex';
   let lines='';
   if(birth){
@@ -627,7 +627,7 @@ function updateNumerology(){
       const[cy,cm,cd]=calcEl.value.split('-').map(Number);
       target=new Date(cy,cm-1,cd);
     }
-    html+=renderSolarVertical(d,m,target)}else{html+='<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date">&mdash;</td></tr>').join('')+'</tbody></table>';
+    html+=renderSolarVertical(d,m,target)}else{html+='<table class="solar-table-v"><tbody>'+['☿','♀','♂','♃','♄','♅','♆'].map(s=>'<tr><td class="solar-planet-cell">'+planetCell(s)+'</td><td class="solar-date" style="min-width:64px">&mdash;</td></tr>').join('')+'</tbody></table>';
   }
   info.innerHTML=html;
 }
